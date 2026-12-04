@@ -22,9 +22,13 @@ with `https://github.com/reisxd/TizenTubeCobalt.git` as the solution URL. Then r
 the following from the Cobalt `src` directory. Replace the path with the
 PirateTube checkout containing the built bundle.
 
+Set `target_os = ["android"]` in the workspace's `.gclient` file so that
+`gclient` fetches the Android SDK, NDK and Java dependencies. On Ubuntu, install
+the host dependencies with `build/install-build-deps.sh --android --no-prompt`.
+
 ```bash
 git checkout --detach 9809b5aae6d820c852bc6cf7095304fb1c92f31a
-gclient sync --no-history -r "$(git rev-parse HEAD)"
+gclient sync --no-history --nohooks -r "src@$(git rev-parse HEAD)"
 gclient runhooks
 node /path/to/PirateTube/android/prepare-cobalt.cjs .
 python3 cobalt/build/gn.py -p android-arm64 -c gold --no-rbe
