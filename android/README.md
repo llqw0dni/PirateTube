@@ -31,13 +31,31 @@ git checkout --detach 9809b5aae6d820c852bc6cf7095304fb1c92f31a
 gclient sync --no-history --nohooks -r "src@$(git rev-parse HEAD)"
 gclient runhooks
 node /path/to/PirateTube/android/prepare-cobalt.cjs .
+export PATH="$PWD/buildtools/linux64:$PATH"
 python3 cobalt/build/gn.py -p android-arm64 -c gold --no-rbe
-autoninja -C out/android-arm64_gold cobalt/android:cobalt_apk
+```
+
+Cobalt's APK target uses the Android debug keystore during packaging. For a
+workspace at `~/cobalt/src`, generate it once at `~/.android/debug.keystore`
+if the file is absent. This key is independent of the PirateTube signing key.
+
+```bash
+mkdir -p ~/.android
+third_party/jdk/current/bin/keytool -genkeypair \
+  -keystore ~/.android/debug.keystore -storepass android \
+  -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 \
+  -validity 10000 -dname CN=Android_Debug
+```
+
+Then compile and package the app.
+
+```bash
+third_party/ninja/ninja -C out/android-arm64_gold cobalt/android:cobalt_apk
 ```
 
 For a diagnostic build, use `qa` in the GN command and in the output directory.
 Use Android SDK Build Tools 36 to re-align and sign the resulting ARM64
-`Cobalt.apk`. Supply the password in the Windows process environment and keep
+`out/android-arm64_gold/apks/Cobalt.apk`. Supply the password in the Windows process environment and keep
 the signing keystore outside the checkout.
 
 ```powershell
