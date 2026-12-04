@@ -1,0 +1,45 @@
+# PirateTube for Android TV
+
+The Android source preparation script pins TizenTube Cobalt v2.0.3 at
+`9809b5aae6d820c852bc6cf7095304fb1c92f31a`. It embeds this repository's
+Rollup output in the native client. Cobalt executes it in the main YouTube TV
+document and the built app does not fetch a userscript from a CDN.
+
+On the PirateTube checkout, use Node.js 22 and build with the locked dependencies.
+
+```powershell
+Push-Location mods
+npm ci
+node --test features/dearrow.test.js
+npm run build
+Pop-Location
+```
+
+In the Linux build workspace, check out the pinned Cobalt commit and install
+its Android build dependencies and depot_tools. Use the upstream checkout and
+`gclient` setup from the [Cobalt Linux build guide](https://github.com/reisxd/TizenTubeCobalt/blob/9809b5aae6d820c852bc6cf7095304fb1c92f31a/cobalt/site/docs/development/setup-linux.md),
+with `https://github.com/reisxd/TizenTubeCobalt.git` as the solution URL. Then run
+the following from the Cobalt `src` directory. Replace the path with the
+PirateTube checkout containing the built bundle.
+
+```bash
+git checkout --detach 9809b5aae6d820c852bc6cf7095304fb1c92f31a
+gclient sync --no-history -r "$(git rev-parse HEAD)"
+gclient runhooks
+node /path/to/PirateTube/android/prepare-cobalt.cjs .
+python3 cobalt/build/gn.py -p android-arm64 -c gold --no-rbe
+autoninja -C out/android-arm64_gold cobalt/android:cobalt_apk
+```
+
+For a diagnostic build, use `qa` in the GN command and in the output directory.
+Use Android SDK Build Tools 36 to re-align and sign the resulting ARM64
+`Cobalt.apk`. Supply the password in the Windows process environment and keep
+the signing keystore outside the checkout.
+
+```powershell
+./android/sign-apk.ps1 -InputApk ./Cobalt.apk -OutputApk ./PirateTube-arm64.apk -BuildTools <build-tools-directory> -Keystore <private-keystore>
+```
+
+The Android application ID is `io.github.llqw0dni.piratetube`. It can install
+alongside `io.gh.reisxd.tizentube.cobalt` and uses its own app data. Updates
+to PirateTube must use the same PirateTube signing key.

@@ -1,0 +1,59 @@
+#!/usr/bin/env node
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const release = '9809b5aae6d820c852bc6cf7095304fb1c92f31a';
+const checkout = process.argv[2];
+if (!checkout) throw new Error('Usage: node android/prepare-cobalt.cjs <Cobalt checkout>');
+const git = (...args) => execFileSync('git', ['-C', checkout, ...args], { encoding: 'utf8' });
+if (git('rev-parse', 'HEAD').trim() !== release) throw new Error(`Expected Cobalt commit ${release}`);
+
+const bundle = fs.readFileSync(path.join(__dirname, '../dist/userScript.js'), 'utf8');
+const delimiter = 'PirateTubeJS';
+if (bundle.includes(`)${delimiter}"`)) throw new Error('Bundle contains the C++ raw string terminator');
+
+const document = 'third_party/blink/renderer/core/dom/document.cc';
+const build = 'cobalt/android/BUILD.gn';
+const manifest = 'cobalt/shell/android/shell_apk/AndroidManifest.xml.jinja2';
+const original = file => git('show', `HEAD:${file}`);
+const replace = (source, before, after) => {
+  const index = source.indexOf(before);
+  if (index < 0 || source.indexOf(before, index + before.length) !== -1) {
+    throw new Error(`Expected one occurrence of ${before}`);
+  }
+  return source.slice(0, index) + after + source.slice(index + before.length);
+};
+
+const docSource = original(document);
+const start = docSource.indexOf('  // TizenTube userscript injection.');
+const end = docSource.indexOf('  // We have to clear the parser', start);
+if (start < 0 || end < 0) throw new Error('Could not locate the Cobalt userscript loader');
+const nativeLoader = `  // PirateTube embeds its userscript at build time.
+  if (domWindow() && IsInMainFrame() && Url().ProtocolIs("https") &&
+      Url().Host() == "www.youtube.com" && Url().GetPath() == "/tv") {
+    static constexpr char kPirateTubeBundle[] =
+#include "third_party/blink/renderer/core/dom/piratetube_bundle.inc"
+        ;
+    ClassicScript::CreateUnspecifiedScript(String::FromUTF8(kPirateTubeBundle))
+        ->RunScript(domWindow());
+  }
+
+`;
+const scriptInclude = '#include "third_party/blink/renderer/bindings/core/v8/script_controller.h"';
+const changes = new Map([
+  [document, replace(docSource.slice(0, start) + nativeLoader + docSource.slice(end),
+    scriptInclude, scriptInclude + '\n#include "third_party/blink/renderer/core/script/classic_script.h"')],
+  [build, replace(original(build), 'manifest_package=io.gh.reisxd.tizentube.cobalt',
+    'manifest_package=io.github.llqw0dni.piratetube')],
+  [manifest, replace(original(manifest), 'application_label %}TizenTube', 'application_label %}PirateTube')],
+  [path.posix.join(path.posix.dirname(document), 'piratetube_bundle.inc'),
+    `R"${delimiter}(${bundle})${delimiter}"\n`]
+]);
+
+for (const [file, contents] of changes) {
+  const target = path.join(checkout, file);
+  if (file.endsWith('.inc') || fs.existsSync(target)) continue;
+  throw new Error(`Missing checkout file ${target}\nCheck out the full Cobalt source before preparing it.`);
+}
+for (const [file, contents] of changes) fs.writeFileSync(path.join(checkout, file), contents);

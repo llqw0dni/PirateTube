@@ -16,8 +16,9 @@ setTimeout(() => {
 }, 2500);
 
 function getLatestRelease() {
-    return fetch('https://api.github.com/repos/reisxd/TizenTubeCobalt/releases/latest')
+    return fetch('https://api.github.com/repos/llqw0dni/PirateTube/releases/latest')
         .then(response => {
+            if (response.status === 404) return null;
             if (!response.ok) {
                 throw new Error('Network response was not ok');
             }
@@ -31,23 +32,14 @@ function checkForUpdates(showNoUpdateToast) {
 
     getLatestRelease()
         .then(release => {
+            if (!release) return;
             const latestVersion = release.tag_name.replace('v', '');
             const releaseDate = new Date(release.published_at).getTime() / 1000;
 
-            let architecture;
-            let downloadUrl;
-
-            if (window.h5vcc.tizentube.GetArchitecture) {
-                architecture = window.h5vcc.tizentube.GetArchitecture();
-            }
-
-            if (architecture) {
-                if (architecture === 'arm64-v8a') {
-                    downloadUrl = release.assets.find(asset => asset.name.includes('arm64.apk')).browser_download_url;
-                } else {
-                    downloadUrl = release.assets.find(asset => asset.name.includes('arm.apk')).browser_download_url;
-                }
-            } else downloadUrl = release.assets[0].browser_download_url;
+            const architecture = window.h5vcc.tizentube.GetArchitecture?.();
+            if (architecture && architecture !== 'arm64-v8a') return;
+            const downloadUrl = release.assets.find(asset => asset.name === 'PirateTube-arm64.apk')?.browser_download_url;
+            if (!downloadUrl) return;
 
             if (latestVersion !== currentAppVersion) {
                 console.info(`New version available: ${latestVersion} (current: ${currentAppVersion})`);
