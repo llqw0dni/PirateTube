@@ -3,7 +3,7 @@ import { test } from 'node:test';
 
 globalThis.window = { localStorage: { 'ytaf-configuration': '{}' } };
 const { configWrite } = await import('../config.js');
-const { brandVideoCards, withBrandedResponses } = await import('./dearrow.js');
+const { default: install, brandVideoCards, withBrandedResponses } = await import('./dearrow.js');
 
 const tile = (id, fields = {}) => ({ tileRenderer: {
   contentId: id,
@@ -67,6 +67,39 @@ test('delivers the branded response before completion, even when lookup resolves
   release({ ok: true, json: async () => ({ titles: [{ votes: 1, title: 'Before render' }] }) });
   await done;
   assert.deepEqual(events, ['Before render']);
+});
+
+test('hooks a TV registry that exposes get but no maps API', async () => {
+  const item = tile('12345678909');
+  class Observable {
+    constructor(subscribe) { this.subscribe = subscribe; }
+  }
+  const client = {
+    fetch(request) {
+      return new Observable(subscriber => {
+        subscriber.next({ items: [item], path: request.path });
+        subscriber.complete();
+      });
+    }
+  };
+  window._yttv = {
+    uninitialized: { mappings: {}, get() { throw new Error('Unregistered service'); } },
+    tv: { mappings: {}, get(name) { return name === 'KabukiInnerTubeClient' ? client : null; } }
+  };
+  globalThis.fetch = async () => ({
+    ok: true,
+    json: async () => ({ titles: [{ votes: 1, title: 'Through TV client' }] })
+  });
+  install();
+  let received;
+  const response = await new Promise((resolve, reject) => {
+    client.fetch({ path: '/youtubei/v1/search' }).subscribe({
+      next(value) { received = value; },
+      error: reject,
+      complete() { resolve(received); }
+    });
+  });
+  assert.equal(response.items[0].tileRenderer.metadata.tileMetadataRenderer.title.simpleText, 'Through TV client');
 });
 
 test('returns original cards after a branding error and makes no requests when disabled', async () => {

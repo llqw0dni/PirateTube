@@ -132,9 +132,16 @@ export function withBrandedResponses(source) {
 }
 
 function install() {
-  const serviceName = 'KabukiInnerTubeClient';
-  const registry = Object.values(window._yttv || {}).find(value => value?.mappings?.has?.(serviceName));
-  const client = registry?.get(serviceName);
+  let client;
+  for (const registry of Object.values(window._yttv || {})) {
+    if (!registry?.mappings || typeof registry.get !== 'function') continue;
+    try {
+      client = registry.get('KabukiInnerTubeClient');
+      if (typeof client?.fetch === 'function') break;
+    } catch {
+      // Some registries are present before the TV client is registered.
+    }
+  }
   if (!client?.fetch) {
     setTimeout(install, 100);
     return;

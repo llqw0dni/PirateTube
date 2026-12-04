@@ -15,7 +15,11 @@ if (bundle.includes(`)${delimiter}"`)) throw new Error('Bundle contains the C++ 
 
 const document = 'third_party/blink/renderer/core/dom/document.cc';
 const build = 'cobalt/android/BUILD.gn';
+const resources = 'cobalt/shell/android/BUILD.gn';
 const manifest = 'cobalt/shell/android/shell_apk/AndroidManifest.xml.jinja2';
+const resourceRoot = 'cobalt/shell/android/';
+const icon = 'java/res/mipmap-anydpi/ic_piratetube.xml';
+const banner = 'java/res/drawable-nodpi/piratetube_banner.xml';
 const original = file => git('show', `HEAD:${file}`);
 const replace = (source, before, after) => {
   const index = source.indexOf(before);
@@ -46,7 +50,11 @@ const changes = new Map([
     scriptInclude, scriptInclude + '\n#include "third_party/blink/renderer/core/script/classic_script.h"')],
   [build, replace(original(build), 'manifest_package=io.gh.reisxd.tizentube.cobalt',
     'manifest_package=io.github.llqw0dni.piratetube')],
-  [manifest, replace(original(manifest), 'application_label %}TizenTube', 'application_label %}PirateTube')],
+  [manifest, replace(replace(replace(original(manifest),
+    'application_label %}TizenTube', 'application_label %}PirateTube'),
+    '@mipmap/ic_app', '@mipmap/ic_piratetube'), '@drawable/app_banner', '@drawable/piratetube_banner')],
+  [resources, replace(original(resources), '    "java/res/mipmap-hdpi/ic_app.png",',
+    `    "${icon}",\n    "${banner}",\n    "java/res/mipmap-hdpi/ic_app.png",`)],
   [path.posix.join(path.posix.dirname(document), 'piratetube_bundle.inc'),
     `R"${delimiter}(${bundle})${delimiter}"\n`]
 ]);
@@ -57,3 +65,8 @@ for (const [file, contents] of changes) {
   throw new Error(`Missing checkout file ${target}\nCheck out the full Cobalt source before preparing it.`);
 }
 for (const [file, contents] of changes) fs.writeFileSync(path.join(checkout, file), contents);
+for (const [source, target] of [['piratetube-icon.xml', icon], ['piratetube-banner.xml', banner]]) {
+  const destination = path.join(checkout, resourceRoot, target);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.copyFileSync(path.join(__dirname, source), destination);
+}

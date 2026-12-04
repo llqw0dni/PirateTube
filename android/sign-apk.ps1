@@ -26,7 +26,7 @@ try {
     if ($LASTEXITCODE) { throw 'Signed APK alignment verification failed.' }
     $badging = & "$BuildTools/aapt.exe" dump badging $OutputApk
     if ($LASTEXITCODE) { throw 'Could not inspect signed APK metadata.' }
-    if ($badging -notcontains "native-code: 'arm64-v8a'") { throw 'Expected an ARM64-only APK.' }
+    if (-not ($badging -match "^native-code:\s+'arm64-v8a'\s*$")) { throw 'Expected an ARM64-only APK.' }
     $badging | Select-String "^package:|^application-label:|^native-code:"
     Get-FileHash -LiteralPath $OutputApk -Algorithm SHA256
 } finally {
