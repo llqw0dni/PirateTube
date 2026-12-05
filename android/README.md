@@ -1,4 +1,4 @@
-# PirateTube for Android TV
+# WeTube for Android TV
 
 The Android source preparation script pins TizenTube Cobalt v2.0.3 at
 `9809b5aae6d820c852bc6cf7095304fb1c92f31a`. It embeds this repository's
@@ -59,9 +59,9 @@ Use Android SDK Build Tools 36 to re-align and sign the resulting ARM64
 the signing keystore outside the checkout.
 
 ```powershell
-./android/sign-apk.ps1 -InputApk ./Cobalt.apk -OutputApk ./PirateTube-arm64.apk -BuildTools <build-tools-directory> -Keystore <private-keystore>
+./android/sign-apk.ps1 -InputApk ./Cobalt.apk -OutputApk ./WeTube-arm64.apk -BuildTools <build-tools-directory> -Keystore <private-keystore>
 ```
 
-The Android application ID is `io.github.llqw0dni.piratetube`. It can install
-alongside `io.gh.reisxd.tizentube.cobalt` and uses its own app data. Updates
-to PirateTube must use the same PirateTube signing key.
+WeTube uses the Android application ID `io.github.llqw0dni.piratetube` and its
+own app data. It can install alongside `io.gh.reisxd.tizentube.cobalt`. Updates
+must use the same signing key.

@@ -51,7 +51,7 @@ const changes = new Map([
   [build, replace(original(build), 'manifest_package=io.gh.reisxd.tizentube.cobalt',
     'manifest_package=io.github.llqw0dni.piratetube')],
   [manifest, replace(replace(replace(original(manifest),
-    'application_label %}TizenTube', 'application_label %}PirateTube'),
+    'application_label %}TizenTube', 'application_label %}WeTube'),
     '@mipmap/ic_app', '@mipmap/ic_piratetube'), '@drawable/app_banner', '@drawable/piratetube_banner')],
   [resources, replace(original(resources), '    "java/res/mipmap-hdpi/ic_app.png",',
     `    "${icon}",\n    "${banner}",\n    "java/res/mipmap-hdpi/ic_app.png",`)],
