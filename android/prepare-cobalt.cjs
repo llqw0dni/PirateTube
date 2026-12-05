@@ -20,6 +20,7 @@ const manifest = 'cobalt/shell/android/shell_apk/AndroidManifest.xml.jinja2';
 const resourceRoot = 'cobalt/shell/android/';
 const icon = 'java/res/mipmap-anydpi/ic_piratetube.xml';
 const banner = 'java/res/drawable-nodpi/piratetube_banner.xml';
+const translations = ['de', 'es', 'fr', 'it', 'pl', 'pl-rSP', 'szl'];
 const original = file => git('show', `HEAD:${file}`);
 const replace = (source, before, after) => {
   const index = source.indexOf(before);
@@ -54,7 +55,8 @@ const changes = new Map([
     'application_label %}TizenTube', 'application_label %}WeTube'),
     '@mipmap/ic_app', '@mipmap/ic_piratetube'), '@drawable/app_banner', '@drawable/piratetube_banner')],
   [resources, replace(original(resources), '    "java/res/mipmap-hdpi/ic_app.png",',
-    `    "${icon}",\n    "${banner}",\n    "java/res/mipmap-hdpi/ic_app.png",`)],
+    [icon, banner, ...translations.map(locale => `java/res/values-${locale}/strings.xml`),
+      'java/res/mipmap-hdpi/ic_app.png'].map(file => `    "${file}",`).join('\n'))],
   [path.posix.join(path.posix.dirname(document), 'piratetube_bundle.inc'),
     `R"${delimiter}(${bundle})${delimiter}"\n`]
 ]);
@@ -64,9 +66,17 @@ for (const [file, contents] of changes) {
   if (file.endsWith('.inc') || fs.existsSync(target)) continue;
   throw new Error(`Missing checkout file ${target}\nCheck out the full Cobalt source before preparing it.`);
 }
-for (const [file, contents] of changes) fs.writeFileSync(path.join(checkout, file), contents);
+for (const [file, contents] of changes) {
+  const target = path.join(checkout, file);
+  if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== contents) {
+    fs.writeFileSync(target, contents);
+  }
+}
 for (const [source, target] of [['piratetube-icon.xml', icon], ['piratetube-banner.xml', banner]]) {
   const destination = path.join(checkout, resourceRoot, target);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
-  fs.copyFileSync(path.join(__dirname, source), destination);
+  const contents = fs.readFileSync(path.join(__dirname, source));
+  if (!fs.existsSync(destination) || !fs.readFileSync(destination).equals(contents)) {
+    fs.writeFileSync(destination, contents);
+  }
 }
