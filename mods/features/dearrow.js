@@ -149,7 +149,8 @@ function install() {
   const fetchResponse = client.fetch;
   client.fetch = function (request) {
     const response = fetchResponse.apply(this, arguments);
-    if (!configRead('enableDeArrow') || !/^\/youtubei\/v1\/(browse|next|search)(?:\?|$)/.test(request?.path)) {
+    if (!configRead('enableDeArrow') || typeof response?.subscribe !== 'function' ||
+        !/^\/youtubei\/v1\/(browse|next|search)(?:\?|$)/.test(request?.path)) {
       return response;
     }
     return withBrandedResponses(response);

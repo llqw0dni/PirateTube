@@ -1,6 +1,8 @@
 import { configRead } from '../config.js';
 
 const style = document.createElement('style');
+const nonce = document.querySelector('style[nonce], script[nonce]')?.nonce;
+if (nonce) style.nonce = nonce;
 let css = '';
 
 function updateStyle() {

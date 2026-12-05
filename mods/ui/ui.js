@@ -44,6 +44,8 @@ function execute_once_dom_loaded() {
     existingStyle.textContent += css;
   } else {
     const style = document.createElement('style');
+    const nonce = document.querySelector('script[nonce]')?.nonce;
+    if (nonce) style.nonce = nonce;
     style.textContent = css;
     document.head.appendChild(style);
   }
@@ -122,25 +124,33 @@ function execute_once_dom_loaded() {
   );
 
   try {
-    uiContainer.innerHTML = `
-<h1>TizenTube Theme Configuration</h1>
-<label for="__barColor">Navigation Bar Color: <input type="text" id="__barColor"/></label>
-<label for="__routeColor">Main Content Color: <input type="text" id="__routeColor"/></label>
-<div><small>Sponsor segments skipping - https://sponsor.ajay.app</small></div>
-`;
-    document.querySelector('body').appendChild(uiContainer);
-
-    uiContainer.querySelector('#__barColor').value = configRead('focusContainerColor');
-    uiContainer.querySelector('#__barColor').addEventListener('change', (evt) => {
-      configWrite('focusContainerColor', evt.target.value);
-      updateStyle();
-    });
-
-    uiContainer.querySelector('#__routeColor').value = configRead('routeColor');
-    uiContainer.querySelector('#__routeColor').addEventListener('change', (evt) => {
-      configWrite('routeColor', evt.target.value);
-      updateStyle();
-    });
+    const heading = document.createElement('h1');
+    heading.textContent = 'TizenTube Theme Configuration';
+    uiContainer.appendChild(heading);
+    for (const [id, labelText, setting] of [
+      ['__barColor', 'Navigation Bar Color: ', 'focusContainerColor'],
+      ['__routeColor', 'Main Content Color: ', 'routeColor']
+    ]) {
+      const label = document.createElement('label');
+      label.htmlFor = id;
+      label.textContent = labelText;
+      const input = document.createElement('input');
+      input.id = id;
+      input.type = 'text';
+      input.value = configRead(setting);
+      input.addEventListener('change', () => {
+        configWrite(setting, input.value);
+        updateStyle();
+      });
+      label.appendChild(input);
+      uiContainer.appendChild(label);
+    }
+    const footer = document.createElement('div');
+    const attribution = document.createElement('small');
+    attribution.textContent = 'Sponsor segments skipping - https://sponsor.ajay.app';
+    footer.appendChild(attribution);
+    uiContainer.appendChild(footer);
+    document.body.appendChild(uiContainer);
   } catch (e) { }
 
   var eventHandler = (evt) => {

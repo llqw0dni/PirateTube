@@ -1,4 +1,5 @@
 import { configRead } from '../config.js';
+import installDeArrow from './dearrow.js';
 import Chapters from '../ui/chapters.js';
 import resolveCommand from '../resolveCommand.js';
 import { timelyAction, longPressData, MenuServiceItemRenderer, ShelfRenderer, TileRenderer, ButtonRenderer } from '../ui/ytUI.js';
@@ -16,6 +17,7 @@ import { t } from 'i18next';
  * Seems like for now dropping just the adPlacements is enough for YouTube TV
  */
 const origParse = JSON.parse;
+installDeArrow();
 JSON.parse = function () {
   const r = origParse.apply(this, arguments);
   try {
