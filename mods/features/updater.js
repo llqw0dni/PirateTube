@@ -38,7 +38,7 @@ function checkForUpdates(showNoUpdateToast) {
 
             const architecture = window.h5vcc.tizentube.GetArchitecture?.();
             if (architecture && architecture !== 'arm64-v8a') return;
-            const downloadUrl = release.assets.find(asset => asset.name === 'PirateTube-arm64.apk')?.browser_download_url;
+            const downloadUrl = release.assets.find(asset => asset.name === 'WeTube-arm64.apk')?.browser_download_url;
             if (!downloadUrl) return;
 
             if (latestVersion !== currentAppVersion) {

@@ -40,7 +40,9 @@ const nativeLoader = `  // PirateTube embeds its userscript at build time.
     static constexpr char kPirateTubeBundle[] =
 #include "third_party/blink/renderer/core/dom/piratetube_bundle.inc"
         ;
-    ClassicScript::CreateUnspecifiedScript(String::FromUTF8(kPirateTubeBundle))
+    // The minified script can contain a literal NUL inside a JavaScript string.
+    const std::string_view bundle(kPirateTubeBundle, sizeof(kPirateTubeBundle) - 1);
+    ClassicScript::CreateUnspecifiedScript(String::FromUTF8(bundle))
         ->RunScript(domWindow());
   }
 
