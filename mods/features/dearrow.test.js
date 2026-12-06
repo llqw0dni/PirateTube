@@ -102,6 +102,25 @@ test('hooks a TV registry that exposes get but no maps API', async () => {
   assert.equal(response.items[0].tileRenderer.metadata.tileMetadataRenderer.title.simpleText, 'Through TV client');
 });
 
+test('queues branding beyond 24 cards and accepts a response slower than the old deadline', async () => {
+  let active = 0;
+  let peak = 0;
+  const items = Array.from({ length: 25 }, (_, i) => tile(String(10000000000 + i)));
+  globalThis.fetch = async url => {
+    peak = Math.max(peak, ++active);
+    if (new URL(url).searchParams.get('videoID') === items[0].tileRenderer.contentId) {
+      await new Promise(resolve => setTimeout(resolve, 1100));
+    }
+    active--;
+    return { ok: true, json: async () => ({ titles: [{ votes: 1, title: 'Replacement' }] }) };
+  };
+  await brandVideoCards({ items });
+  assert.ok(peak <= 12);
+  for (const card of items) {
+    assert.equal(card.tileRenderer.metadata.tileMetadataRenderer.title.simpleText, 'Replacement');
+  }
+});
+
 test('returns original cards after a branding error and makes no requests when disabled', async () => {
   let requests = 0;
   globalThis.fetch = async () => {

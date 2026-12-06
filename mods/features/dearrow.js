@@ -1,32 +1,68 @@
 import { configRead } from '../config.js';
 
 const branding = new Map();
-const timeoutMs = 900;
-const maxRequestsPerResponse = 24;
+const requestTimeoutMs = 5000;
+const renderTimeoutMs = 2500;
+const maxConcurrentRequests = 12;
+const cacheDurationMs = 15 * 60 * 1000;
+const waiting = [];
+let activeRequests = 0;
 
-function getBranding(videoId) {
-  if (branding.has(videoId)) return branding.get(videoId);
+function startQueuedRequests() {
+  while (activeRequests < maxConcurrentRequests && waiting.length) {
+    const { videoId, entry, resolve } = waiting.shift();
+    activeRequests++;
+    fetchBranding(videoId).then(data => {
+      if (data) entry.expires = Date.now() + cacheDurationMs;
+      else if (branding.get(videoId) === entry) branding.delete(videoId);
+      resolve(data);
+    }).finally(() => {
+      activeRequests--;
+      startQueuedRequests();
+    });
+  }
+}
 
+async function fetchBranding(videoId) {
   const controller = typeof AbortController === 'function' ? new AbortController() : null;
   let timer;
   const timeout = new Promise(resolve => {
     timer = setTimeout(() => {
       controller?.abort();
       resolve(null);
-    }, timeoutMs);
+    }, requestTimeoutMs);
   });
-  const result = fetch(
-    `https://sponsor.ajay.app/api/branding?videoID=${encodeURIComponent(videoId)}`,
-    controller ? { signal: controller.signal } : undefined
-  ).then(response => response.ok ? response.json() : null).catch(() => null);
-  const request = Promise.race([result, timeout]).then(data => {
+  try {
+    const result = fetch(
+      `https://sponsor.ajay.app/api/branding?videoID=${encodeURIComponent(videoId)}`,
+      controller ? { signal: controller.signal } : undefined
+    ).then(response => {
+      if (response.status === 404) return {};
+      return response.ok ? response.json() : null;
+    }).catch(() => null);
+    return await Promise.race([result, timeout]);
+  } catch {
+    return null;
+  } finally {
     clearTimeout(timer);
-    if (!data && branding.get(videoId) === request) branding.delete(videoId);
-    return data;
-  });
-  if (branding.size >= 500) branding.delete(branding.keys().next().value);
-  branding.set(videoId, request);
-  return request;
+  }
+}
+
+function getBranding(videoId) {
+  const cached = branding.get(videoId);
+  if (cached && cached.expires > Date.now()) return cached.promise;
+  if (branding.size >= 500) {
+    for (const [id, entry] of branding) {
+      if (entry.expires === Infinity) continue;
+      branding.delete(id);
+      break;
+    }
+  }
+  const entry = { expires: Infinity };
+  entry.promise = new Promise(resolve => waiting.push({ videoId, entry, resolve }));
+  branding.set(videoId, entry);
+  startQueuedRequests();
+  return entry.promise;
 }
 
 function bestCandidate(candidates, isUsable) {
@@ -85,10 +121,17 @@ export async function brandVideoCards(response) {
       if (children[i] && typeof children[i] === 'object') pending.push(children[i]);
     }
   }
-  const entries = Array.from(cards).filter(([id], index) => index < maxRequestsPerResponse || branding.has(id));
-  await Promise.all(entries.map(async ([id, occurrences]) => {
+  let canUpdate = true;
+  let timer;
+  const deadline = new Promise(resolve => {
+    timer = setTimeout(() => {
+      canUpdate = false;
+      resolve();
+    }, renderTimeoutMs);
+  });
+  const replacements = Promise.all(Array.from(cards, async ([id, occurrences]) => {
     const data = await getBranding(id);
-    if (!data || !configRead('enableDeArrow')) return;
+    if (!canUpdate || !data || !configRead('enableDeArrow')) return;
     const title = bestCandidate(data.titles, candidate => typeof candidate.title === 'string' && candidate.title.trim());
     const thumbnail = configRead('enableDeArrowThumbnails') &&
       bestCandidate(data.thumbnails, candidate => Number.isFinite(candidate.timestamp) && candidate.timestamp >= 0);
@@ -103,6 +146,12 @@ export async function brandVideoCards(response) {
       }
     }
   }));
+  try {
+    await Promise.race([replacements, deadline]);
+  } finally {
+    canUpdate = false;
+    clearTimeout(timer);
+  }
   return response;
 }
 

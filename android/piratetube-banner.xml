@@ -1,19 +1,16 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="320dp" android:height="180dp"
     android:viewportWidth="320" android:viewportHeight="180">
-    <path android:fillColor="#15131F" android:pathData="M0,0 L320,0 L320,180 L0,180 Z" />
-    <path android:fillColor="#26233A" android:pathData="M0,130 Q70,100 160,130 Q250,160 320,130 L320,180 L0,180 Z" />
-    <group android:scaleX="1.85" android:scaleY="1.85"
-        android:translateX="86" android:translateY="10">
-        <path android:fillColor="#ED284D"
-            android:pathData="M21,34 L59,34 Q68,34 68,43 L68,60 Q68,68 59,68 L21,68 Q12,68 12,60 L12,43 Q12,34 21,34 Z" />
-        <path android:fillColor="#FFF4E4" android:pathData="M34,42 L51,51 L34,61 Z" />
-        <path android:fillColor="#26233A" android:strokeColor="#F4B750"
-            android:strokeWidth="2" android:strokeLineJoin="round"
-            android:pathData="M9,30 Q21,30 25,17 L29,9 Q40,15 51,9 L55,17 Q59,30 71,30 Q64,42 49,36 Q40,32 31,36 Q16,42 9,30 Z" />
-        <path android:fillColor="#FFF4E4"
-            android:pathData="M34,24 Q34,18 40,18 Q46,18 46,24 Q46,27 43,28 L43,31 L37,31 L37,28 Q34,27 34,24 Z" />
-        <path android:fillColor="#26233A"
-            android:pathData="M36.5,23 L39,23 L39,25.5 L36.5,25.5 Z M41,23 L43.5,23 L43.5,25.5 L41,25.5 Z" />
-    </group>
+    <path android:fillColor="#15131F" android:pathData="M0,0 H320 V180 H0 Z" />
+    <path android:fillColor="#ED284D"
+        android:pathData="M58,67 H96 Q110,67 110,81 V99 Q110,113 96,113 H58 Q44,113 44,99 V81 Q44,67 58,67 Z" />
+    <path android:fillColor="#FFF4E4" android:pathData="M71,77 L91,90 L71,103 Z" />
+    <path android:strokeColor="#FFF4E4" android:strokeWidth="6"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M124,74 L131,106 L138,85 L145,106 L152,74
+            M159,95 H175 Q175,84 167,84 Q159,84 159,95 Q159,106 168,106 Q172,106 175,103
+            M183,74 H205 M194,74 V106
+            M211,85 V98 Q211,106 218,106 Q226,106 226,98 M226,85 V106
+            M237,73 V106 M237,94 Q237,85 245,85 Q253,85 253,95 Q253,106 245,106 Q237,106 237,98
+            M261,95 H277 Q277,84 269,84 Q261,84 261,95 Q261,106 270,106 Q274,106 277,103" />
 </vector>
