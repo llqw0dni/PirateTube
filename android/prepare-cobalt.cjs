@@ -18,8 +18,8 @@ const build = 'cobalt/android/BUILD.gn';
 const resources = 'cobalt/shell/android/BUILD.gn';
 const manifest = 'cobalt/shell/android/shell_apk/AndroidManifest.xml.jinja2';
 const resourceRoot = 'cobalt/shell/android/';
-const icon = 'java/res/mipmap-anydpi/ic_piratetube.xml';
-const banner = 'java/res/drawable-nodpi/piratetube_banner.xml';
+const icon = 'java/res/mipmap-anydpi/ic_wetube.xml';
+const banner = 'java/res/drawable-nodpi/wetube_banner.xml';
 const translations = ['de', 'es', 'fr', 'it', 'pl', 'pl-rSP', 'szl'];
 const original = file => git('show', `HEAD:${file}`);
 const replace = (source, before, after) => {
@@ -52,10 +52,10 @@ const changes = new Map([
   [document, replace(docSource.slice(0, start) + nativeLoader + docSource.slice(end),
     scriptInclude, scriptInclude + '\n#include "third_party/blink/renderer/core/script/classic_script.h"')],
   [build, replace(original(build), 'manifest_package=io.gh.reisxd.tizentube.cobalt',
-    'manifest_package=io.github.llqw0dni.piratetube')],
+    'manifest_package=io.github.llqw0dni.wetube')],
   [manifest, replace(replace(replace(original(manifest),
     'application_label %}TizenTube', 'application_label %}WeTube'),
-    '@mipmap/ic_app', '@mipmap/ic_piratetube'), '@drawable/app_banner', '@drawable/piratetube_banner')],
+    '@mipmap/ic_app', '@mipmap/ic_wetube'), '@drawable/app_banner', '@drawable/wetube_banner')],
   [resources, replace(original(resources), '    "java/res/mipmap-hdpi/ic_app.png",',
     [icon, banner, ...translations.map(locale => `java/res/values-${locale}/strings.xml`),
       'java/res/mipmap-hdpi/ic_app.png'].map(file => `    "${file}",`).join('\n'))],
@@ -74,7 +74,7 @@ for (const [file, contents] of changes) {
     fs.writeFileSync(target, contents);
   }
 }
-for (const [source, target] of [['piratetube-icon.xml', icon], ['piratetube-banner.xml', banner]]) {
+for (const [source, target] of [['wetube-icon.xml', icon], ['wetube-banner.xml', banner]]) {
   const destination = path.join(checkout, resourceRoot, target);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   const contents = fs.readFileSync(path.join(__dirname, source));

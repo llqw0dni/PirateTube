@@ -145,7 +145,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Početna stranica pri pokretanju",
-                        "subtitle": "Izaberite podrazumevanu stranicu koja se otvara pri pokretanju TizenTube-a"
+                        "subtitle": "Izaberite podrazumevanu stranicu koja se otvara pri pokretanju WeTube-a"
                     },
                     "sortSubscriptionsByAlphabet": "Sortiraj pretplate po azbuci",
                     "disableChannelsOnSidebar": "Onemogući kanale na bočnoj traci",
@@ -194,8 +194,8 @@
                 }
             },
             "updater": {
-                "title": "TizenTube Cobalt ažuriranje",
-                "menuSubtitle": "Upravljajte TizenTube Cobalt ažuriranjima",
+                "title": "WeTube ažuriranje",
+                "menuSubtitle": "Upravljajte WeTube ažuriranjima",
                 "versionSubtitle": "Trenutna verzija: {{version}}",
                 "options": {
                     "checkForUpdates": "Proveri ažuriranja",
@@ -203,7 +203,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of WeTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -215,15 +215,15 @@
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "TizenTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of TizenTube Cobalt."
+                    "title": "WeTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of WeTube."
                 },
                 "checkFailed": {
-                    "title": "TizenTube update check failed",
+                    "title": "WeTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
-                    "title": "TizenTube Update",
+                    "title": "WeTube Update",
                     "subtitle": "Downloading update, please wait..."
                 }
             },
@@ -235,17 +235,17 @@
             }
         },
         "ttSettings": {
-            "title": "TizenTube podešavanja",
+            "title": "WeTube podešavanja",
             "madeByText": "Autor: Reis Can (reisxd) uz ❤️",
-            "summary": "Otvori TizenTube podešavanja"
+            "summary": "Otvori WeTube podešavanja"
         },
         "supportTT": {
-            "title": "Podrži TizenTube",
-            "subtitle": "❤️ Podržite razvoj TizenTube projekta",
+            "title": "Podrži WeTube",
+            "subtitle": "❤️ Podržite razvoj WeTube projekta",
             "content": {
-                "1": "Ako uživate u korišćenju TizenTube-a i želite da podržite njegov razvoj, razmislite o sledeće:",
+                "1": "Ako uživate u korišćenju WeTube-a i želite da podržite njegov razvoj, razmislite o sledeće:",
                 "2": "1. Označite repozitorijum zvezdicom (Star) na GitHub-u radi bolje vidljivosti.",
-                "3": "2. Podelite TizenTube sa drugima.",
+                "3": "2. Podelite WeTube sa drugima.",
                 "4": "Ako želite da pomognete finansijski, razmislite o donaciji:",
                 "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (preporučeno)",
                 "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
@@ -253,8 +253,8 @@
         }
     },
     "welcomeMsg": {
-        "title": "Dobrodošli u TizenTube",
-        "subtitle": "Idite u podešavanja i kliknite na 'TizenTube podešavanja' za konfiguraciju."
+        "title": "Dobrodošli u WeTube",
+        "subtitle": "Idite u podešavanja i kliknite na 'WeTube podešavanja' za konfiguraciju."
     },
     "sponsorblock": {
         "segments": {
@@ -285,7 +285,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withTizenTube": "with TizenTube",
+        "withWeTube": "with WeTube",
         "share": {
             "title": "Share",
             "button": "Share",

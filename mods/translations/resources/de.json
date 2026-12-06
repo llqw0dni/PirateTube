@@ -151,7 +151,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Startseite beim Start",
-                        "subtitle": "Wähle die Standardseite, die TizenTube beim Start öffnet"
+                        "subtitle": "Wähle die Standardseite, die WeTube beim Start öffnet"
                     },
                     "categories": {
                         "search": "Suchen",
@@ -200,8 +200,8 @@
                 }
             },
             "updater": {
-                "title": "TizenTube Cobalt Updater",
-                "menuSubtitle": "TizenTube Cobalt Updates verwalten",
+                "title": "WeTube Updater",
+                "menuSubtitle": "WeTube Updates verwalten",
                 "versionSubtitle": "Aktuelle Version: {{version}}",
                 "options": {
                     "checkForUpdates": "Nach Updates suchen",
@@ -209,7 +209,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update verfügbar",
-                    "subtitle": "Eine neue Version von TizenTube Cobalt ist verfügbar: {{latestVersion}}, installiert: {{currentVersion}}"
+                    "subtitle": "Eine neue Version von WeTube ist verfügbar: {{latestVersion}}, installiert: {{currentVersion}}"
                 },
                 "releaseDate": "Veröffentlichungsdatum: {{date}}",
                 "updateNow": {
@@ -221,31 +221,31 @@
                     "subtitle": "Später nach Updates suchen."
                 },
                 "upToDate": {
-                    "title": "TizenTube ist auf dem neuesten Stand",
-                    "subtitle": "Sie verwenden die neueste Version ({{version}}) von TizenTube Cobalt."
+                    "title": "WeTube ist auf dem neuesten Stand",
+                    "subtitle": "Sie verwenden die neueste Version ({{version}}) von WeTube."
                 },
                 "checkFailed": {
-                    "title": "Überprüfung auf TizenTube-Updates fehlgeschlagen",
+                    "title": "Überprüfung auf WeTube-Updates fehlgeschlagen",
                     "subtitle": "Es konnten keine Updates gefunden werden."
                 },
                 "downloading": {
-                    "title": "TizenTube-Update",
+                    "title": "WeTube-Update",
                     "subtitle": "Update wird heruntergeladen, bitte warten..."
                 }
             }
         },
         "ttSettings": {
-            "title": "TizenTube-Einstellungen",
+            "title": "WeTube-Einstellungen",
             "madeByText": "Erstellt von Reis Can (reisxd) mit ❤️",
-            "summary": "TizenTube-Einstellungen öffnen"
+            "summary": "WeTube-Einstellungen öffnen"
         },
         "supportTT": {
-            "title": "TizenTube unterstützen",
-            "subtitle": "❤️ Unterstütze TizenTube und seine Entwicklung",
+            "title": "WeTube unterstützen",
+            "subtitle": "❤️ Unterstütze WeTube und seine Entwicklung",
             "content": {
-                "1": "Wenn dir TizenTube gefällt und du seine Entwicklung unterstützen möchtest, ziehe Folgendes in Betracht:",
+                "1": "Wenn dir WeTube gefällt und du seine Entwicklung unterstützen möchtest, ziehe Folgendes in Betracht:",
                 "2": "1. Markiere das GitHub-Repository mit einem Stern, um seine Sichtbarkeit zu erhöhen.",
-                "3": "2. Teile TizenTube mit anderen.",
+                "3": "2. Teile WeTube mit anderen.",
                 "4": "Wenn du finanziell beitragen möchtest, kannst du spenden:",
                 "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (bevorzugt)",
                 "6": "- GitHub Sponsoren: https://github.com/sponsors/reisxd"
@@ -253,8 +253,8 @@
         }
     },
     "welcomeMsg": {
-        "title": "Willkommen bei TizenTube",
-        "subtitle": "Gehe zu den Einstellungen und klicke auf TizenTube-Einstellungen."
+        "title": "Willkommen bei WeTube",
+        "subtitle": "Gehe zu den Einstellungen und klicke auf WeTube-Einstellungen."
     },
     "sponsorblock": {
         "segments": {
@@ -285,7 +285,7 @@
         "pictureInPicture": "Bild-in-Bild",
         "previous": "Zurück",
         "next": "Weiter",
-        "withTizenTube": "mit TizenTube",
+        "withWeTube": "mit WeTube",
         "share": {
             "title": "Share",
             "button": "Share",

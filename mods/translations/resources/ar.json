@@ -194,8 +194,8 @@
                 }
             },
             "updater": {
-                "title": "أداة تحديث TizenTube Cobalt",
-                "menuSubtitle": "إدارة تحديثات TizenTube Cobalt",
+                "title": "أداة تحديث WeTube",
+                "menuSubtitle": "إدارة تحديثات WeTube",
                 "versionSubtitle": "الإصدار الحالي: {{version}}",
                 "options": {
                     "checkForUpdates": "التحقق من التحديثات",
@@ -203,7 +203,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of WeTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -215,15 +215,15 @@
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "TizenTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of TizenTube Cobalt."
+                    "title": "WeTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of WeTube."
                 },
                 "checkFailed": {
-                    "title": "TizenTube update check failed",
+                    "title": "WeTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
-                    "title": "TizenTube Update",
+                    "title": "WeTube Update",
                     "subtitle": "Downloading update, please wait..."
                 }
             },
@@ -235,17 +235,17 @@
             }
         },
         "ttSettings": {
-            "title": "TizenTube إعدادات",
+            "title": "WeTube إعدادات",
             "madeByText": "تم تطويره بواسطة Reis Can (reisxd) مع ❤️",
-            "summary": "فتح إعدادات TizenTube"
+            "summary": "فتح إعدادات WeTube"
         },
         "supportTT": {
-            "title": "دعم TizenTube",
-            "subtitle": "❤️ أظهر دعمك لـ TizenTube وتطويره",
+            "title": "دعم WeTube",
+            "subtitle": "❤️ أظهر دعمك لـ WeTube وتطويره",
             "content": {
-                "1": "إذا كنت تستمتع باستخدام TizenTube وترغب في دعم تطويره، يمكنك القيام بما يلي:",
+                "1": "إذا كنت تستمتع باستخدام WeTube وترغب في دعم تطويره، يمكنك القيام بما يلي:",
                 "2": "1. وضع نجمة على مستودع GitHub لزيادة ظهوره.",
-                "3": "2. مشاركة TizenTube مع الآخرين.",
+                "3": "2. مشاركة WeTube مع الآخرين.",
                 "4": "إذا كنت ترغب في المساهمة ماليًا:",
                 "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (يُفضّل)",
                 "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
@@ -253,8 +253,8 @@
         }
     },
     "welcomeMsg": {
-        "title": "مرحبًا بك في TizenTube",
-        "subtitle": "انتقل إلى الإعدادات واضغط على إعدادات TizenTube."
+        "title": "مرحبًا بك في WeTube",
+        "subtitle": "انتقل إلى الإعدادات واضغط على إعدادات WeTube."
     },
     "sponsorblock": {
         "segments": {
@@ -285,7 +285,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withTizenTube": "with TizenTube",
+        "withWeTube": "with WeTube",
         "share": {
             "title": "Share",
             "button": "Share",

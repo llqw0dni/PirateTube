@@ -28,7 +28,7 @@ export function findFunction(funcName) {
     }
 }
 
-// Patch resolveCommand to be able to change TizenTube settings
+// Patch resolveCommand to be able to change WeTube settings
 
 export function patchResolveCommand() {
     for (const key in window._yttv) {
@@ -37,7 +37,7 @@ export function patchResolveCommand() {
             const ogResolve = window._yttv[key].instance.resolveCommand;
             window._yttv[key].instance.resolveCommand = function (cmd, _) {
                 if (cmd.setClientSettingEndpoint) {
-                    // Command to change client settings. Use TizenTube configuration to change settings.
+                    // Command to change client settings. Use WeTube configuration to change settings.
                     for (const settings of cmd.setClientSettingEndpoint.settingDatas) {
                         if (!settings.clientSettingEnum.item.includes('_')) {
                             for (const setting of cmd.setClientSettingEndpoint.settingDatas) {
@@ -79,12 +79,12 @@ export function patchResolveCommand() {
                     customAction(cmd.playlistEditEndpoint.customAction.action, cmd.playlistEditEndpoint.customAction.parameters);
                     return true;
                 } else if (cmd?.openPopupAction?.uniqueId === 'playback-settings') {
-                    // Patch the playback settings popup to use TizenTube speed settings
+                    // Patch the playback settings popup to use WeTube speed settings
                     const items = cmd.openPopupAction.popup.overlaySectionRenderer.overlay.overlayTwoPanelRenderer.actionPanel.overlayPanelRenderer.content.overlayPanelItemListRenderer.items;
                     for (const item of items) {
                         const iconType = item?.compactLinkRenderer?.icon?.iconType;
                         if (iconType === 'SLOW_MOTION_VIDEO' || iconType === 'SPEEDOMETER') {
-                            item.compactLinkRenderer.subtitle && (item.compactLinkRenderer.subtitle.simpleText = t('player.withTizenTube'));
+                            item.compactLinkRenderer.subtitle && (item.compactLinkRenderer.subtitle.simpleText = t('player.withWeTube'));
                             item.compactLinkRenderer.serviceEndpoint = {
                                 clickTrackingParams: "null",
                                 signalAction: {
@@ -268,7 +268,7 @@ function customAction(action, parameters) {
                     });
                     showToast('WeTube', t('toasts.feedbackSent'));
                 })
-                .catch(err => console.error('TizenTube: failed to send feedback:', err));
+                .catch(err => console.error('WeTube: failed to send feedback:', err));
             break;
         case 'SHARE':
             const videoPlayer = document.querySelector('.html5-video-player');
@@ -364,7 +364,7 @@ async function markFeedback(parameters, tokenIndex, showReasons) {
         ));
         showModal(extractText(dismissal.dismissalReasonsPrompt), overlayPanelItemListRenderer(buttons), 'tt-feedback-reasons');
     } catch (err) {
-        console.error('TizenTube: failed to mark feedback:', err);
+        console.error('WeTube: failed to mark feedback:', err);
     }
 }
 

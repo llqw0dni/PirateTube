@@ -59,7 +59,7 @@
                     "longPress": "Įjungti ilgo paspaudimo veiksmus",
                     "shorts": "Įjungti trumpuosius vaizdo įrašus („Shorts“)",
                     "videoPreviews": "Įjungti vaizdo įrašų peržiūras",
-                    "ttWelcomeMsg": "Rodyti „TizenTube“ pasisveikinimą",
+                    "ttWelcomeMsg": "Rodyti „WeTube“ pasisveikinimą",
                     "guestSignInReminder": "Rodyti svečio prisijungimo priminimą",
                     "reloadHomeOnStartup": "Atnaujinti pagrindinį puslapį paleidžiant"
                 }
@@ -145,7 +145,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Pradinis puslapis paleidžiant",
-                        "subtitle": "Pasirinkite numatytąjį puslapį, kurį „TizenTube“ atidarys paleidimo metu"
+                        "subtitle": "Pasirinkite numatytąjį puslapį, kurį „WeTube“ atidarys paleidimo metu"
                     },
                     "sortSubscriptionsByAlphabet": "Rūšiuoti prenumeratas abėcėlės tvarka",
                     "categories": {
@@ -194,8 +194,8 @@
                 }
             },
             "updater": {
-                "title": "„TizenTube Cobalt“ naujinimo įrankis",
-                "menuSubtitle": "Valdykite „TizenTube Cobalt“ naujinimus",
+                "title": "„WeTube“ naujinimo įrankis",
+                "menuSubtitle": "Valdykite „WeTube“ naujinimus",
                 "versionSubtitle": "Dabartinė versija: {{version}}",
                 "options": {
                     "checkForUpdates": "Tikrinti ar yra naujinimų",
@@ -203,7 +203,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of WeTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -215,15 +215,15 @@
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "TizenTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of TizenTube Cobalt."
+                    "title": "WeTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of WeTube."
                 },
                 "checkFailed": {
-                    "title": "TizenTube update check failed",
+                    "title": "WeTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
-                    "title": "TizenTube Update",
+                    "title": "WeTube Update",
                     "subtitle": "Downloading update, please wait..."
                 }
             },
@@ -235,17 +235,17 @@
             }
         },
         "ttSettings": {
-            "title": "„TizenTube“ nustatymai",
+            "title": "„WeTube“ nustatymai",
             "madeByText": "Sukūrta Reis Can (reisxd) su ❤️",
-            "summary": "Atidaryti „TizenTube“ nustatymus"
+            "summary": "Atidaryti „WeTube“ nustatymus"
         },
         "supportTT": {
-            "title": "Paremkite „TizenTube“",
-            "subtitle": "❤️ Parodykite paramą „TizenTube“ ir jo vystymui",
+            "title": "Paremkite „WeTube“",
+            "subtitle": "❤️ Parodykite paramą „WeTube“ ir jo vystymui",
             "content": {
-                "1": "Jei jums patinka naudotis „TizenTube“ ir norėtumėte paremti projekto vystymą, apsvarstykite šias galimybes:",
+                "1": "Jei jums patinka naudotis „WeTube“ ir norėtumėte paremti projekto vystymą, apsvarstykite šias galimybes:",
                 "2": "1. Pažymėkite „GitHub“ saugyklą žvaigždute, kad padidintumėte jos matomumą.",
-                "3": "2. Pasidalinkite „TizenTube“ su kitais.",
+                "3": "2. Pasidalinkite „WeTube“ su kitais.",
                 "4": "Jei norite prisidėti finansiškai, apsvarstykite galimybę paaukoti:",
                 "5": "- „Buy Me A Coffee“: https://www.buymeacoffee.com/reisxd (pageidautina)",
                 "6": "- „GitHub Sponsors“: https://github.com/sponsors/reisxd"
@@ -253,8 +253,8 @@
         }
     },
     "welcomeMsg": {
-        "title": "Sveiki! Čia – „TizenTube“",
-        "subtitle": "Eikite į nustatymus ir pasirinkite „„TizenTube“ nustatymai“, jei norite juos keisti."
+        "title": "Sveiki! Čia – „WeTube“",
+        "subtitle": "Eikite į nustatymus ir pasirinkite „„WeTube“ nustatymai“, jei norite juos keisti."
     },
     "sponsorblock": {
         "segments": {
@@ -285,7 +285,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withTizenTube": "with TizenTube",
+        "withWeTube": "with WeTube",
         "share": {
             "title": "Share",
             "button": "Share",

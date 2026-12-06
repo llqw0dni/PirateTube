@@ -1,6 +1,9 @@
+const userscript = require('./userscript');
+const userscriptUrl = 'data:application/javascript;base64,' + new Buffer(userscript, 'utf8').toString('base64');
+
 "use strict";
 
-// TizenTube Standalone service
+// WeTube Standalone service
 
 const express = require('express');
 const app = express();
@@ -139,8 +142,8 @@ app.all('*', (req, res) => {
 
                 return response.text().then((text) => {
                     if (req.url.indexOf('/tv') === 0 && req.url.indexOf('/tv_config') === -1) {
-                        // Insert the userscript for TizenTube
-                        text += `<script src="https://cdn.jsdelivr.net/npm/@foxreis/tizentube/dist/userScript.js?ver=${Date.now()}"></script>`;
+                        // Insert the WeTube userscript
+                        text += `<script src="${userscriptUrl}"></script>`;
                     }
 
                     const proxyPrefix = `http://localhost:${PORT}/cors-bypass/`;

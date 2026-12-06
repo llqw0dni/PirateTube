@@ -194,7 +194,7 @@
                 }
             },
             "updater": {
-                "title": "TizenTube Cobalt chu'ghach",
+                "title": "WeTube chu'ghach",
                 "menuSubtitle": "chu'ghach yInuqlI'",
                 "versionSubtitle": "Version: {{version}}",
                 "options": {
@@ -203,7 +203,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of WeTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -215,15 +215,15 @@
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "TizenTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of TizenTube Cobalt."
+                    "title": "WeTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of WeTube."
                 },
                 "checkFailed": {
-                    "title": "TizenTube update check failed",
+                    "title": "WeTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
-                    "title": "TizenTube Update",
+                    "title": "WeTube Update",
                     "subtitle": "Downloading update, please wait..."
                 }
             },
@@ -235,17 +235,17 @@
             }
         },
         "ttSettings": {
-            "title": "TizenTube choHtaHghach",
+            "title": "WeTube choHtaHghach",
             "madeByText": "Reis Can (reisxd) bang ❤️",
-            "summary": "TizenTube choHtaHghach yIpoS"
+            "summary": "WeTube choHtaHghach yIpoS"
         },
         "supportTT": {
-            "title": "TizenTube yIQah",
-            "subtitle": "❤️ TizenTube yIQah",
+            "title": "WeTube yIQah",
+            "subtitle": "❤️ WeTube yIQah",
             "content": {
-                "1": "TizenTube yIQah:",
+                "1": "WeTube yIQah:",
                 "2": "1. GitHub Star yIchu'.",
-                "3": "2. TizenTube yIlatlh.",
+                "3": "2. WeTube yIlatlh.",
                 "4": "Hvep yIQah:",
                 "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd",
                 "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
@@ -253,7 +253,7 @@
         }
     },
     "welcomeMsg": {
-        "title": "TizenTube-Daq yI'el!",
+        "title": "WeTube-Daq yI'el!",
         "subtitle": "choHtaHghach yInuqlI'!"
     },
     "sponsorblock": {
@@ -285,7 +285,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withTizenTube": "with TizenTube",
+        "withWeTube": "with WeTube",
         "share": {
             "title": "Share",
             "button": "Share",

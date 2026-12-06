@@ -1,3 +1,6 @@
+const userscript = require('../userscript');
+const userscriptUrl = 'data:application/javascript;base64,' + new Buffer(userscript, 'utf8').toString('base64');
+
 "use strict";
 
 const fs = require('fs');
@@ -155,7 +158,7 @@ function startServer() {
                                 ''
                             );
 
-                            body = body.replace('</body>', `<script src="https://cdn.jsdelivr.net/npm/@foxreis/tizentube/dist/userScript.js?ver=${Date.now()}"></script></body>`);
+                            body = body.replace('</body>', `<script src="${userscriptUrl}"></script></body>`);
 
                             headers['content-length'] = Buffer.byteLength(body, 'utf8');
                             headers['connection'] = 'close';

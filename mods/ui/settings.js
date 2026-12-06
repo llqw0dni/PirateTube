@@ -53,7 +53,6 @@ export default function modernUI(update, parameters) {
                     value: null,
                     options: {
                         title: option.name,
-                        subtitle: option.link,
                         content: overlayPanelItemListRenderer([
                             overlayMessageRenderer(t('settings.options.socialMedia.qrCodeScanMessage', { name: option.name })),
                             QrCodeRenderer(qrcodes[option.name])

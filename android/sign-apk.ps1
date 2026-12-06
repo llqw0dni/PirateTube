@@ -2,11 +2,12 @@ param(
     [Parameter(Mandatory)][string]$InputApk,
     [Parameter(Mandatory)][string]$OutputApk,
     [Parameter(Mandatory)][string]$BuildTools,
-    [Parameter(Mandatory)][string]$Keystore
+    [Parameter(Mandatory)][string]$Keystore,
+    [string]$KeyAlias = "wetube"
 )
 
 $ErrorActionPreference = 'Stop'
-if (-not $env:PIRATETUBE_STORE_PASSWORD) { throw 'Set PIRATETUBE_STORE_PASSWORD for this process.' }
+if (-not $env:WETUBE_STORE_PASSWORD) { throw 'Set WETUBE_STORE_PASSWORD for this process.' }
 $InputApk = (Resolve-Path -LiteralPath $InputApk).Path
 $Keystore = (Resolve-Path -LiteralPath $Keystore).Path
 $BuildTools = (Resolve-Path -LiteralPath $BuildTools).Path
@@ -17,8 +18,8 @@ $aligned = [System.IO.Path]::GetTempFileName()
 try {
     & "$BuildTools/zipalign.exe" -f -P 16 4 $InputApk $aligned
     if ($LASTEXITCODE) { throw 'APK alignment failed.' }
-    & "$BuildTools/apksigner.bat" sign --ks $Keystore --ks-key-alias piratetube `
-        --ks-pass env:PIRATETUBE_STORE_PASSWORD --out $OutputApk $aligned
+    & "$BuildTools/apksigner.bat" sign --ks $Keystore --ks-key-alias $KeyAlias `
+        --ks-pass env:WETUBE_STORE_PASSWORD --out $OutputApk $aligned
     if ($LASTEXITCODE) { throw 'APK signing failed.' }
     & "$BuildTools/apksigner.bat" verify --verbose --print-certs $OutputApk
     if ($LASTEXITCODE) { throw 'APK signature verification failed.' }

@@ -145,7 +145,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Почетна страница при покретању",
-                        "subtitle": "Изаберите подразумевану страницу која се отвара при покретању ТизенТубе-а"
+                        "subtitle": "Изаберите подразумевану страницу која се отвара при покретању WeTube-а"
                     },
                     "sortSubscriptionsByAlphabet": "Сортирај претплате по азбуци",
                     "disableChannelsOnSidebar": "Онемогући канале на бочној траци",
@@ -194,8 +194,8 @@
                 }
             },
             "updater": {
-                "title": "ТизенТубе Цобалт ажурирање",
-                "menuSubtitle": "Управљајте ТизенТубе Цобалт ажурирањима",
+                "title": "WeTube Цобалт ажурирање",
+                "menuSubtitle": "Управљајте WeTube Цобалт ажурирањима",
                 "versionSubtitle": "Тренутна верзија: {{version}}",
                 "options": {
                     "checkForUpdates": "Провери ажурирања",
@@ -203,7 +203,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of WeTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -215,15 +215,15 @@
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "TizenTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of TizenTube Cobalt."
+                    "title": "WeTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of WeTube."
                 },
                 "checkFailed": {
-                    "title": "TizenTube update check failed",
+                    "title": "WeTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
-                    "title": "TizenTube Update",
+                    "title": "WeTube Update",
                     "subtitle": "Downloading update, please wait..."
                 }
             },
@@ -235,17 +235,17 @@
             }
         },
         "ttSettings": {
-            "title": "ТизенТубе подешавања",
+            "title": "WeTube подешавања",
             "madeByText": "Аутор: Реис Цан (reisxd) уз ❤️",
-            "summary": "Отвори ТизенТубе подешавања"
+            "summary": "Отвори WeTube подешавања"
         },
         "supportTT": {
-            "title": "Подржи ТизенТубе",
-            "subtitle": "❤️ Подржите развој ТизенТубе пројекта",
+            "title": "Подржи WeTube",
+            "subtitle": "❤️ Подржите развој WeTube пројекта",
             "content": {
-                "1": "Ако уживате у коришћењу ТизенТубе-а и желите да подржите његов развој, размотрите следеће:",
+                "1": "Ако уживате у коришћењу WeTube-а и желите да подржите његов развој, размотрите следеће:",
                 "2": "1. Означите репозиторијум звездицом (Стар) на ГитХуб-у ради боље видљивости.",
-                "3": "2. Поделите ТизенТубе са другима.",
+                "3": "2. Поделите WeTube са другима.",
                 "4": "Ако желите да помогнете финансијски, размотрите донацију:",
                 "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (препоручено)",
                 "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
@@ -253,8 +253,8 @@
         }
     },
     "welcomeMsg": {
-        "title": "Добродошли у ТизенТубе",
-        "subtitle": "Идите у подешавања и кликните на 'ТизенТубе подешавања' за конфигурацију."
+        "title": "Добродошли у WeTube",
+        "subtitle": "Идите у подешавања и кликните на 'WeTube подешавања' за конфигурацију."
     },
     "sponsorblock": {
         "segments": {
@@ -285,7 +285,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withTizenTube": "with TizenTube",
+        "withWeTube": "with WeTube",
         "share": {
             "title": "Share",
             "button": "Share",

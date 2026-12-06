@@ -4,6 +4,9 @@ const path = require('path');
 const { XMLParser, XMLBuilder } = require('fast-xml-parser');
 
 async function build() {
+    const userscript = fs.readFileSync(path.join(__dirname, '../../dist/userScript.js'), 'utf8');
+    fs.writeFileSync(path.join(__dirname, 'transpiled/userscript.js'), `module.exports = ${JSON.stringify(userscript)};\n`);
+
     const { code } = await ncc(path.join(__dirname, 'transpiled/index.js'), {
         minify: false
     });

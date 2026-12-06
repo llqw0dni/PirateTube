@@ -1,6 +1,6 @@
 # WeTube for Android TV
 
-The Android source preparation script pins TizenTube Cobalt v2.0.3 at
+The Android source preparation script pins the upstream Cobalt v2.0.3 release at
 `9809b5aae6d820c852bc6cf7095304fb1c92f31a`. It embeds this repository's
 Rollup output in the native client. Cobalt executes it in the main YouTube TV
 document and the built app does not fetch a userscript from a CDN.
@@ -55,13 +55,14 @@ third_party/ninja/ninja -C out/android-arm64_gold cobalt/android:cobalt_apk
 
 For a diagnostic build, use `qa` in the GN command and in the output directory.
 Use Android SDK Build Tools 36 to re-align and sign the resulting ARM64
-`out/android-arm64_gold/apks/Cobalt.apk`. Supply the password in the Windows process environment and keep
-the signing keystore outside the checkout.
+`out/android-arm64_gold/apks/Cobalt.apk`. Set `WETUBE_STORE_PASSWORD` in the Windows process environment and keep the
+signing keystore outside the checkout. Use `-KeyAlias` if your key uses an alias
+other than `wetube`.
 
 ```powershell
 ./android/sign-apk.ps1 -InputApk ./Cobalt.apk -OutputApk ./WeTube-arm64.apk -BuildTools <build-tools-directory> -Keystore <private-keystore>
 ```
 
-WeTube uses the Android application ID `io.github.llqw0dni.piratetube` and its
-own app data. It can install alongside `io.gh.reisxd.tizentube.cobalt`. Updates
-must use the same signing key.
+WeTube uses the Android application ID `io.github.llqw0dni.wetube` and has
+its own app data. Android treats builds with a different application ID as
+separate installs. Updates to WeTube must use the same signing key.

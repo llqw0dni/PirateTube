@@ -1,10 +1,10 @@
-// TizenTube Cobalt Update Checker
+// WeTube Update Checker
 
 import { buttonItem, showModal, showToast, overlayPanelItemListRenderer, scrollPaneRenderer, overlayMessageRenderer } from '../ui/ytUI.js';
 import { configRead } from '../config.js';
 import { t } from 'i18next';
 
-// If TizenTube is not running on Cobalt, do nothing
+// If WeTube is not running on Cobalt, do nothing
 // Add a timeout since reloading the home page while the updater pop up is shown causes the pop up to instantly disappear.
 setTimeout(() => {
     if (window.h5vcc && window.h5vcc.tizentube && configRead('enableUpdater')) {
@@ -16,7 +16,7 @@ setTimeout(() => {
 }, 2500);
 
 function getLatestRelease() {
-    return fetch('https://api.github.com/repos/llqw0dni/PirateTube/releases/latest')
+    return fetch('https://api.github.com/repositories/1456693650/releases/latest')
         .then(response => {
             if (response.status === 404) return null;
             if (!response.ok) {
@@ -96,7 +96,7 @@ function checkForUpdates(showNoUpdateToast) {
                     false
                 )
             } else {
-                console.info('You are using the latest version of TizenTube.');
+                console.info('You are using the latest version of WeTube.');
                 if (showNoUpdateToast) {
                     showToast(t('settings.options.updater.upToDate.title'), t('settings.options.updater.upToDate.subtitle', { version: currentAppVersion }), null);
                 }
