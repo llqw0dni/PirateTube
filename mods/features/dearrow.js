@@ -1,6 +1,7 @@
 import { configChangeEmitter, configRead } from '../config.js';
 
 const branding = new Map();
+const thumbnails = new WeakMap();
 const requestTimeoutMs = 5000;
 const renderTimeoutMs = 2500;
 const maxConcurrentRequests = 12;
@@ -75,11 +76,16 @@ function getBranding(videoId, visible = false) {
   return entry.promise;
 }
 
-function bestCandidate(candidates, isUsable) {
-  if (!Array.isArray(candidates)) return undefined;
-  return candidates.reduce((best, candidate) =>
-    candidate && isUsable(candidate) && (!best || candidate.votes >= best.votes) ? candidate : best,
-  undefined);
+function preferredCandidate(candidates) {
+  if (!Array.isArray(candidates)) return;
+  return candidates.find(candidate => candidate && (candidate.locked || candidate.votes >= 0));
+}
+
+function replacementTitle(data) {
+  const submitted = preferredCandidate(data.titles);
+  if (!submitted?.original && typeof submitted?.title === 'string' && submitted.title.trim()) {
+    return submitted.title;
+  }
 }
 
 function videoCard(item) {
@@ -100,7 +106,8 @@ function videoCard(item) {
       imageKey: 'thumbnails'
     };
   }
-  if (lockup?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') return;
+  if (lockup?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO' &&
+      lockup?.contentType !== 'LOCKUP_CONTENT_TYPE_MUSIC') return;
   const title = lockup.metadata?.lockupMetadataViewModel?.title;
   if (typeof title?.content !== 'string') return;
   return {
@@ -112,7 +119,7 @@ function videoCard(item) {
   };
 }
 
-export async function brandVideoCards(response, skipLockups = false) {
+export async function brandVideoCards(response) {
   if (!configRead('enableDeArrow')) return response;
   const cards = new Map();
   const pending = [response];
@@ -121,7 +128,7 @@ export async function brandVideoCards(response, skipLockups = false) {
     const item = pending.pop();
     if (!item || typeof item !== 'object' || seen.has(item) || item.adSlotRenderer) continue;
     seen.add(item);
-    const card = skipLockups && item.lockupViewModel ? undefined : videoCard(item);
+    const card = videoCard(item);
     if (typeof card?.id === 'string' && /^[\w-]{11}$/.test(card.id)) {
       if (!cards.has(card.id)) cards.set(card.id, []);
       cards.get(card.id).push(card);
@@ -142,18 +149,16 @@ export async function brandVideoCards(response, skipLockups = false) {
   const replacements = Promise.all(Array.from(cards, async ([id, occurrences]) => {
     const data = await getBranding(id);
     if (!canUpdate || !data || !configRead('enableDeArrow')) return;
-    const title = bestCandidate(data.titles, candidate => typeof candidate.title === 'string' && candidate.title.trim());
-    const thumbnail = configRead('enableDeArrowThumbnails') &&
-      bestCandidate(data.thumbnails, candidate => Number.isFinite(candidate.timestamp) && candidate.timestamp >= 0);
+    const title = replacementTitle(data);
+    if (title) {
+      for (const card of occurrences) card.title[card.titleKey] = title;
+    }
+    if (!configRead('enableDeArrowThumbnails') || !occurrences.some(card => card.image)) return;
+    const thumbnail = await loadThumbnail(id, data);
+    if (!canUpdate || !thumbnail || !configRead('enableDeArrow') ||
+        !configRead('enableDeArrowThumbnails')) return;
     for (const card of occurrences) {
-      if (title) card.title[card.titleKey] = title.title;
-      if (thumbnail && card.image) {
-        card.image[card.imageKey] = [{
-          url: `https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID=${id}&time=${thumbnail.timestamp}`,
-          width: 1280,
-          height: 720
-        }];
-      }
+      if (card.image) card.image[card.imageKey] = [{ url: thumbnail, width: 1280, height: 720 }];
     }
   }));
   try {
@@ -173,7 +178,7 @@ export function withBrandedResponses(source) {
         delivery = delivery.then(async () => {
           if (subscriber.closed) return;
           try {
-            await brandVideoCards(response, typeof document === 'object');
+            await brandVideoCards(response);
           } catch (error) {
             console.warn('DeArrow could not process the TV response', error);
           }
@@ -209,7 +214,7 @@ function install() {
   client.fetch = function (request) {
     const response = fetchResponse.apply(this, arguments);
     if (!configRead('enableDeArrow') || typeof response?.subscribe !== 'function' ||
-        !/^\/youtubei\/v1\/(browse|next|search)(?:\?|$)/.test(request?.path)) {
+        !/^(?:\/youtubei\/v1\/)?(?:browse|next|search)(?:\?|$)/.test(request?.path)) {
       return response;
     }
     return withBrandedResponses(response);
@@ -229,15 +234,31 @@ function youtubeVideoId(background) {
   }
 }
 
-function replacementThumbnail(id, data) {
-  const submitted = bestCandidate(data.thumbnails, candidate =>
-    candidate.original || (Number.isFinite(candidate.timestamp) && candidate.timestamp >= 0)
-  );
-  if (submitted?.original || (!submitted && !Number.isFinite(data.randomTime))) return;
-  const url = new URL('https://dearrow-thumb.ajay.app/api/v1/getThumbnail');
-  url.searchParams.set('videoID', id);
-  if (submitted) url.searchParams.set('time', submitted.timestamp);
-  return url.href;
+function loadThumbnail(id, data) {
+  if (!thumbnails.has(data)) {
+    const submitted = preferredCandidate(data.thumbnails);
+    if (submitted?.original || (!submitted && !Number.isFinite(data.randomTime))) return;
+    const url = new URL('https://dearrow-thumb.ajay.app/api/v1/getThumbnail');
+    url.searchParams.set('videoID', id);
+    if (submitted) {
+      if (!Number.isFinite(submitted.timestamp) || submitted.timestamp < 0) return;
+      url.searchParams.set('time', submitted.timestamp);
+    }
+    thumbnails.set(data, new Promise(resolve => {
+      const probe = new Image();
+      const timer = setTimeout(() => resolve(null), requestTimeoutMs);
+      probe.onload = () => {
+        clearTimeout(timer);
+        resolve(url.href);
+      };
+      probe.onerror = () => {
+        clearTimeout(timer);
+        resolve(null);
+      };
+      probe.src = url.href;
+    }));
+  }
+  return thumbnails.get(data);
 }
 
 function watchRenderedCards() {
@@ -271,9 +292,7 @@ function watchRenderedCards() {
           return;
         }
         state.data = data;
-        state.title = bestCandidate(data.titles, candidate =>
-          typeof candidate.title === 'string' && candidate.title.trim()
-        )?.title;
+        state.title = replacementTitle(data);
         schedule();
       });
     }
@@ -285,15 +304,12 @@ function watchRenderedCards() {
     if (!state.data) return;
     if (!state.thumbnailStarted) {
       state.thumbnailStarted = true;
-      const url = replacementThumbnail(id, state.data);
-      if (url) {
-        const probe = new Image();
-        probe.onload = () => {
+      loadThumbnail(id, state.data)?.then(url => {
+        if (url) {
           state.thumbnail = url;
           schedule();
-        };
-        probe.src = url;
-      }
+        }
+      });
     }
     if (state.thumbnail && background !== state.appliedImage) {
       if (youtubeVideoId(background) === id) state.originalImage = background;

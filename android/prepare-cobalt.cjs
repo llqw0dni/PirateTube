@@ -10,7 +10,7 @@ const git = (...args) => execFileSync('git', ['-C', checkout, ...args], { encodi
 if (git('rev-parse', 'HEAD').trim() !== release) throw new Error(`Expected Cobalt commit ${release}`);
 
 const bundle = fs.readFileSync(path.join(__dirname, '../dist/userScript.js'), 'utf8');
-const delimiter = 'PirateTubeJS';
+const delimiter = 'WeTubeJS';
 if (bundle.includes(`)${delimiter}"`)) throw new Error('Bundle contains the C++ raw string terminator');
 
 const document = 'third_party/blink/renderer/core/dom/document.cc';
@@ -34,14 +34,14 @@ const docSource = original(document);
 const start = docSource.indexOf('  // TizenTube userscript injection.');
 const end = docSource.indexOf('  // We have to clear the parser', start);
 if (start < 0 || end < 0) throw new Error('Could not locate the Cobalt userscript loader');
-const nativeLoader = `  // PirateTube embeds its userscript at build time.
+const nativeLoader = `  // WeTube embeds its userscript at build time.
   if (domWindow() && IsInMainFrame() && Url().ProtocolIs("https") &&
       Url().Host() == "www.youtube.com" && Url().GetPath() == "/tv") {
-    static constexpr char kPirateTubeBundle[] =
-#include "third_party/blink/renderer/core/dom/piratetube_bundle.inc"
+    static constexpr char kWeTubeBundle[] =
+#include "third_party/blink/renderer/core/dom/wetube_bundle.inc"
         ;
     // The minified script can contain a literal NUL inside a JavaScript string.
-    const std::string_view bundle(kPirateTubeBundle, sizeof(kPirateTubeBundle) - 1);
+    const std::string_view bundle(kWeTubeBundle, sizeof(kWeTubeBundle) - 1);
     ClassicScript::CreateUnspecifiedScript(String::FromUTF8(bundle))
         ->RunScript(domWindow());
   }
@@ -59,7 +59,7 @@ const changes = new Map([
   [resources, replace(original(resources), '    "java/res/mipmap-hdpi/ic_app.png",',
     [icon, banner, ...translations.map(locale => `java/res/values-${locale}/strings.xml`),
       'java/res/mipmap-hdpi/ic_app.png'].map(file => `    "${file}",`).join('\n'))],
-  [path.posix.join(path.posix.dirname(document), 'piratetube_bundle.inc'),
+  [path.posix.join(path.posix.dirname(document), 'wetube_bundle.inc'),
     `R"${delimiter}(${bundle})${delimiter}"\n`]
 ]);
 

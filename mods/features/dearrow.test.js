@@ -22,7 +22,7 @@ test('brands shelf and continuation cards, skips Shorts and non-video cards, and
   globalThis.fetch = async url => {
     ids.push(new URL(url).searchParams.get('videoID'));
     return { ok: true, json: async () => ({
-      titles: [{ votes: 1, title: 'Other' }, { votes: 7, title: 'Replacement' }]
+      titles: [{ votes: 7, title: 'Replacement' }, { votes: 1, title: 'Other' }]
     }) };
   };
   const direct = tile('12345678901');
@@ -100,6 +100,64 @@ test('hooks a TV registry that exposes get but no maps API', async () => {
     });
   });
   assert.equal(response.items[0].tileRenderer.metadata.tileMetadataRenderer.title.simpleText, 'Through TV client');
+});
+
+test('brands modern TV lockups in the browser and honors original and locked submissions', async () => {
+  const preferred = lockup('12345678910', 'LOCKUP_CONTENT_TYPE_MUSIC');
+  const original = lockup('12345678911');
+  const unavailable = lockup('12345678912');
+  for (const card of [preferred, original, unavailable]) {
+    card.lockupViewModel.contentImage = {
+      thumbnailViewModel: { image: { sources: [{ url: 'https://i.ytimg.com/original.jpg' }] } }
+    };
+  }
+  globalThis.fetch = async url => {
+    const id = new URL(url).searchParams.get('videoID');
+    const keep = id === original.lockupViewModel.contentId;
+    return {
+      ok: true,
+      json: async () => ({
+        titles: [
+          { title: 'Untrusted', votes: -1 },
+          { title: 'Replacement', original: keep, votes: 1, locked: true },
+          { title: 'Other', votes: 20 }
+        ],
+        thumbnails: [
+          { timestamp: keep ? null : 12, original: keep, votes: 1, locked: true },
+          { timestamp: 30, votes: 20 }
+        ]
+      })
+    };
+  };
+  globalThis.document = {};
+  globalThis.Image = class {
+    set src(url) {
+      queueMicrotask(() => url.includes(unavailable.lockupViewModel.contentId) ? this.onerror() : this.onload());
+    }
+  };
+  class Observable {
+    constructor(subscribe) { this.subscribe = subscribe; }
+  }
+  try {
+    await new Promise((resolve, reject) => {
+      const source = new Observable(subscriber => {
+        subscriber.next({ items: [preferred, original, unavailable] });
+        subscriber.complete();
+      });
+      withBrandedResponses(source).subscribe({ next() {}, error: reject, complete: resolve });
+    });
+    const title = card => card.lockupViewModel.metadata.lockupMetadataViewModel.title.content;
+    const thumbnail = card => card.lockupViewModel.contentImage.thumbnailViewModel.image.sources[0].url;
+    assert.equal(title(preferred), 'Replacement');
+    assert.match(thumbnail(preferred), /videoID=12345678910&time=12$/);
+    assert.equal(title(original), 'Original');
+    assert.equal(thumbnail(original), 'https://i.ytimg.com/original.jpg');
+    assert.equal(title(unavailable), 'Replacement');
+    assert.equal(thumbnail(unavailable), 'https://i.ytimg.com/original.jpg');
+  } finally {
+    delete globalThis.document;
+    delete globalThis.Image;
+  }
 });
 
 test('queues branding beyond 24 cards and accepts a response slower than the old deadline', async () => {
