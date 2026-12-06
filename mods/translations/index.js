@@ -4,7 +4,7 @@ import resources from './i18nResources.js';
 function applyWeTubeBranding(strings) {
   for (const [key, value] of Object.entries(strings)) {
     if (typeof value === 'string') {
-      strings[key] = value.replace(/https?:\/\/\S+|TizenTube(?: Cobalt)?/g, match =>
+      strings[key] = value.replace(/https?:\/\/\S+|(?:TizenTube(?: Cobalt)?|ТизенТубе)/g, match =>
         match.startsWith('http') ? match : 'WeTube'
       );
     } else if (value && !Array.isArray(value)) {
