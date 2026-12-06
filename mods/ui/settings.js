@@ -20,7 +20,6 @@ export default function modernUI(update, parameters) {
                     overlayMessageRenderer(t('settings.supportTT.content.2')),
                     overlayMessageRenderer(t('settings.supportTT.content.3')),
                     overlayMessageRenderer(t('settings.supportTT.content.4')),
-                    overlayMessageRenderer(t('settings.supportTT.content.5')),
                     overlayMessageRenderer(t('settings.supportTT.content.6'))
                 ])
             }
@@ -32,7 +31,7 @@ export default function modernUI(update, parameters) {
             options: [
                 {
                     name: 'GitHub',
-                    link: 'https://github.com/reisxd/TizenTube',
+                    link: 'https://github.com/llqw0dni/PirateTube',
                 },
                 {
                     name: 'YouTube',
@@ -53,10 +52,6 @@ export default function modernUI(update, parameters) {
                 {
                     name: t('settings.options.socialMedia.website'),
                     link: 'https://tizentube.6513006.xyz',
-                },
-                {
-                    name: 'Buy Me A Coffee',
-                    link: 'https://www.buymeacoffee.com/reisxd',
                 },
                 {
                     name: t('settings.options.socialMedia.githubSponsors'),

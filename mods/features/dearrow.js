@@ -1,4 +1,4 @@
-import { configRead } from '../config.js';
+import { configChangeEmitter, configRead } from '../config.js';
 
 const branding = new Map();
 const requestTimeoutMs = 5000;
@@ -48,9 +48,15 @@ async function fetchBranding(videoId) {
   }
 }
 
-function getBranding(videoId) {
+function getBranding(videoId, visible = false) {
   const cached = branding.get(videoId);
-  if (cached && cached.expires > Date.now()) return cached.promise;
+  if (cached && cached.expires > Date.now()) {
+    if (visible) {
+      const position = waiting.findIndex(request => request.entry === cached);
+      if (position > 0) waiting.unshift(waiting.splice(position, 1)[0]);
+    }
+    return cached.promise;
+  }
   if (branding.size >= 500) {
     for (const [id, entry] of branding) {
       if (entry.expires === Infinity) continue;
@@ -59,7 +65,11 @@ function getBranding(videoId) {
     }
   }
   const entry = { expires: Infinity };
-  entry.promise = new Promise(resolve => waiting.push({ videoId, entry, resolve }));
+  entry.promise = new Promise(resolve => {
+    const request = { videoId, entry, resolve };
+    if (visible) waiting.unshift(request);
+    else waiting.push(request);
+  });
   branding.set(videoId, entry);
   startQueuedRequests();
   return entry.promise;
@@ -102,7 +112,7 @@ function videoCard(item) {
   };
 }
 
-export async function brandVideoCards(response) {
+export async function brandVideoCards(response, skipLockups = false) {
   if (!configRead('enableDeArrow')) return response;
   const cards = new Map();
   const pending = [response];
@@ -111,7 +121,7 @@ export async function brandVideoCards(response) {
     const item = pending.pop();
     if (!item || typeof item !== 'object' || seen.has(item) || item.adSlotRenderer) continue;
     seen.add(item);
-    const card = videoCard(item);
+    const card = skipLockups && item.lockupViewModel ? undefined : videoCard(item);
     if (typeof card?.id === 'string' && /^[\w-]{11}$/.test(card.id)) {
       if (!cards.has(card.id)) cards.set(card.id, []);
       cards.get(card.id).push(card);
@@ -163,7 +173,7 @@ export function withBrandedResponses(source) {
         delivery = delivery.then(async () => {
           if (subscriber.closed) return;
           try {
-            await brandVideoCards(response);
+            await brandVideoCards(response, typeof document === 'object');
           } catch (error) {
             console.warn('DeArrow could not process the TV response', error);
           }
@@ -206,4 +216,126 @@ function install() {
   };
 }
 
-export default install;
+const lockupSelector = 'yt-lockup-view-model';
+const imageSelector = 'thumbnail image';
+const titleSelector = 'yt-lockup-metadata-view-model > yt-core-attributed-string';
+
+function youtubeVideoId(background) {
+  const url = background.match(/^url\(["']?(https?:\/\/[^"')]+)/)?.[1];
+  if (!url) return;
+  const { hostname, pathname } = new URL(url);
+  if (hostname === 'i.ytimg.com' || hostname.endsWith('.ytimg.com')) {
+    return pathname.match(/^\/(?:vi|vi_webp)\/([\w-]{11})\//)?.[1];
+  }
+}
+
+function replacementThumbnail(id, data) {
+  const submitted = bestCandidate(data.thumbnails, candidate =>
+    candidate.original || (Number.isFinite(candidate.timestamp) && candidate.timestamp >= 0)
+  );
+  if (submitted?.original || (!submitted && !Number.isFinite(data.randomTime))) return;
+  const url = new URL('https://dearrow-thumb.ajay.app/api/v1/getThumbnail');
+  url.searchParams.set('videoID', id);
+  if (submitted) url.searchParams.set('time', submitted.timestamp);
+  return url.href;
+}
+
+function watchRenderedCards() {
+  const visibleCards = new WeakMap();
+  let scheduled = false;
+
+  function updateCard(card) {
+    const image = card.querySelector(imageSelector);
+    const title = card.querySelector(titleSelector);
+    if (!title || !image || !card.querySelector('yt-thumbnail-badge-view-model')) return;
+    let state = visibleCards.get(card);
+    const background = image.style.backgroundImage;
+    const id = youtubeVideoId(background) || (background === state?.appliedImage ? state.id : undefined);
+    if (!id) return;
+
+    if (state?.id !== id) {
+      state = { id, originalImage: background, originalTitle: title.textContent };
+      visibleCards.set(card, state);
+    }
+    if (!configRead('enableDeArrow')) {
+      if (title.textContent === state.title) title.textContent = state.originalTitle;
+      if (background === state.appliedImage) image.style.backgroundImage = state.originalImage;
+      return;
+    }
+    if (!state.data && !state.pending && (!state.retryAt || Date.now() >= state.retryAt)) {
+      state.pending = true;
+      getBranding(id, true).then(data => {
+        state.pending = false;
+        if (!data) {
+          state.retryAt = Date.now() + 5000;
+          return;
+        }
+        state.data = data;
+        state.title = bestCandidate(data.titles, candidate =>
+          typeof candidate.title === 'string' && candidate.title.trim()
+        )?.title;
+        schedule();
+      });
+    }
+    if (state.title && title.textContent !== state.title) title.textContent = state.title;
+    if (!configRead('enableDeArrowThumbnails')) {
+      if (background === state.appliedImage) image.style.backgroundImage = state.originalImage;
+      return;
+    }
+    if (!state.data) return;
+    if (!state.thumbnailStarted) {
+      state.thumbnailStarted = true;
+      const url = replacementThumbnail(id, state.data);
+      if (url) {
+        const probe = new Image();
+        probe.onload = () => {
+          state.thumbnail = url;
+          schedule();
+        };
+        probe.src = url;
+      }
+    }
+    if (state.thumbnail && background !== state.appliedImage) {
+      if (youtubeVideoId(background) === id) state.originalImage = background;
+      image.style.backgroundImage = `url("${state.thumbnail}")`;
+      state.appliedImage = image.style.backgroundImage;
+    }
+  }
+
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      for (const card of document.querySelectorAll(lockupSelector)) {
+        const { top, right, bottom, left, height } = card.getBoundingClientRect();
+        if (height && top < innerHeight + 160 && bottom > -160 && left < innerWidth + 160 && right > -160) {
+          updateCard(card);
+        }
+      }
+    });
+  }
+
+  new MutationObserver(mutations => {
+    if (mutations.some(({ type, target }) =>
+      type === 'childList' || target.closest(lockupSelector)
+    )) schedule();
+  }).observe(document, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['style', 'src']
+  });
+  window.addEventListener('scroll', schedule, true);
+  window.addEventListener('resize', schedule);
+  window.addEventListener('keydown', schedule);
+  configChangeEmitter.addEventListener('configChange', ({ detail: { key } }) => {
+    if (key === 'enableDeArrow' || key === 'enableDeArrowThumbnails') schedule();
+  });
+  schedule();
+}
+
+export default function installDeArrow() {
+  if (typeof document === 'object') watchRenderedCards();
+  install();
+}
