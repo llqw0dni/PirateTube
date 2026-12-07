@@ -82,3 +82,7 @@ for (const [source, target] of [['wetube-icon.png', icon], ['wetube-banner.xml',
     fs.writeFileSync(destination, contents);
   }
 }
+
+// The previous WeTube build generated a vector with the same resource name.
+const previousIcon = path.join(checkout, resourceRoot, 'java/res/mipmap-anydpi/ic_wetube.xml');
+if (fs.existsSync(previousIcon)) fs.unlinkSync(previousIcon);
