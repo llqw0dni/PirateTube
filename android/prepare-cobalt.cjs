@@ -18,7 +18,7 @@ const build = 'cobalt/android/BUILD.gn';
 const resources = 'cobalt/shell/android/BUILD.gn';
 const manifest = 'cobalt/shell/android/shell_apk/AndroidManifest.xml.jinja2';
 const resourceRoot = 'cobalt/shell/android/';
-const icon = 'java/res/mipmap-anydpi/ic_wetube.xml';
+const icon = 'java/res/mipmap-xxxhdpi/ic_wetube.png';
 const banner = 'java/res/drawable-nodpi/wetube_banner.xml';
 const translations = ['de', 'es', 'fr', 'it', 'pl', 'pl-rSP', 'szl'];
 const original = file => git('show', `HEAD:${file}`);
@@ -74,7 +74,7 @@ for (const [file, contents] of changes) {
     fs.writeFileSync(target, contents);
   }
 }
-for (const [source, target] of [['wetube-icon.xml', icon], ['wetube-banner.xml', banner]]) {
+for (const [source, target] of [['wetube-icon.png', icon], ['wetube-banner.xml', banner]]) {
   const destination = path.join(checkout, resourceRoot, target);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   const contents = fs.readFileSync(path.join(__dirname, source));
