@@ -214,7 +214,7 @@ function install() {
   client.fetch = function (request) {
     const response = fetchResponse.apply(this, arguments);
     if (!configRead('enableDeArrow') || typeof response?.subscribe !== 'function' ||
-        !/^(?:\/youtubei\/v1\/)?(?:browse|next|search)(?:\?|$)/.test(request?.path)) {
+        !/^(?:\/youtubei\/v1\/)?search(?:\?|$)/.test(request?.path)) {
       return response;
     }
     return withBrandedResponses(response);
@@ -222,8 +222,23 @@ function install() {
 }
 
 const lockupSelector = 'yt-lockup-view-model';
-const imageSelector = 'thumbnail image';
-const titleSelector = 'yt-lockup-metadata-view-model > yt-core-attributed-string';
+const tileSelector = 'ytlr-tile-renderer';
+const cardSelector = [lockupSelector, tileSelector].join(', ');
+
+function renderedCard(card) {
+  if (card.matches(tileSelector)) {
+    if (!card.querySelector('ytlr-thumbnail-overlay-time-status-renderer')) return;
+    return {
+      image: card.querySelector('ytlr-tile-header-renderer ytlr-thumbnail-details'),
+      title: card.querySelector('ytlr-tile-metadata-renderer yt-formatted-string')
+    };
+  }
+  if (!card.querySelector('yt-thumbnail-badge-view-model')) return;
+  return {
+    image: card.querySelector('thumbnail image'),
+    title: card.querySelector('yt-lockup-metadata-view-model > yt-core-attributed-string')
+  };
+}
 
 function youtubeVideoId(background) {
   const url = background.match(/^url\(["']?(https?:\/\/[^"')]+)/)?.[1];
@@ -266,9 +281,9 @@ function watchRenderedCards() {
   let scheduled = false;
 
   function updateCard(card) {
-    const image = card.querySelector(imageSelector);
-    const title = card.querySelector(titleSelector);
-    if (!title || !image || !card.querySelector('yt-thumbnail-badge-view-model')) return;
+    const parts = renderedCard(card);
+    if (!parts?.title || !parts.image) return;
+    const { image, title } = parts;
     let state = visibleCards.get(card);
     const background = image.style.backgroundImage;
     const id = youtubeVideoId(background) || (background === state?.appliedImage ? state.id : undefined);
@@ -278,6 +293,8 @@ function watchRenderedCards() {
       state = { id, originalImage: background, originalTitle: title.textContent };
       visibleCards.set(card, state);
     }
+    if (background !== state.appliedImage) state.originalImage = background;
+    if (title.textContent !== state.title) state.originalTitle = title.textContent;
     if (!configRead('enableDeArrow')) {
       if (title.textContent === state.title) title.textContent = state.originalTitle;
       if (background === state.appliedImage) image.style.backgroundImage = state.originalImage;
@@ -289,6 +306,7 @@ function watchRenderedCards() {
         state.pending = false;
         if (!data) {
           state.retryAt = Date.now() + 5000;
+          setTimeout(schedule, 5000);
           return;
         }
         state.data = data;
@@ -312,7 +330,6 @@ function watchRenderedCards() {
       });
     }
     if (state.thumbnail && background !== state.appliedImage) {
-      if (youtubeVideoId(background) === id) state.originalImage = background;
       image.style.backgroundImage = `url("${state.thumbnail}")`;
       state.appliedImage = image.style.backgroundImage;
     }
@@ -323,7 +340,7 @@ function watchRenderedCards() {
     scheduled = true;
     requestAnimationFrame(() => {
       scheduled = false;
-      for (const card of document.querySelectorAll(lockupSelector)) {
+      for (const card of document.querySelectorAll(cardSelector)) {
         const { top, right, bottom, left, height } = card.getBoundingClientRect();
         if (height && top < innerHeight + 160 && bottom > -160 && left < innerWidth + 160 && right > -160) {
           updateCard(card);
@@ -333,11 +350,14 @@ function watchRenderedCards() {
   }
 
   new MutationObserver(mutations => {
-    if (mutations.some(({ type, target }) =>
-      type === 'childList' || target.closest(lockupSelector)
-    )) schedule();
+    if (mutations.some(({ type, target }) => {
+      if (type === 'childList') return true;
+      const element = type === 'characterData' ? target.parentElement : target;
+      return element?.closest(cardSelector);
+    })) schedule();
   }).observe(document, {
     childList: true,
+    characterData: true,
     subtree: true,
     attributes: true,
     attributeFilter: ['style', 'src']
