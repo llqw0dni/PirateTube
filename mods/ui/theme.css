@@ -1,0 +1,26 @@
+ytlr-guide-response yt-focus-container {
+    background-color: var(--wetube-guide-background);
+}
+
+#container {
+    background-color: var(--wetube-route-background) !important;
+}
+
+:root[data-wetube-oled] {
+    --wetube-guide-background: #000 !important;
+    --wetube-route-background: #000 !important;
+}
+
+:root[data-wetube-oled] body {
+    background-color: var(--wetube-route-background);
+}
+
+:root[data-wetube-oled] ytlr-search-bar ytlr-text-box:not(:focus-within):not(.zylon-focus),
+:root[data-wetube-oled] ytlr-search-voice-mic-button:not(:focus-within):not(.zylon-focus) {
+    background-color: var(--wetube-original-background);
+}
+
+:root[data-wetube-oled] ytlr-animated-overlay > .AmQJbe,
+:root[data-wetube-oled] ytlr-animated-overlay ytlr-compact-link-renderer:not(.zylon-focus):not(:focus-within) {
+    background-color: var(--wetube-original-background);
+}

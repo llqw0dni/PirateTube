@@ -120,6 +120,7 @@
                 "title": "User Interface Settings",
                 "subtitle": "Customize the UI to your liking",
                 "options": {
+                    "oledTheme": "OLED black",
                     "hideWatchedVideos": {
                         "title": "Hide Watched Videos",
                         "options": {

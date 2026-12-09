@@ -1,3 +1,4 @@
+export const defaultThemeBackground = "#0f0f0f";
 const CONFIG_KEY = 'ytaf-configuration';
 const defaultConfig = {
   enableAdBlock: true,
@@ -22,8 +23,9 @@ const defaultConfig = {
   enableDeArrow: true,
   enableDeArrowThumbnails: true,
   showDeArrowUnavailable: true,
-  focusContainerColor: '#0f0f0f',
-  routeColor: '#0f0f0f',
+  enableOLEDTheme: false,
+  focusContainerColor: defaultThemeBackground,
+  routeColor: defaultThemeBackground,
   enableFixedUI: (window.h5vcc) ? false : true,
   enableHqThumbnails: false,
   enableChapters: true,

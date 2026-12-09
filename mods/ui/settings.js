@@ -447,6 +447,10 @@ export default function modernUI(update, parameters) {
             },
             options: [
                 {
+                    name: t('settings.options.uiSettings.options.oledTheme'),
+                    value: 'enableOLEDTheme'
+                },
+                {
                     name: t('settings.options.uiSettings.options.hideWatchedVideos.title'),
                     icon: 'VISIBILITY_OFF',
                     value: null,
