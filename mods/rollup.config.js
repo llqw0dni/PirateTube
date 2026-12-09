@@ -13,7 +13,7 @@ export default {
     plugins: [
         json(),
         string({
-            include: ["**/*.css", fileURLToPath(new URL('../LICENSE', import.meta.url))],
+            include: ["**/*.css", "**/*.svg", fileURLToPath(new URL('../LICENSE', import.meta.url))],
         }),
         nodeResolve({
             browser: true,

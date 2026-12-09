@@ -22,6 +22,10 @@ const resourceRoot = 'cobalt/shell/android/';
 const icon = 'java/res/mipmap-xxxhdpi/ic_wetube.png';
 const banner = 'java/res/drawable-nodpi/wetube_banner.png';
 const translations = ['de', 'es', 'fr', 'it', 'pl', 'pl-rSP', 'szl'];
+const version = require('./version.json');
+if (!/^\d+\.\d+\.\d+$/.test(version.name) || !Number.isSafeInteger(version.code) || version.code < 1) {
+  throw new Error('Invalid WeTube Android version');
+}
 const original = file => git('show', `HEAD:${file}`);
 const replace = (source, before, after) => {
   const index = source.indexOf(before);
@@ -52,8 +56,10 @@ const scriptInclude = '#include "third_party/blink/renderer/bindings/core/v8/scr
 const changes = new Map([
   [document, replace(docSource.slice(0, start) + nativeLoader + docSource.slice(end),
     scriptInclude, scriptInclude + '\n#include "third_party/blink/renderer/core/script/classic_script.h"')],
-  [build, replace(original(build), 'manifest_package=io.gh.reisxd.tizentube.cobalt',
-    'manifest_package=io.github.llqw0dni.wetube')],
+  [build, replace(replace(replace(original(build),
+    'manifest_package=io.gh.reisxd.tizentube.cobalt', 'manifest_package=io.github.llqw0dni.wetube'),
+    'version_code = "202"', `version_code = "${version.code}"`),
+    'version_name = "2.0.2"', `version_name = "${version.name}"`)],
   [dial, replace(replace(original(dial), 'return "TizenTube";', 'return "WeTube";'),
     'return "TizenTube ("', 'return "WeTube ("')],
   [manifest, replace(replace(replace(original(manifest),

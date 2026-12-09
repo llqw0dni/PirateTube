@@ -1,4 +1,4 @@
-import { configRead } from '../config.js';
+import { configRead, configWrite } from '../config.js';
 import installDeArrow from './dearrow.js';
 import Chapters from '../ui/chapters.js';
 import resolveCommand from '../resolveCommand.js';
@@ -284,9 +284,12 @@ JSON.parse = function () {
 
     if (r?.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer?.header?.channelHeaderRenderer?.buttons) {
       let browseId = null;
-      const title = r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.header.channelHeaderRenderer.title.simpleText;
-      for (const service of r.responseContext.serviceTrackingParams) {
-        for (const param of service.params) {
+      const header = r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.header.channelHeaderRenderer;
+      const title = header.title?.simpleText;
+      const avatar = header.avatar?.thumbnails?.find(item =>
+        /^https:\/\/yt3\.(?:googleusercontent|ggpht)\.com\//.test(item?.url))?.url;
+      for (const service of r.responseContext?.serviceTrackingParams || []) {
+        for (const param of service.params || []) {
           if (param.key === 'browse_id') {
             browseId = param.value;
             break;
@@ -295,20 +298,25 @@ JSON.parse = function () {
         if (browseId) break;
       }
 
-      const inSidebar = configRead('sidebarContentsOrder')?.some(orderItem =>
-        (typeof orderItem === 'object' ? orderItem.browseId : orderItem) === browseId);
+      if (!browseId || !title) return r;
+      const order = configRead('sidebarContentsOrder');
+      const pinned = order?.find(item => item && typeof item === 'object' && item.browseId === browseId);
+      if (pinned && avatar && pinned.avatar !== avatar) {
+        configWrite('sidebarContentsOrder', order.map(item => item === pinned ? { ...item, avatar } : item));
+      }
 
-      r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.header.channelHeaderRenderer.buttons.push({
+      header.buttons.push({
         buttonRenderer: ButtonRenderer(
           false,
-          inSidebar ? t('settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar') : t('settings.options.uiSettings.options.sortSidebarContents.addToSidebar'),
-          inSidebar ? 'REMOVE' : 'ADD',
+          pinned ? t('settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar') : t('settings.options.uiSettings.options.sortSidebarContents.addToSidebar'),
+          pinned ? 'REMOVE' : 'ADD',
           {
             customAction: {
               action: 'ADD_OR_REMOVE_CHANNEL_TO_SIDEBAR',
               parameters: {
                 browseId,
-                title
+                title,
+                avatar
               }
             }
           }

@@ -160,15 +160,14 @@ div[idomkey="shadow"] {
 }
 
 [data-wetube-no-dearrow]::after {
-  content: "DA";
+  content: "";
   position: absolute;
-  top: .5em;
-  left: .5em;
+  top: .35rem;
+  left: .35rem;
   z-index: 3;
   pointer-events: none;
-  padding: .2em .35em;
-  border-radius: .28em;
-  background: linear-gradient(135deg, transparent 46%, #fff 47%, #fff 52%, transparent 53%), #161616ed;
-  color: #fff;
-  font: bold .65rem/1.1 sans-serif;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: .2rem;
+  background: #be1725 center / 85% no-repeat;
 }

@@ -303,14 +303,16 @@ function customAction(action, parameters) {
             showGuideSettings(parameters);
             break;
         case 'ADD_OR_REMOVE_CHANNEL_TO_SIDEBAR':
+            if (!parameters?.browseId || !parameters.title) break;
             const sortedSidebarContents = configRead('sidebarContentsOrder');
 
-            if (sortedSidebarContents.find(item => item.browseId === parameters.browseId)) {
-                sortedSidebarContents.splice(sortedSidebarContents.findIndex(item => item.browseId === parameters.browseId), 1);
+            if (sortedSidebarContents.find(item => item?.browseId === parameters.browseId)) {
+                sortedSidebarContents.splice(sortedSidebarContents.findIndex(item => item?.browseId === parameters.browseId), 1);
             } else {
                 sortedSidebarContents.push({
                     browseId: parameters.browseId,
                     title: parameters.title,
+                    avatar: parameters.avatar,
                 });
             }
             configWrite('sidebarContentsOrder', sortedSidebarContents);

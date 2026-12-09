@@ -1,6 +1,7 @@
 /*global navigate*/
 import '../spatial-navigation-polyfill.js';
-import css from './ui.css';
+import baseCss from './ui.css';
+import deArrowUnavailable from './dearrow-unavailable.svg';
 import { configRead, configWrite } from '../config.js';
 import updateStyle from './theme.js';
 import { showToast } from './ytUI.js';
@@ -9,6 +10,12 @@ import resolveCommand, { patchResolveCommand } from '../resolveCommand.js';
 import { pipToFullscreen } from '../features/pictureInPicture.js';
 import getCommandExecutor from './customCommandExecution.js';
 import { t } from 'i18next';
+
+const badgeImage = encodeURIComponent(deArrowUnavailable);
+const css = `${baseCss}
+[data-wetube-no-dearrow]::after {
+  background-image: url("data:image/svg+xml,${badgeImage}");
+}`;
 
 // It just works, okay?
 const interval = setInterval(() => {

@@ -46,6 +46,9 @@ JSON.parse = function () {
 
             for (const orderItem of order) {
                 if (typeof orderItem === 'object' && orderItem !== null) {
+                    if (copiedItems.some(item => item.guideEntryRenderer?.navigationEndpoint?.browseEndpoint?.browseId === orderItem.browseId)) {
+                        continue;
+                    }
                     const customItem = GuideEntryRenderer(
                         orderItem.title,
                         {
@@ -53,7 +56,8 @@ JSON.parse = function () {
                                 browseId: orderItem.browseId
                             }
                         },
-                        'PERSON'
+                        orderItem.avatar ? undefined : 'PERSON',
+                        orderItem.avatar
                     );
                     copiedItems.push(customItem);
                 }
@@ -98,7 +102,8 @@ JSON.parse = function () {
                     disabledSidebarContents.includes(item.navigationEndpoint?.browseEndpoint ?
                         item.navigationEndpoint.browseEndpoint.browseId :
                         'search'))
-                    || (disableChannelsOnSidebar && item?.thumbnail)) {
+                    || (disableChannelsOnSidebar && item.thumbnail && !order?.some(entry =>
+                        entry?.browseId === item.navigationEndpoint?.browseEndpoint?.browseId))) {
                     section.items.splice(j, 1);
                     j--;
                 }

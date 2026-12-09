@@ -66,3 +66,5 @@ other than `wetube`.
 WeTube uses the Android application ID `io.github.llqw0dni.wetube` and has
 its own app data. Android treats builds with a different application ID as
 separate installs. Updates to WeTube must use the same signing key.
+
+WeTube sets Android version name and code from [version.json](./version.json). Bump both before each public APK release and use the matching Git tag.
