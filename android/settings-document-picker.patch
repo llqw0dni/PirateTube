@@ -130,7 +130,7 @@
 +  private void openSettingsDocument(boolean export, byte[] bytes) {
 +    Intent intent = new Intent(export ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT);
 +    intent.addCategory(Intent.CATEGORY_OPENABLE);
-+    intent.setType("application/json");
++    intent.setType(export ? "application/json" : "*/*");
 +    if (export) intent.putExtra(Intent.EXTRA_TITLE, "WeTube-settings.json");
 +    int request = mIntentRequestTracker.showCancelableIntent(
 +        intent, (code, data) -> {
