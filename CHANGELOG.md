@@ -1,5 +1,15 @@
 # WeTube changelog
 
+## 2.0.10 · Review candidate
+
+### Added
+
+- Export and restore a versioned JSON file from **WeTube Settings → Backup & Restore**. WeTube validates imports before asking for confirmation. Backups exclude YouTube account and session data. The Shield’s Android Files picker may require pointer input for Save.
+
+### Changed
+
+- Open the sidebar Watch Later entry through YouTube TV’s top-level guide and keep using the signed-in account’s playlist. Back from the video list returns to the Watch Later sidebar row in the Shield diagnostic. Home scroll and recommendation retention remain under test.
+
 ## 2.0.8 · In development
 
 ### Added

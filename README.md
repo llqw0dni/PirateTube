@@ -6,6 +6,11 @@ WeTube is an independently developed, community-oriented Android TV project base
 
 WeTube is free and developed independently of YouTube.
 
+**2.0.10 review build** adds local JSON Backup & Restore in WeTube Settings. The
+backup excludes YouTube account and session data. On the tested Android 9 Shield,
+the system Files window required pointer input to activate Save. The in-app
+restore confirmation supports the TV remote. This build is still in review.
+
 ## Download
 On your TV, open **Downloader by AFTVnews**, enter code [`3577273`](https://aftv.news/3577273), and select **Go** to download the latest ARM64 APK.
 
