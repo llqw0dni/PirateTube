@@ -22,8 +22,15 @@ export function videoChannel(item) {
     const byline = metadata?.lines?.[0]?.lineRenderer?.items?.[0]?.lineItemRenderer?.text;
     const ownerRuns = video?.ownerText?.runs || video?.shortBylineText?.runs ||
         video?.longBylineText?.runs || byline?.runs || [];
+    const menu = tile?.onLongPressCommand?.showMenuCommand ||
+        lockup?.rendererContext?.commandContext?.onLongPress?.innertubeCommand?.showMenuCommand;
+    const menuOwners = (menu?.menu?.menuRenderer?.items || [])
+        .map(row => row.menuNavigationItemRenderer?.navigationEndpoint?.browseEndpoint?.browseId)
+        .filter(isChannelId);
+    const displayName = byline?.simpleText || parts[0]?.text?.content;
     const references = [
         { id: tile?.channelId || lockup?.channelId || video?.channelId },
+        ...(new Set(menuOwners).size === 1 ? [{ id: menuOwners[0], name: displayName }] : []),
         ...ownerRuns.map(run => ({ id: run.navigationEndpoint?.browseEndpoint?.browseId, name: run.text })),
         ...parts.flatMap(({ text }) => (text?.commandRuns || []).map(run => ({
             id: run.onTap?.innertubeCommand?.browseEndpoint?.browseId,

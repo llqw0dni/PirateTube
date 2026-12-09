@@ -552,21 +552,12 @@ function menuHasFeedbackItems(menuItems) {
 
 function feedbackMenuItems(panel) {
   return [
-    MenuServiceItemRenderer(t('videoMenu.notInterested'), {
-      clickTrackingParams: null,
-      customAction: {
-        action: 'NOT_INTERESTED',
-        parameters: panel
-      }
-    }),
-    MenuServiceItemRenderer(t('videoMenu.dontRecommendChannel'), {
-      clickTrackingParams: null,
-      customAction: {
-        action: 'DONT_RECOMMEND_CHANNEL',
-        parameters: panel
-      }
-    })
-  ];
+    ['videoMenu.notInterested', 'NOT_INTERESTED'],
+    ['videoMenu.dontRecommendChannel', 'DONT_RECOMMEND_CHANNEL']
+  ].map(([label, action]) => MenuServiceItemRenderer(t(label), {
+    clickTrackingParams: null,
+    playlistEditEndpoint: { customAction: { action, parameters: panel } }
+  }));
 }
 
 function hideVideo(items) {
