@@ -1,4 +1,4 @@
-> **Personal project.** WeTube is an experimental fork built for a Shield TV. Much of the fork was developed with AI assistance. Use the upstream project if you want its supported builds.
+> **Personal project.** WeTube is an experimental fork built for my Shield TV Pro. Much of the fork was developed with AI assistance. Use the upstream project if you want its supported builds.
 
 # WeTube
 
