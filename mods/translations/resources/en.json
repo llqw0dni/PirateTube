@@ -231,6 +231,10 @@
                 }
             }
         },
+        "support": {
+            "title": "Support WeTube",
+            "message": "WeTube is free and independently developed. If you enjoy using it, consider supporting its continued development with Monero."
+        },
         "about": {
             "title": "About and Licenses",
             "attribution": "WeTube is based on TizenTube and TizenTube Cobalt by Reis Can (reisxd) and upstream contributors. It uses Cobalt and Chromium.",

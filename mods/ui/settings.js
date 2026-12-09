@@ -1,5 +1,6 @@
 import { configRead } from '../config.js';
-import { showModal, buttonItem, overlayPanelItemListRenderer, overlayMessageRenderer, scrollPaneRenderer } from './ytUI.js';
+import { showModal, buttonItem, overlayPanelItemListRenderer, overlayMessageRenderer, scrollPaneRenderer, QrCodeRenderer } from './ytUI.js';
+import { getSupportImage } from './supportWeTube.js';
 import gplLicense from '../../LICENSE';
 import { t } from 'i18next';
 import resolveCommand from '../resolveCommand.js';
@@ -695,6 +696,19 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
+            name: t('settings.support.title'),
+            icon: 'MONEY_HAND',
+            value: null,
+            menuId: 'tt-settings-support',
+            options: {
+                title: t('settings.support.title'),
+                content: overlayPanelItemListRenderer([
+                    overlayMessageRenderer(t('settings.support.message')),
+                    QrCodeRenderer(getSupportImage())
+                ])
+            }
+        },
+        {
             name: t('settings.about.title'),
             icon: 'INFO_OUTLINE',
             value: null,
@@ -814,7 +828,7 @@ export function optionShow(parameters, update) {
                 subtitle: option.subtitle
             },
             option.content,
-            'tt-settings-about',
+            parameters.menuId || 'tt-settings-about',
             false
         );
         return;

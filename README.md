@@ -24,13 +24,17 @@ Open **WeTube Settings** in the YouTube TV settings menu.
 | Sidebar and startup | Pin channels with their avatars, reorder or hide sidebar items, hide sidebar channels, sort subscriptions alphabetically, choose the startup page, and optionally reload Home on startup. Reopen an older pinned channel to refresh its avatar. |
 | TV interface | Hide watched videos on selected pages with a configurable threshold. Control Shorts, video previews, thumbnail quality and focus sizing, layout fixes, the clock, screen dimming, the screen-off playback action, viewing prompts, the paid promotion overlay, profile selection, and welcome or guest sign-in reminders. |
 | App updates | Manually check for a new WeTube version or enable startup checks. The Android updater can download the ARM64 release from GitHub. |
+| Optional support | Open **Support WeTube** in Settings to scan the locally generated Monero donation QR code. All features are free. |
 
+
+See the [changelog](./CHANGELOG.md) for recent updates.
 
 ## Source and credits
 
 - WeTube builds on [TizenTube Cobalt](https://github.com/reisxd/TizenTubeCobalt) and [TizenTube](https://github.com/reisxd/TizenTube) by Reis Can (reisxd) and their contributors. The WeTube fork is maintained by [@llqw0dni](https://github.com/llqw0dni).
 - The Android client uses [Cobalt](https://github.com/youtube/cobalt) and Chromium. [SponsorBlock](https://sponsor.ajay.app/) and [DeArrow](https://dearrow.ajay.app/) supply community-contributed segment and branding data.
 - The crossed-out badge uses the [DeArrow logo](https://dearrow.ajay.app/logo.svg), based on Twemoji by Twitter, Inc. and contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). WeTube adds a slash and red background.
+- The settings support image uses [Monero artwork from the Monero GUI project](https://github.com/monero-project/monero-gui/blob/master/images/monero-vector.svg).
 - The WeTube modifications are distributed under the [GNU General Public License, version 3](./LICENSE). The app includes upstream attribution and the license in **About and Licenses**.
 
 See the [Android TV build and signing guide](./android/README.md) for the corresponding source and pinned Cobalt revision. The [Tizen installation guide](./docs/README.md) covers the separate standalone Samsung TV build.
