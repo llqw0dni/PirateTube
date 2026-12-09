@@ -233,7 +233,8 @@
         },
         "support": {
             "title": "Support WeTube",
-            "message": "WeTube is free and independently developed. If you enjoy using it, consider supporting its continued development with Monero."
+            "intro": "WeTube is free and independently developed.",
+            "invitation": "If you enjoy using it, consider supporting its continued development with Monero."
         },
         "about": {
             "title": "About and Licenses",

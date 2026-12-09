@@ -703,7 +703,8 @@ export default function modernUI(update, parameters) {
             options: {
                 title: t('settings.support.title'),
                 content: overlayPanelItemListRenderer([
-                    overlayMessageRenderer(t('settings.support.message')),
+                    overlayMessageRenderer(t('settings.support.intro')),
+                    overlayMessageRenderer(t('settings.support.invitation')),
                     QrCodeRenderer(getSupportImage())
                 ])
             }
