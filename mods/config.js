@@ -36,6 +36,7 @@ const defaultConfig = {
   enableShowUserLanguage: true,
   enableShowOtherLanguages: false,
   enableCaptionStylePersistence: true,
+  disableAutomaticCaptions: false,
   captionStyleSettings: null,
   captionRawKeyBackups: {},
   showWelcomeToast: true,

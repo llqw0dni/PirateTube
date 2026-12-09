@@ -286,6 +286,10 @@ export default function modernUI(update, parameters) {
             value: null,
             options: [
                 {
+                    name: t('settings.options.subtitles.options.disableAutomaticCaptions'),
+                    value: 'disableAutomaticCaptions'
+                },
+                {
                     name: t('settings.options.subtitles.options.showLocalSubtitle'),
                     value: 'enableShowUserLanguage'
                 },

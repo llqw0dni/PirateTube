@@ -66,6 +66,7 @@
             "subtitles": {
                 "title": "Subtitle Settings",
                 "options": {
+                    "disableAutomaticCaptions": "Disable Auto-Generated Captions",
                     "showLocalSubtitle": "Show Local Subtitle",
                     "showHiddenSubtitles": "Show Hidden Subtitles",
                     "persistCaptionStyle": "Remember Caption Style"
