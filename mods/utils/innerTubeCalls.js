@@ -1,3 +1,4 @@
+import { findFeedbackPanelAction } from './feedbackPanel.js';
 import resolveCommand from '../resolveCommand.js';
 
 function requestNextAndNavigateChannel(params) {
@@ -90,34 +91,16 @@ function findFeedbackToken(obj) {
     return null;
 }
 
-// YouTube moved the feedback tokens out of the long press menu into an engagement
-// panel (panelId + params). Fetch the panel and return its feedback tokens in order:
-// [0] = "Not interested", [1] = "Don't recommend channel".
-function getFeedbackPanelTokens(panelId, params) {
+function getFeedbackPanelAction(panelId, params, labels) {
     const mappings = Object.values(window._yttv).find(a => a && a.mappings);
-    const KabukiInnerTubeClient = mappings.get('KabukiInnerTubeClient');
-
-    const request = {
-        path: '/youtubei/v1/get_panel',
-        payload: {
-            panelId,
-            params
-        }
-    };
-
+    const client = mappings.get('KabukiInnerTubeClient');
+    const request = { path: '/youtubei/v1/get_panel', payload: { panelId, params } };
     return new Promise((resolve, reject) => {
-        KabukiInnerTubeClient.fetch(request).subscribe((response) => {
-            const listItems = response?.content?.engagementPanelSectionListRenderer?.content?.listViewModel?.listItems;
-            if (!Array.isArray(listItems)) {
-                resolve([]);
-                return;
-            }
-            resolve(
-                listItems
-                    .map((item) => findFeedbackToken(item?.listItemViewModel))
-                    .filter(Boolean)
-            );
-        }, reject);
+        client.fetch(request).subscribe({
+            next: response => resolve(findFeedbackPanelAction(response, labels)),
+            error: reject,
+            complete: () => resolve(undefined),
+        });
     });
 }
 
@@ -146,6 +129,6 @@ export {
     requestNextAndNavigateChannel,
     getGuide,
     findFeedbackToken,
-    getFeedbackPanelTokens,
+    getFeedbackPanelAction,
     sendFeedbackToken
 }

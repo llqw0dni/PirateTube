@@ -7,7 +7,7 @@ import { showToast, buttonItem, showModal, QrCodeRenderer, overlayPanelItemListR
 import checkForUpdates from './features/updater.js';
 import { t } from 'i18next';
 import { isChannelId, rememberOwner } from './features/channelBlocking.js';
-import { getVideoOwner, requestNextAndNavigateChannel, getFeedbackPanelTokens, sendFeedbackToken } from './utils/innerTubeCalls.js';
+import { getVideoOwner, requestNextAndNavigateChannel, findFeedbackToken, getFeedbackPanelAction, sendFeedbackToken } from './utils/innerTubeCalls.js';
 import qrcode from 'qrcode-npm';
 import showGuideSettings from './ui/sidebarModification.js';
 
@@ -293,10 +293,10 @@ function customAction(action, parameters) {
             requestNextAndNavigateChannel(parameters);
             break;
         case 'NOT_INTERESTED':
-            markFeedback(parameters, 0, true);
+            markFeedback(parameters, 'videoMenu.notInterested', true);
             break;
         case 'DONT_RECOMMEND_CHANNEL':
-            markFeedback(parameters, 1, false);
+            markFeedback(parameters, 'videoMenu.dontRecommendChannel', false);
             break;
         case 'FEEDBACK_REASON':
             sendFeedbackToken(parameters.token)
@@ -368,20 +368,28 @@ function customAction(action, parameters) {
     }
 }
 
-// YouTube moved the "Not interested" / "Don't recommend channel" feedback tokens
-// out of the long press menu into an engagement panel (see getFeedbackPanel in
-// adblock.js). Fetch the panel first, then send the feedback with the token it
-// returns (token 0 = "Not interested", token 1 = "Don't recommend channel").
-// If YouTube asks for a dismissal reason, present the reasons in a modal and send
-// the selected one (see FEEDBACK_REASON).
-async function markFeedback(parameters, tokenIndex, showReasons) {
+async function markFeedback(parameters, label, showReasons) {
     try {
-        const tokens = await getFeedbackPanelTokens(parameters.panelId, parameters.params);
-        const token = tokens[tokenIndex];
-        if (!token) return;
-
+        const command = await getFeedbackPanelAction(parameters.panelId, parameters.params,
+            [t(label), t(label, { lng: 'en' })]);
+        if (!command) {
+            showToast('WeTube', t('toasts.feedbackUnavailable'));
+            return;
+        }
+        // The channel action can be a native confirmation popup with no token
+        // in the parent row. Let YouTube execute its action and confirmation.
+        if (!showReasons) {
+            resolveCommand({ signalAction: { signal: 'POPUP_BACK' } });
+            resolveCommand(command);
+            return;
+        }
+        const token = findFeedbackToken(command);
+        if (!token) {
+            resolveCommand({ signalAction: { signal: 'POPUP_BACK' } });
+            resolveCommand(command);
+            return;
+        }
         const response = await sendFeedbackToken(token);
-        if (!showReasons) return;
 
         const dismissal = response?.feedbackResponses?.[0]?.followUpDialog?.dismissalFollowUpRenderer;
         const reasons = dismissal?.reasons;
@@ -407,6 +415,7 @@ async function markFeedback(parameters, tokenIndex, showReasons) {
         showModal(extractText(dismissal.dismissalReasonsPrompt), overlayPanelItemListRenderer(buttons), 'tt-feedback-reasons');
     } catch (err) {
         console.error('WeTube: failed to mark feedback:', err);
+        showToast('WeTube', t('toasts.feedbackUnavailable'));
     }
 }
 

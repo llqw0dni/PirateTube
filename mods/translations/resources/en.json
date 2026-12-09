@@ -340,6 +340,7 @@
     "toasts": {
         "videoAddedToQueue": "Video added to queue.",
         "videoQueueCleared": "Video queue cleared.",
+        "feedbackUnavailable": "YouTube didn’t provide this feedback action.",
         "feedbackSent": "Feedback sent.",
         "channelBlocked": "Blocked {{channel}}",
         "channelBlockFailed": "YouTube did not identify this channel.",
