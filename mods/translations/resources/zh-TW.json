@@ -51,7 +51,7 @@
                     "longPress": "啟用長按操作",
                     "shorts": "啟用 Shorts(短影音)",
                     "videoPreviews": "啟用影片預覽",
-                    "ttWelcomeMsg": "顯示 TT(WeTube)歡迎訊息",
+                    "ttWelcomeMsg": "顯示 WeTube歡迎訊息",
                     "guestSignInReminder": "顯示訪客登入提醒",
                     "reloadHomeOnStartup": "啟動時重新載入首頁"
                 }

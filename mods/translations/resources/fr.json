@@ -54,7 +54,7 @@
                     "longPress": "Activer les actions par appui long",
                     "shorts": "Activer les Shorts",
                     "videoPreviews": "Activer les aperçus vidéo",
-                    "ttWelcomeMsg": "Afficher le message de bienvenue TT",
+                    "ttWelcomeMsg": "Afficher le message de bienvenue WeTube",
                     "guestSignInReminder": "Afficher le rappel de connexion invité",
                     "reloadHomeOnStartup": "Recharger l'accueil au démarrage"
                 }

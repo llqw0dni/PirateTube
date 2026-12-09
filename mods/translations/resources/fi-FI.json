@@ -51,7 +51,7 @@
                     "longPress": "Ota pitkän painalluksen toiminnot käyttöön",
                     "shorts": "Ota Shorts käyttöön",
                     "videoPreviews": "Ota videon esikatselut käyttöön",
-                    "ttWelcomeMsg": "Näytä TT-tervetuloviesti",
+                    "ttWelcomeMsg": "Näytä WeTube-tervetuloviesti",
                     "guestSignInReminder": "Näytä vieraskirjautumisen muistutus",
                     "reloadHomeOnStartup": "Lataa etusivu uudelleen käynnistyksessä"
                 }

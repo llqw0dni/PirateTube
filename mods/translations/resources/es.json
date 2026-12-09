@@ -51,7 +51,7 @@
                     "longPress": "Habilitar acciones de pulsación larga",
                     "shorts": "Habilitar Shorts",
                     "videoPreviews": "Habilitar vistas previas de video",
-                    "ttWelcomeMsg": "Mostrar mensaje de bienvenida de TT",
+                    "ttWelcomeMsg": "Mostrar mensaje de bienvenida de WeTube",
                     "guestSignInReminder": "Mostrar recordatorio de inicio de sesión de invitado",
                     "reloadHomeOnStartup": "Recargar inicio al arrancar"
                 }

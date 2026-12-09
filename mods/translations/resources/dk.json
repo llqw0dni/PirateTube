@@ -51,7 +51,7 @@
                     "longPress": "Aktivér handlinger ved langt tryk",
                     "shorts": "Aktivér Shorts",
                     "videoPreviews": "Aktivér Videoforhåndsvisninger",
-                    "ttWelcomeMsg": "Vis TT-velkomstbesked",
+                    "ttWelcomeMsg": "Vis WeTube-velkomstbesked",
                     "guestSignInReminder": "Vis Gæstelogin-påmindelse",
                     "reloadHomeOnStartup": "Genindlæs Hjem ved Opstart"
                 }

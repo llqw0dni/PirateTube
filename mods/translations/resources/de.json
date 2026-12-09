@@ -51,7 +51,7 @@
                     "longPress": "Aktionen bei langem Drücken aktivieren",
                     "shorts": "Shorts aktivieren",
                     "videoPreviews": "Videovorschauen aktivieren",
-                    "ttWelcomeMsg": "TT-Begrüßungsnachricht anzeigen",
+                    "ttWelcomeMsg": "WeTube-Begrüßungsnachricht anzeigen",
                     "guestSignInReminder": "Gast-Anmeldeerinnerung anzeigen",
                     "reloadHomeOnStartup": "Startseite beim Start neu laden"
                 }
