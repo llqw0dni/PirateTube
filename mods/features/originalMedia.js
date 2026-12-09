@@ -32,3 +32,15 @@ export function preferOriginalAudio(response) {
         track.audioIsDefault = track.id === original.id;
     }
 }
+
+export function isOriginalPlaybackTrack(track) {
+    if (track?.isOriginal === true || track?.audioTrackType === 'AUDIO_TRACK_TYPE_ORIGINAL') return true;
+    const encoded = typeof track?.id === 'string' ? track.id.split(';')[1] : '';
+    if (!encoded) return false;
+    try {
+        const base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+        return atob(base64).includes('\x05acont\x12\x08original');
+    } catch {
+        return false;
+    }
+}

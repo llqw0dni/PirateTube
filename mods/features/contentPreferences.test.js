@@ -3,7 +3,7 @@ import test from 'node:test';
 
 globalThis.window = { localStorage: { 'ytaf-configuration': '{}' }, _yttv: {} };
 const { configWrite } = await import('../config.js');
-const { preferOriginalAudio } = await import('./originalMedia.js');
+const { preferOriginalAudio, isOriginalPlaybackTrack } = await import('./originalMedia.js');
 const { filterBlockedChannels } = await import('./channelBlocking.js');
 const { brandVideoCards } = await import('./dearrow.js');
 
@@ -21,6 +21,14 @@ test('only changes the default when an original audio track is identified', () =
     const unknown = { id: 'ja.4', audioIsDefault: true };
     preferOriginalAudio({ streamingData: { formats: [{ audioTrack: unknown }] } });
     assert.equal(unknown.audioIsDefault, true);
+});
+
+test('identifies the native TV original track without matching localized labels', () => {
+    const original = { id: '251;ChEKBWFjb250EghvcmlnaW5hbAoNCgRsYW5nEgVlcy1VUwoHCgJ2YhIBMQ' };
+    const dub = { id: '251;ChQKBWFjb250EgtkdWJiZWQtYXV0bwoNCgRsYW5nEgVlbi1VUw' };
+    assert.equal(isOriginalPlaybackTrack(original), true);
+    assert.equal(isOriginalPlaybackTrack(dub), false);
+    assert.equal(isOriginalPlaybackTrack({ id: 'und' }), false);
 });
 
 test('retains the standard title unless original is requested, then gives DeArrow priority', async () => {
