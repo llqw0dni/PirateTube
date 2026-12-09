@@ -1,3 +1,4 @@
+import { finishBackupRestore, pickBackupFile, showBackupSettings } from './ui/backupSettings.js';
 import { configWrite, configRead } from './config.js';
 import { enablePip } from './features/pictureInPicture.js';
 import modernUI, { optionShow, showSupportWeTube, showBlockedChannels } from './ui/settings.js';
@@ -267,6 +268,19 @@ function customAction(action, parameters) {
                     showToast('WeTube', t('toasts.channelBlocked', { channel: owner.name || owner.id }));
                 })
                 .catch(() => showToast('WeTube', t('toasts.channelBlockFailed')));
+            break;
+        case 'SHOW_WETUBE_BACKUP':
+            showBackupSettings();
+            break;
+        case 'EXPORT_WETUBE_SETTINGS':
+            pickBackupFile('export');
+            break;
+        case 'IMPORT_WETUBE_SETTINGS':
+            pickBackupFile('import');
+            break;
+        case 'CONFIRM_WETUBE_RESTORE':
+        case 'CANCEL_WETUBE_RESTORE':
+            finishBackupRestore(action === 'CONFIRM_WETUBE_RESTORE');
             break;
         case 'SHOW_BLOCKED_CHANNELS':
             showBlockedChannels();

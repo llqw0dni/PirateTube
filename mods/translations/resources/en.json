@@ -6,6 +6,19 @@
         "back": "Back"
     },
     "settings": {
+        "backup": {
+            "title": "Backup & Restore",
+            "export": "Export settings to a file",
+            "import": "Import settings from a file",
+            "confirmTitle": "Restore WeTube settings?",
+            "confirmText": "Restore will replace the current preferences included in this file. Your YouTube account stays signed in.",
+            "cancel": "Cancel",
+            "restore": "Restore settings",
+            "saved": "Settings backup saved.",
+            "restored": "Settings restored. Reopen WeTube to apply all changes.",
+            "unavailable": "This device has no compatible document picker.",
+            "error": "The settings file could not be saved or restored."
+        },
         "options": {
             "adBlock": "Ad Block",
             "sponsorblock": {

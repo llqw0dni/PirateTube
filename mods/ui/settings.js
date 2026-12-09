@@ -183,6 +183,12 @@ export default function modernUI(update, parameters) {
                 }
             ]
         },
+        ...(window.h5vcc?.tizentube?.SettingsDocument ? [{
+            name: t('settings.backup.title'),
+            icon: 'SETTINGS',
+            value: null,
+            action: { customAction: { action: 'SHOW_WETUBE_BACKUP' } }
+        }] : []),
         {
             name: t('settings.blockedChannels.title'),
             icon: 'PERSON',

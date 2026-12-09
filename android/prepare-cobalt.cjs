@@ -103,3 +103,12 @@ for (const previousResource of [
   const previous = path.join(checkout, resourceRoot, previousResource);
   if (fs.existsSync(previous)) fs.unlinkSync(previous);
 }
+
+const pickerPatch = path.join(__dirname, 'settings-document-picker.patch');
+const { spawnSync } = require('node:child_process');
+const appliedPicker = spawnSync('git', ['-C', checkout, 'apply', '--reverse', '--check', pickerPatch]);
+if (appliedPicker.error) throw appliedPicker.error;
+if (appliedPicker.status !== 0) {
+  git('apply', '--check', pickerPatch);
+  git('apply', pickerPatch);
+}

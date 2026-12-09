@@ -1,0 +1,182 @@
+--- a/third_party/blink/renderer/modules/cobalt/h5vcc_tizen_tube/h_5_vcc_tizen_tube.idl
++++ b/third_party/blink/renderer/modules/cobalt/h5vcc_tizen_tube/h_5_vcc_tizen_tube.idl
+@@ -29,5 +29,6 @@
+   boolean SetUserAgent(DOMString user_agent);
+   [CallWith=ScriptState, RaisesException]
+   boolean HasSystemFeature(DOMString feature_name);
++  DOMString SettingsDocument(DOMString operation, DOMString contents);
+   void ShowAlertDialog(DOMString title, DOMString message);
+ };
+--- a/third_party/blink/renderer/modules/cobalt/h5vcc_tizen_tube/h_5_vcc_tizen_tube.h
++++ b/third_party/blink/renderer/modules/cobalt/h5vcc_tizen_tube/h_5_vcc_tizen_tube.h
+@@ -46,6 +46,8 @@
+ 
+   // Web-exposed interface:
+ 
++  WTF::String SettingsDocument(const WTF::String& operation, const WTF::String& contents);
++
+   bool InstallAppFromURL(
+       ScriptState* script_state, const WTF::String& url,
+       ExceptionState& exception_state);
+--- a/third_party/blink/renderer/modules/cobalt/h5vcc_tizen_tube/h_5_vcc_tizen_tube.cc
++++ b/third_party/blink/renderer/modules/cobalt/h5vcc_tizen_tube/h_5_vcc_tizen_tube.cc
+@@ -22,6 +22,7 @@
+ #include "third_party/blink/renderer/core/dom/dom_exception.h"
+ #include "third_party/blink/renderer/core/execution_context/execution_context.h"
+ #include "third_party/blink/renderer/core/frame/local_dom_window.h"
++#include "third_party/blink/renderer/core/frame/local_frame.h"
+ #include "third_party/blink/renderer/platform/bindings/exception_state.h"
+ #include "third_party/blink/renderer/platform/wtf/functional.h"
+ #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
+@@ -160,6 +161,25 @@
+   #endif // BUILDFLAG(IS_ANDROID)
+ }
+ 
++WTF::String H5vccTizenTube::SettingsDocument(
++    const WTF::String& operation, const WTF::String& contents) {
++#if BUILDFLAG(IS_ANDROID)
++  auto* window = DynamicTo<LocalDOMWindow>(GetExecutionContext());
++  if (!window || !window->GetFrame() || !window->GetFrame()->IsMainFrame())
++    return "unavailable";
++  const auto& url = window->Url();
++  if (!url.ProtocolIs("https") || url.Host() != "www.youtube.com" ||
++      url.Port() != 0 || url.GetPath() != "/tv" || contents.length() > 262144)
++    return "unavailable";
++  auto* bridge = starboard::StarboardBridge::GetInstance();
++  return String::FromUTF8(bridge->SettingsDocument(
++      base::android::AttachCurrentThread(), operation.Utf8().c_str(),
++      contents.Utf8().c_str()).c_str());
++#else
++  return "unavailable";
++#endif
++}
++
+ void H5vccTizenTube::ShowAlertDialog(
+     const WTF::String& title,
+     const WTF::String& message) {
+--- a/starboard/android/shared/starboard_bridge.h
++++ b/starboard/android/shared/starboard_bridge.h
+@@ -110,6 +110,8 @@
+   void HideSplashScreen(JNIEnv* env) const;
+ 
+   // TizenTube Cobalt APIs
++  std::string SettingsDocument(JNIEnv* env, const char* operation,
++                               const char* contents) const;
+   bool InstallAppFromURL(JNIEnv* env, const char* url) const;
+   std::string GetVersion(JNIEnv* env) const;
+   std::string GetArchitecture(JNIEnv* env) const;
+--- a/starboard/android/shared/base_starboard_bridge.cc
++++ b/starboard/android/shared/base_starboard_bridge.cc
+@@ -462,6 +462,14 @@
+ }
+ 
+ // TizenTube Cobalt APIs
++std::string StarboardBridge::SettingsDocument(
++    JNIEnv* env, const char* operation, const char* contents) const {
++  return ConvertJavaStringToUTF8(
++      env, Java_BaseStarboardBridge_settingsDocument(
++          env, j_starboard_bridge_, ConvertUTF8ToJavaString(env, operation),
++          ConvertUTF8ToJavaString(env, contents)));
++}
++
+ bool StarboardBridge::InstallAppFromURL(JNIEnv* env, const char* url) const {
+   SB_CHECK(env);
+   return Java_BaseStarboardBridge_installAppFromURL(
+--- a/cobalt/android/apk/app/src/main/java/dev/cobalt/coat/BaseStarboardBridge.java
++++ b/cobalt/android/apk/app/src/main/java/dev/cobalt/coat/BaseStarboardBridge.java
+@@ -1036,6 +1036,13 @@
+   }
+ 
+   @CalledByNative
++  protected String settingsDocument(String operation, String contents) {
++    Activity activity = mActivityHolder.get();
++    if (!(activity instanceof CobaltActivity)) return "unavailable";
++    return ((CobaltActivity) activity).settingsDocument(operation, contents);
++  }
++
++  @CalledByNative
+   protected boolean installAppFromURL(String url) {
+     java.util.concurrent.ExecutorService executor = java.util.concurrent.Executors.newSingleThreadExecutor();
+     android.os.Handler mainHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+--- a/cobalt/android/apk/app/src/main/java/dev/cobalt/coat/CobaltActivity.java
++++ b/cobalt/android/apk/app/src/main/java/dev/cobalt/coat/CobaltActivity.java
+@@ -414,6 +414,79 @@
+     return dispatchKeyEventToIme(keyCode, KeyEvent.ACTION_UP) || super.onKeyUp(keyCode, event);
+   }
+ 
++  private static final int SETTINGS_DOCUMENT_LIMIT = 256 * 1024;
++  private String mSettingsDocumentResult = "idle";
++
++  synchronized String settingsDocument(String operation, String contents) {
++    if ("result".equals(operation)) {
++      String result = mSettingsDocumentResult;
++      if (!"pending".equals(result)) mSettingsDocumentResult = "idle";
++      return result;
++    }
++    boolean export = "export".equals(operation);
++    if (!export && !"import".equals(operation)) return "unavailable";
++    if ("pending".equals(mSettingsDocumentResult)) return "busy";
++    byte[] bytes = contents.getBytes(java.nio.charset.StandardCharsets.UTF_8);
++    if (bytes.length > SETTINGS_DOCUMENT_LIMIT) return "error";
++    mSettingsDocumentResult = "pending";
++    runOnUiThread(() -> openSettingsDocument(export, bytes));
++    return "pending";
++  }
++
++  private synchronized void finishSettingsDocument(String result) {
++    mSettingsDocumentResult = result;
++  }
++
++  private void openSettingsDocument(boolean export, byte[] bytes) {
++    Intent intent = new Intent(export ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT);
++    intent.addCategory(Intent.CATEGORY_OPENABLE);
++    intent.setType("application/json");
++    if (export) intent.putExtra(Intent.EXTRA_TITLE, "WeTube-settings.json");
++    int request = mIntentRequestTracker.showCancelableIntent(
++        intent, (code, data) -> {
++          if (code != RESULT_OK || data == null || data.getData() == null) {
++            finishSettingsDocument("cancelled");
++            return;
++          }
++          android.net.Uri uri = data.getData();
++          if (!"content".equals(uri.getScheme())) {
++            finishSettingsDocument("error");
++            return;
++          }
++          org.chromium.base.task.PostTask.postTask(
++              org.chromium.base.task.TaskTraits.USER_VISIBLE_MAY_BLOCK,
++              () -> processSettingsDocument(export, uri, bytes));
++        }, null);
++    if (request < 0) finishSettingsDocument("unavailable");
++  }
++
++  private void processSettingsDocument(boolean export, android.net.Uri uri, byte[] bytes) {
++    try {
++      if (export) {
++        try (java.io.OutputStream stream = getContentResolver().openOutputStream(uri, "wt")) {
++          if (stream == null) throw new java.io.IOException();
++          stream.write(bytes);
++        }
++        finishSettingsDocument("saved");
++      } else {
++        try (java.io.InputStream stream = getContentResolver().openInputStream(uri)) {
++          if (stream == null) throw new java.io.IOException();
++          java.io.ByteArrayOutputStream data = new java.io.ByteArrayOutputStream();
++          byte[] chunk = new byte[8192];
++          for (int count; (count = stream.read(chunk)) != -1; ) {
++            if (data.size() + count > SETTINGS_DOCUMENT_LIMIT) throw new java.io.IOException();
++            data.write(chunk, 0, count);
++          }
++          String json = java.nio.charset.StandardCharsets.UTF_8.newDecoder()
++              .decode(java.nio.ByteBuffer.wrap(data.toByteArray())).toString();
++          finishSettingsDocument("loaded:" + json);
++        }
++      }
++    } catch (java.io.IOException | RuntimeException error) {
++      finishSettingsDocument("error");
++    }
++  }
++
+   // Initially copied from ContentShellActiviy.java
+   @Override
+   public void onActivityResult(int requestCode, int resultCode, Intent data) {
