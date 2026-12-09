@@ -1,6 +1,7 @@
 import { configChangeEmitter, configRead } from '../config.js';
 
 const branding = new Map();
+const noBranding = Object.freeze({});
 const thumbnails = new WeakMap();
 const requestTimeoutMs = 5000;
 const renderTimeoutMs = 2500;
@@ -38,7 +39,7 @@ async function fetchBranding(videoId) {
       `https://sponsor.ajay.app/api/branding?videoID=${encodeURIComponent(videoId)}`,
       controller ? { signal: controller.signal } : undefined
     ).then(response => {
-      if (response.status === 404) return {};
+      if (response.status === 404) return noBranding;
       return response.ok ? response.json() : null;
     }).catch(() => null);
     return await Promise.race([result, timeout]);
@@ -281,13 +282,20 @@ function watchRenderedCards() {
   let scheduled = false;
 
   function updateCard(card) {
+    const badge = 'data-wetube-no-dearrow';
     const parts = renderedCard(card);
-    if (!parts?.title || !parts.image) return;
+    if (!parts?.title || !parts.image) {
+      card.removeAttribute(badge);
+      return;
+    }
     const { image, title } = parts;
     let state = visibleCards.get(card);
     const background = image.style.backgroundImage;
     const id = youtubeVideoId(background) || (background === state?.appliedImage ? state.id : undefined);
-    if (!id) return;
+    if (!id) {
+      card.removeAttribute(badge);
+      return;
+    }
 
     if (state?.id !== id) {
       state = { id, originalImage: background, originalTitle: title.textContent };
@@ -296,6 +304,7 @@ function watchRenderedCards() {
     if (background !== state.appliedImage) state.originalImage = background;
     if (title.textContent !== state.title) state.originalTitle = title.textContent;
     if (!configRead('enableDeArrow')) {
+      card.removeAttribute(badge);
       if (title.textContent === state.title) title.textContent = state.originalTitle;
       if (background === state.appliedImage) image.style.backgroundImage = state.originalImage;
       return;
@@ -314,6 +323,11 @@ function watchRenderedCards() {
         schedule();
       });
     }
+    const data = state.data;
+    const unavailable = data === noBranding || (Array.isArray(data?.titles) &&
+      Array.isArray(data.thumbnails) && !Number.isFinite(data.randomTime) &&
+      !preferredCandidate(data.titles) && !preferredCandidate(data.thumbnails));
+    card.toggleAttribute(badge, configRead('showDeArrowUnavailable') && unavailable);
     if (state.title && title.textContent !== state.title) title.textContent = state.title;
     if (!configRead('enableDeArrowThumbnails')) {
       if (background === state.appliedImage) image.style.backgroundImage = state.originalImage;
@@ -366,7 +380,9 @@ function watchRenderedCards() {
   window.addEventListener('resize', schedule);
   window.addEventListener('keydown', schedule);
   configChangeEmitter.addEventListener('configChange', ({ detail: { key } }) => {
-    if (key === 'enableDeArrow' || key === 'enableDeArrowThumbnails') schedule();
+    if (key === 'enableDeArrow' || key === 'enableDeArrowThumbnails' || key === 'showDeArrowUnavailable') {
+      schedule();
+    }
   });
   schedule();
 }

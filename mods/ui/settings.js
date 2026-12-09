@@ -145,6 +145,11 @@ export default function modernUI(update, parameters) {
                     name: t('settings.options.dearrow.options.enableDAThumbnails'),
                     icon: 'TV',
                     value: 'enableDeArrowThumbnails'
+                },
+                {
+                    name: t('settings.options.dearrow.options.showUnavailable'),
+                    icon: 'VISIBILITY_OFF',
+                    value: 'showDeArrowUnavailable'
                 }
             ]
         },

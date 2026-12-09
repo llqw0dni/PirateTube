@@ -33,7 +33,8 @@
                 "title": "DeArrow Settings",
                 "options": {
                     "enableDA": "Enable DeArrow",
-                    "enableDAThumbnails": "Enable DeArrow Thumbnails"
+                    "enableDAThumbnails": "Enable DeArrow Thumbnails",
+                    "showUnavailable": "Show No DeArrow Badge"
                 }
             },
             "misc": {
