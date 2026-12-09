@@ -80,3 +80,43 @@ test('filters known channel IDs in shelves and continuations, retaining unknown 
     filterBlockedChannels(reloaded);
     assert.deepEqual(reloaded.contents, [identified]);
 });
+
+test('uses public title metadata when a card has no explicit original and DeArrow has no alternative', async () => {
+    const videoId = '0123456789D';
+    const metadata = { title: { simpleText: 'Translated' } };
+    const response = { contents: [{ tileRenderer: {
+        onSelectCommand: { watchEndpoint: { videoId } },
+        metadata: { tileMetadataRenderer: metadata }
+    } }] };
+    configWrite('disableAutomaticTitleTranslations', true);
+    configWrite('enableDeArrow', true);
+    globalThis.fetch = async (url, options) => {
+        if (url.startsWith('https://sponsor.ajay.app/')) return { status: 404 };
+        assert.match(url, /^https:\/\/www\.youtube\.com\/oembed\?/);
+        assert.equal(options.credentials, 'omit');
+        return { ok: true, json: async () => ({ title: 'Creator title' }) };
+    };
+    await brandVideoCards(response);
+    assert.equal(metadata.title.simpleText, 'Creator title');
+});
+
+test('uses a matching display name only to look up and confirm the blocked channel ID', async () => {
+    const { resolveBlockedChannelCandidates } = await import('./channelBlocking.js');
+    const blockedId = 'UC' + 'y'.repeat(22);
+    const otherId = 'UC' + 'z'.repeat(22);
+    const tile = videoId => ({ tileRenderer: {
+        onSelectCommand: { watchEndpoint: { videoId } },
+        metadata: { tileMetadataRenderer: { lines: [{ lineRenderer: { items: [
+            { lineItemRenderer: { text: { simpleText: 'Shared display name' } } }
+        ] } }] } }
+    } });
+    const blocked = tile('0123456789E');
+    const other = tile('0123456789F');
+    const response = { responseContext: {}, contents: [blocked, other] };
+    configWrite('blockedChannels', [{ id: blockedId, name: 'Shared display name' }]);
+    await resolveBlockedChannelCandidates(response, endpoint => ({
+        id: endpoint.videoId.endsWith('E') ? blockedId : otherId
+    }));
+    assert.deepEqual(response.contents, [other]);
+    configWrite('blockedChannels', []);
+});
