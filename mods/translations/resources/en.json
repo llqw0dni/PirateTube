@@ -237,6 +237,7 @@
         },
         "ttSettings": {
             "title": "WeTube Settings",
+            "attribution": "Created by Reis Can (reisxd) · Forked by Aron",
             "summary": "Open WeTube Settings"
         }
     },
