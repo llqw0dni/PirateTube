@@ -6,7 +6,6 @@
 
 - Add an optional Watch Later sidebar shortcut with a clock icon and local channel blocklist management. Filtering uses the canonical channel ID. Cards with no verifiable channel identity may remain visible.
 - Add independent original audio and original title preferences. When automatic title translations are disabled, DeArrow still takes priority. WeTube falls back to original metadata from YouTube, then the standard TV title. Restricted videos can lack public original-title metadata. The audio setting uses the original track when the TV player identifies one.
-
 - Add an opt-in control to suppress auto-generated captions.
 - Add the optional OLED black theme in User Interface Settings.
 - Add dedicated WeTube branding for the Android application icon.
@@ -17,6 +16,7 @@
 
 ### Fixed
 
+- Restore YouTube’s **Not interested** and **Don’t recommend channel** actions alongside WeTube’s local blocking action when YouTube provides the native feedback options.
 - Show WeTube branding in the welcome-message control.
 
 ## 2.0.5
