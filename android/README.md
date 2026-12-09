@@ -68,3 +68,8 @@ its own app data. Android treats builds with a different application ID as
 separate installs. Updates to WeTube must use the same signing key.
 
 WeTube sets Android version name and code from [version.json](./version.json). Bump both before each public APK release and use the matching Git tag.
+
+Before each release, review the Features section of the public README against
+the shipped app. Update the default-branch and build-branch copies for additions,
+removals, compatibility changes and new defaults. Summarize user-facing changes
+in the GitHub release notes.
