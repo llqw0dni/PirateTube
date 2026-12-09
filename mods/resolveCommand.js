@@ -272,8 +272,14 @@ function customAction(action, parameters) {
         case 'SHOW_WETUBE_BACKUP':
             showBackupSettings();
             break;
+        case 'EXPORT_WETUBE_DOWNLOADS':
+            pickBackupFile('exportDownloads');
+            break;
         case 'EXPORT_WETUBE_SETTINGS':
             pickBackupFile('export');
+            break;
+        case 'IMPORT_WETUBE_FILE_MANAGER':
+            pickBackupFile('importFileManager');
             break;
         case 'IMPORT_WETUBE_SETTINGS':
             pickBackupFile('import');

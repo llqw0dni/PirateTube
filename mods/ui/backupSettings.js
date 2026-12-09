@@ -19,8 +19,10 @@ function status(key) {
 export function showBackupSettings() {
     pendingRestore = undefined;
     showModal(t('settings.backup.title'), overlayPanelItemListRenderer([
+        action('exportDownloads', 'EXPORT_WETUBE_DOWNLOADS'),
         action('export', 'EXPORT_WETUBE_SETTINGS'),
         action('import', 'IMPORT_WETUBE_SETTINGS'),
+        action('importFileManager', 'IMPORT_WETUBE_FILE_MANAGER'),
     ], 0), 'wetube-backup');
 }
 
@@ -31,13 +33,19 @@ export async function pickBackupFile(operation) {
     pendingRestore = undefined;
     fileOperationActive = true;
     try {
-        const contents = operation === 'export' ? exportSettingsBackup() : '';
+        const contents = operation.startsWith('export') ? exportSettingsBackup() : '';
         let result = bridge.SettingsDocument(operation, contents);
         while (result === 'pending') {
             await new Promise(resolve => setTimeout(resolve, 350));
             result = bridge.SettingsDocument('result', '');
         }
         if (result === 'saved') return status('saved');
+        if (result === 'permissionDenied') return status('permissionDenied');
+        if (result.startsWith('savedDownloads:')) {
+            return showToast(t('settings.backup.title'), t('settings.backup.savedDownloads', {
+                filename: result.slice('savedDownloads:'.length),
+            }));
+        }
         if (result === 'cancelled') return;
         if (result === 'unavailable') return status('unavailable');
         if (!result.startsWith('loaded:')) return status('error');
