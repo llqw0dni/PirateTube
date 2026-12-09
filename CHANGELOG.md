@@ -1,10 +1,32 @@
 # WeTube changelog
 
-## 2.0.11 · Preview
+## 2.0.11
+
+Changes since the previous stable release, 2.0.4. The signed ARM64 APK was tested on NVIDIA Shield TV Pro with Android 9.
+
+### Added
+
+- Add local JSON Backup & Restore with validation and a remote-friendly confirmation screen. Backups exclude YouTube account and session data.
+- Add an optional OLED black theme that keeps the original dark color on idle menu and Search controls.
+- Add original-audio and original-title preferences when reliable metadata is available. DeArrow still takes priority for titles.
+- Add local channel blocking, a blocked-channel management screen, and a Watch Later sidebar shortcut.
+- Add voluntary Monero support and a dedicated WeTube icon in Android TV Settings.
+
+### Changed
+
+- Open Watch Later through the native TV sidebar. Returning to Home can refresh recommendations.
+- Move Support WeTube to the top of both settings menus.
 
 ### Fixed
 
-- Route **Don’t recommend channel** through YouTube TV’s own confirmation action when the video menu provides it. Show a message when YouTube omits the selected action.
+- Route **Don’t recommend channel** through YouTube’s native confirmation dialog. Verified with the physical remote on the Shield.
+- Shorten the Backup & Restore confirmation text to fit the TV overlay.
+- Replace the old branding on the welcome-message control.
+
+### Known limitations
+
+- Android Files on the tested Shield required pointer input to activate Save during backup export.
+- The auto-generated captions toggle persists across restarts. Playback verification is still open.
 
 ## 2.0.10 · Review candidate
 
