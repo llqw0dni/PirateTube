@@ -1,5 +1,12 @@
 # WeTube changelog
 
+## 2.0.12 · In development
+
+### Changed
+
+- Add **Save backup to Downloads** to Backup & Restore. This saves directly from the TV menu with a unique filename. Android 9 may ask for storage permission the first time.
+- Keep the system Save As picker for other locations and offer a file-manager chooser for import. Import validation and confirmation still apply.
+
 ## 2.0.11
 
 Changes since the previous stable release, 2.0.4. The signed ARM64 APK was tested on NVIDIA Shield TV Pro with Android 9.
