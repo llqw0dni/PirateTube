@@ -1,4 +1,4 @@
-import { originalTitleFor } from './originalMedia.js';
+import { originalTitleFor, loadOriginalTitle } from './originalMedia.js';
 import { configChangeEmitter, configRead } from '../config.js';
 
 const branding = new Map();
@@ -159,7 +159,6 @@ export async function brandVideoCards(response, playbackOnly = false) {
       if (children[i] && typeof children[i] === 'object') pending.push(children[i]);
     }
   }
-  if (!configRead('enableDeArrow')) return response;
   let canUpdate = true;
   let timer;
   const deadline = new Promise(resolve => {
@@ -169,13 +168,15 @@ export async function brandVideoCards(response, playbackOnly = false) {
     }, renderTimeoutMs);
   });
   const replacements = Promise.all(Array.from(cards, async ([id, occurrences]) => {
-    const data = await getBranding(id);
-    if (!canUpdate || !data || !configRead('enableDeArrow')) return;
-    const title = replacementTitle(data);
+    const data = configRead('enableDeArrow') ? await getBranding(id) : undefined;
+    if (!canUpdate) return;
+    const dearrowTitle = data && configRead('enableDeArrow') ? replacementTitle(data) : undefined;
+    const title = dearrowTitle || originalTitleFor(id) || await loadOriginalTitle(id);
+    if (!canUpdate) return;
     if (title) {
       for (const card of occurrences) applyTitle(card, title);
     }
-    if (!configRead('enableDeArrowThumbnails') || !occurrences.some(card => card.image)) return;
+    if (!data || !configRead('enableDeArrow') || !configRead('enableDeArrowThumbnails') || !occurrences.some(card => card.image)) return;
     const thumbnail = await loadThumbnail(id, data);
     if (!canUpdate || !thumbnail || !configRead('enableDeArrow') ||
         !configRead('enableDeArrowThumbnails')) return;
@@ -330,10 +331,26 @@ function watchRenderedCards() {
       visibleCards.set(card, state);
     }
     if (background !== state.appliedImage) state.originalImage = background;
-    if (title.textContent !== state.title) state.originalTitle = title.textContent;
+    if (title.textContent !== state.appliedTitle) state.originalTitle = title.textContent;
+    const dearrowEnabled = configRead('enableDeArrow');
+    const originalEnabled = configRead('disableAutomaticTitleTranslations');
+    if (originalEnabled && (!dearrowEnabled || (state.data && !state.dearrowTitle)) &&
+        !state.originalLookupStarted) {
+      const lookup = loadOriginalTitle(id);
+      if (lookup) {
+        state.originalLookupStarted = true;
+        lookup.then(original => {
+          state.untranslated = original;
+          schedule();
+        });
+      }
+    }
+    const selectedTitle = (dearrowEnabled && state.dearrowTitle) ||
+      (originalEnabled && state.untranslated) || state.originalTitle;
+    if (title.textContent !== selectedTitle) title.textContent = selectedTitle;
+    state.appliedTitle = selectedTitle;
     if (!configRead('enableDeArrow')) {
       card.removeAttribute(badge);
-      if (title.textContent === state.title) title.textContent = state.originalTitle;
       if (background === state.appliedImage) image.style.backgroundImage = state.originalImage;
       return;
     }
@@ -347,7 +364,7 @@ function watchRenderedCards() {
           return;
         }
         state.data = data;
-        state.title = replacementTitle(data);
+        state.dearrowTitle = replacementTitle(data);
         schedule();
       });
     }
@@ -357,7 +374,6 @@ function watchRenderedCards() {
       !preferredCandidate(data.titles) && !preferredCandidate(data.thumbnails));
     const hasVideoDuration = /^(?:\d+:)?\d+:\d{2}$/.test(parts.durationBadge.textContent.trim());
     card.toggleAttribute(badge, configRead('showDeArrowUnavailable') && unavailable && hasVideoDuration);
-    if (state.title && title.textContent !== state.title) title.textContent = state.title;
     if (!configRead('enableDeArrowThumbnails')) {
       if (background === state.appliedImage) image.style.backgroundImage = state.originalImage;
       return;

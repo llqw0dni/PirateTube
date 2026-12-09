@@ -44,3 +44,47 @@ export function isOriginalPlaybackTrack(track) {
         return false;
     }
 }
+
+const titleLookups = new Map();
+const pendingTitles = [];
+let activeTitleLookups = 0;
+
+async function drainTitleLookups() {
+    if (activeTitleLookups >= 6 || !pendingTitles.length) return;
+    const { id, resolve } = pendingTitles.shift();
+    activeTitleLookups++;
+    const abort = new AbortController();
+    const timeout = setTimeout(() => abort.abort(), 2000);
+    try {
+        const video = encodeURIComponent(`https://www.youtube.com/watch?v=${id}`);
+        const response = await fetch(`https://www.youtube.com/oembed?format=json&url=${video}`, {
+            credentials: 'omit',
+            signal: abort.signal
+        });
+        resolve(response.ok ? text((await response.json()).title) : undefined);
+    } catch {
+        resolve(undefined);
+    } finally {
+        clearTimeout(timeout);
+        activeTitleLookups--;
+        drainTitleLookups();
+    }
+}
+
+export function loadOriginalTitle(id) {
+    if (!configRead('disableAutomaticTitleTranslations') || !/^[\w-]{11}$/.test(id)) return;
+    const original = originalTitles.get(id);
+    if (original) return Promise.resolve(original);
+    const cached = titleLookups.get(id);
+    if (cached?.expires > Date.now()) return cached.promise;
+    if (pendingTitles.length >= 96) return;
+    if (titleLookups.size >= 1000) titleLookups.delete(titleLookups.keys().next().value);
+    const entry = { expires: Infinity };
+    entry.promise = new Promise(resolve => pendingTitles.push({ id, resolve })).then(title => {
+        entry.expires = Date.now() + (title ? 15 * 60 : 30) * 1000;
+        return title;
+    });
+    titleLookups.set(id, entry);
+    drainTitleLookups();
+    return entry.promise;
+}
