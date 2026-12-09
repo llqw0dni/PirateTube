@@ -1,13 +1,13 @@
-> **Personal project.** WeTube is an experimental fork built for a Shield TV. Much of the fork was developed with AI assistance. Use the upstream project if you want its supported builds.
-
 # WeTube
 
-WeTube is an Android TV app with SponsorBlock, DeArrow titles and thumbnails, and playback controls.
+WeTube is an independently developed, community-oriented Android TV project based on TizenTube Cobalt. It aims to bring uninterrupted viewing, advanced customization, content controls, privacy and quality-of-life improvements to the familiar YouTube TV interface.
+
+WeTube is free and developed independently of YouTube.
 
 ## Download
 On your TV, open **Downloader by AFTVnews**, enter code [`3577273`](https://aftv.news/3577273), and select **Go** to download the latest ARM64 APK.
 
-Download [WeTube-arm64.apk from GitHub Releases](https://github.com/llqw0dni/WeTube/releases/latest). The release was tested on an NVIDIA Shield TV Pro running Android 9. It requires a device that can run ARM64 Android apps. Install the APK using your device’s sideloading flow, or run `adb install -r WeTube-arm64.apk` over an authorized ADB connection to install or update it.
+Download [WeTube-arm64.apk from GitHub Releases](https://github.com/llqw0dni/WeTube/releases/latest). The signed release targets ARM64 Android TV. The tested device is an NVIDIA Shield TV Pro running Android 9. Other ARM64 Android TV devices may work, subject to hardware and Android version compatibility. Install the APK using your device’s sideloading flow, or run `adb install -r WeTube-arm64.apk` over an authorized ADB connection to install or update it.
 
 ## Features
 
@@ -28,6 +28,12 @@ Open **WeTube Settings** in the YouTube TV settings menu.
 
 
 See the [changelog](./CHANGELOG.md) for recent updates.
+
+## Roadmap and contributions
+
+See the [public roadmap](./ROADMAP.md) for priorities beyond the current release. Share feature requests and bug reports in [GitHub Issues](https://github.com/llqw0dni/WeTube/issues). Include your WeTube version, TV model, Android version and the steps to reproduce the issue. Please remove any account details from logs and screenshots.
+
+Send code or documentation changes through a pull request against the [active build branch](https://github.com/llqw0dni/WeTube/tree/build/wetube). The Android build guide below explains how to build and test your changes.
 
 ## Source and credits
 
