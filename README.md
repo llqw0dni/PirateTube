@@ -34,7 +34,7 @@ See the [changelog](./CHANGELOG.md) for recent updates.
 - WeTube builds on [TizenTube Cobalt](https://github.com/reisxd/TizenTubeCobalt) and [TizenTube](https://github.com/reisxd/TizenTube) by Reis Can (reisxd) and their contributors. The WeTube fork is maintained by [@llqw0dni](https://github.com/llqw0dni).
 - The Android client uses [Cobalt](https://github.com/youtube/cobalt) and Chromium. [SponsorBlock](https://sponsor.ajay.app/) and [DeArrow](https://dearrow.ajay.app/) supply community-contributed segment and branding data.
 - The crossed-out badge uses the [DeArrow logo](https://dearrow.ajay.app/logo.svg), based on Twemoji by Twitter, Inc. and contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). WeTube adds a slash and red background.
-- The settings support image uses [Monero artwork from the Monero GUI project](https://github.com/monero-project/monero-gui/blob/master/images/monero-vector.svg).
+- The settings support image uses [Monero artwork from the Monero GUI project](https://github.com/monero-project/monero-gui/blob/master/images/monero-vector.svg). See the [Monero GUI license notice](./licenses/monero-gui.txt).
 - The WeTube modifications are distributed under the [GNU General Public License, version 3](./LICENSE). The app includes upstream attribution and the license in **About and Licenses**.
 
 See the [Android TV build and signing guide](./android/README.md) for the corresponding source and pinned Cobalt revision. The [Tizen installation guide](./docs/README.md) covers the separate standalone Samsung TV build.
