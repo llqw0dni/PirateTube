@@ -11,7 +11,7 @@
             "export": "Export settings to a file",
             "import": "Import settings from a file",
             "confirmTitle": "Restore WeTube settings?",
-            "confirmText": "Restore will replace the current preferences included in this file. Your YouTube account stays signed in.",
+            "confirmText": "This replaces the settings included in the file.",
             "cancel": "Cancel",
             "restore": "Restore settings",
             "saved": "Settings backup saved.",
