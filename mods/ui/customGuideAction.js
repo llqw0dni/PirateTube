@@ -2,6 +2,9 @@ import { configChangeEmitter, configRead, configWrite } from "../config.js";
 import getCommandExecutor from "./customCommandExecution.js";
 import { t } from "i18next";
 import { GuideEntryRenderer } from "./ytUI.js";
+import watchLaterArtwork from "./watch-later.svg";
+
+const watchLaterIcon = `data:image/svg+xml,${encodeURIComponent(watchLaterArtwork)}`;
 
 const origParse = JSON.parse;
 JSON.parse = function () {
@@ -15,7 +18,8 @@ JSON.parse = function () {
         guideSection.items.push(GuideEntryRenderer(
             t('settings.options.uiSettings.options.categories.watchLater'),
             { browseEndpoint: { browseId: 'VLWL' } },
-            'HISTORY'
+            undefined,
+            watchLaterIcon
         ));
     }
     const order = configRead('sidebarContentsOrder');
@@ -114,7 +118,8 @@ JSON.parse = function () {
                     disabledSidebarContents.includes(item.navigationEndpoint?.browseEndpoint ?
                         item.navigationEndpoint.browseEndpoint.browseId :
                         'search'))
-                    || (disableChannelsOnSidebar && item.thumbnail && !order?.some(entry =>
+                    || (disableChannelsOnSidebar && item.thumbnail &&
+                    item.navigationEndpoint?.browseEndpoint?.browseId !== 'VLWL' && !order?.some(entry =>
                         entry?.browseId === item.navigationEndpoint?.browseEndpoint?.browseId))) {
                     section.items.splice(j, 1);
                     j--;
