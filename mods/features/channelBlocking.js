@@ -1,6 +1,7 @@
 import { configRead } from '../config.js';
 
 const knownOwners = new Map();
+const pendingOwners = new Map();
 
 export function isChannelId(id) {
     return typeof id === 'string' && /^UC[\w-]{22}$/.test(id);
@@ -68,4 +69,49 @@ export function filterBlockedChannels(response) {
             pending.push(...Object.values(node));
         }
     }
+}
+
+function candidateForLookup(item, names) {
+    const tile = item.tileRenderer;
+    const lockup = item.lockupViewModel;
+    const watchEndpoint = tile?.onSelectCommand?.watchEndpoint ||
+        lockup?.rendererContext?.commandContext?.onTap?.innertubeCommand?.watchEndpoint;
+    if (!watchEndpoint?.videoId || videoChannel(item)) return;
+    const line = tile?.metadata?.tileMetadataRenderer?.lines?.[0]?.lineRenderer?.items?.[0]?.lineItemRenderer?.text;
+    const part = lockup?.metadata?.lockupMetadataViewModel?.metadata?.contentMetadataViewModel?.metadataRows?.[0]?.metadataParts?.[0];
+    const hint = line?.simpleText || line?.runs?.[0]?.text || part?.text?.content;
+    if (names.has(hint?.trim().toLowerCase())) return watchEndpoint;
+}
+
+export async function resolveBlockedChannelCandidates(response, getVideoOwner) {
+    const blocked = configRead('blockedChannels') || [];
+    const names = new Set(blocked.map(channel => channel.name?.trim().toLowerCase()).filter(Boolean));
+    if (!names.size) return;
+    const pending = [response.contents, response.continuationContents, response.onResponseReceivedActions,
+        response.onResponseReceivedCommands, response.onResponseReceivedEndpoints];
+    const matches = new Map();
+    while (pending.length && matches.size < 12) {
+        const node = pending.pop();
+        if (!node || typeof node !== 'object') continue;
+        const endpoint = candidateForLookup(node, names);
+        if (endpoint) matches.set(endpoint.videoId, endpoint);
+        if (Array.isArray(node)) pending.push(...node);
+        else pending.push(...Object.values(node));
+    }
+    await Promise.all([...matches.values()].map(endpoint => {
+        const id = endpoint.videoId;
+        if (pendingOwners.has(id)) return pendingOwners.get(id);
+        if (pendingOwners.size >= 12) return;
+        let timer;
+        const timeout = new Promise(resolve => { timer = setTimeout(resolve, 1250); });
+        const lookup = Promise.resolve().then(() => getVideoOwner(endpoint))
+            .then(owner => rememberOwner(id, owner)).catch(() => undefined);
+        const result = Promise.race([timeout, lookup]).finally(() => {
+            clearTimeout(timer);
+            pendingOwners.delete(id);
+        });
+        pendingOwners.set(id, result);
+        return result;
+    }));
+    filterBlockedChannels(response);
 }

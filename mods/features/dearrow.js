@@ -1,4 +1,5 @@
 import { originalTitleFor, loadOriginalTitle } from './originalMedia.js';
+import { filterBlockedChannels, resolveBlockedChannelCandidates } from './channelBlocking.js';
 import { configChangeEmitter, configRead } from '../config.js';
 
 const branding = new Map();
@@ -193,7 +194,7 @@ export async function brandVideoCards(response, playbackOnly = false) {
   return response;
 }
 
-export function withBrandedResponses(source, playbackOnly = false) {
+export function withBrandedResponses(source, playbackOnly = false, lookupOwners) {
   return new source.constructor(subscriber => {
     let delivery = Promise.resolve();
     return source.subscribe({
@@ -201,6 +202,8 @@ export function withBrandedResponses(source, playbackOnly = false) {
         delivery = delivery.then(async () => {
           if (subscriber.closed) return;
           try {
+            if (lookupOwners) await resolveBlockedChannelCandidates(response, lookupOwners);
+            filterBlockedChannels(response);
             await brandVideoCards(response, playbackOnly);
           } catch (error) {
             console.warn('DeArrow could not process the TV response', error);
@@ -218,7 +221,7 @@ export function withBrandedResponses(source, playbackOnly = false) {
   });
 }
 
-function install() {
+function install(getVideoOwner) {
   let client;
   for (const registry of Object.values(window._yttv || {})) {
     if (!registry?.mappings || typeof registry.get !== 'function') continue;
@@ -230,7 +233,7 @@ function install() {
     }
   }
   if (!client?.fetch) {
-    setTimeout(install, 100);
+    setTimeout(() => install(getVideoOwner), 100);
     return;
   }
   const fetchResponse = client.fetch;
@@ -239,11 +242,14 @@ function install() {
     const useOriginalTitles = configRead('disableAutomaticTitleTranslations');
     const paths = useOriginalTitles ? /^(?:\/youtubei\/v1\/)?(?:search|browse|next)(?:\?|$)/
       : /^(?:\/youtubei\/v1\/)?(?:search|next)(?:\?|$)/;
-    if ((!configRead('enableDeArrow') && !useOriginalTitles) || typeof response?.subscribe !== 'function' ||
-        !paths.test(request?.path)) {
+    const isBrowseOrSearch = /(?:^|\/)(?:browse|search)(?:\?|$)/.test(request?.path);
+    const lookupOwners = isBrowseOrSearch && configRead('blockedChannels')?.length ? getVideoOwner : undefined;
+    if (typeof response?.subscribe !== 'function' ||
+        (!lookupOwners && ((!configRead('enableDeArrow') && !useOriginalTitles) || !paths.test(request?.path)))) {
       return response;
     }
-    return withBrandedResponses(response, !useOriginalTitles && /(?:^|\/)next(?:\?|$)/.test(request.path));
+    const playbackOnly = !useOriginalTitles && !/(?:^|\/)search(?:\?|$)/.test(request.path);
+    return withBrandedResponses(response, playbackOnly, lookupOwners);
   };
 }
 
@@ -432,7 +438,7 @@ function watchRenderedCards() {
   schedule();
 }
 
-export default function installDeArrow() {
+export default function installDeArrow(getVideoOwner) {
   if (typeof document === 'object') watchRenderedCards();
-  install();
+  install(getVideoOwner);
 }
