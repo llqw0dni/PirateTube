@@ -5,6 +5,7 @@
 WeTube is an Android TV app with SponsorBlock, DeArrow titles and thumbnails, and playback controls.
 
 ## Download
+On your TV, open **Downloader by AFTVnews**, enter code [`3577273`](https://aftv.news/3577273), and select **Go** to download the latest ARM64 APK.
 
 Download [WeTube-arm64.apk from GitHub Releases](https://github.com/llqw0dni/WeTube/releases/latest). The release was tested on an NVIDIA Shield TV Pro running Android 9. It requires a device that can run ARM64 Android apps. Install the APK using your device’s sideloading flow, or run `adb install -r WeTube-arm64.apk` over an authorized ADB connection to install or update it.
 
