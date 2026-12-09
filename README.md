@@ -7,6 +7,8 @@ WeTube is an independently developed, community-oriented Android TV project base
 
 WeTube is free and developed independently of YouTube.
 
+The [WeTube 2.0.10 preview](https://github.com/llqw0dni/WeTube/releases/tag/v2.0.10) for ARM64 Android TV includes Backup & Restore, OLED black, and sidebar improvements. It was tested on NVIDIA Shield TV Pro with Android 9.
+
 ## Download
 On your TV, open **Downloader by AFTVnews**, enter code [`3577273`](https://aftv.news/3577273), and select **Go** to download the latest ARM64 APK.
 
