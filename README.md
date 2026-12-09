@@ -1,18 +1,18 @@
 <p align="center"><img src="./assets/wetube-mark.svg" width="112" alt="WeTube logo"></p>
 <h1 align="center">WeTube</h1>
 <p align="center">An independently developed YouTube experience for Android TV.</p>
-<p align="center"><a href="https://github.com/llqw0dni/WeTube/releases/tag/v2.0.11">Download 2.0.11 preview</a> · <a href="https://github.com/llqw0dni/WeTube/releases/latest">Stable release</a> · <a href="./ROADMAP.md">Roadmap</a> · <a href="https://github.com/llqw0dni/WeTube/issues">Issues</a></p>
+<p align="center"><a href="https://github.com/llqw0dni/WeTube/releases/tag/v2.0.11">Download WeTube</a> · <a href="./ROADMAP.md">Roadmap</a> · <a href="https://github.com/llqw0dni/WeTube/issues">Issues</a></p>
 
 WeTube is an independently developed, community-oriented Android TV project based on TizenTube Cobalt. It aims to bring uninterrupted viewing, advanced customization, content controls, privacy and quality-of-life improvements to the familiar YouTube TV interface.
 
 WeTube is free and developed independently of YouTube.
 
-The [WeTube 2.0.11 preview](https://github.com/llqw0dni/WeTube/releases/tag/v2.0.11) for ARM64 Android TV includes Backup & Restore, OLED black, and sidebar improvements. It was tested on NVIDIA Shield TV Pro with Android 9.
+The [WeTube 2.0.11](https://github.com/llqw0dni/WeTube/releases/tag/v2.0.11) for ARM64 Android TV includes Backup & Restore, OLED black, and sidebar improvements. It was tested on NVIDIA Shield TV Pro with Android 9.
 
 ## Download
 On your TV, open **Downloader by AFTVnews**, enter code [`3577273`](https://aftv.news/3577273), and select **Go** to download the latest ARM64 APK.
 
-Download the [2.0.11 preview APK](https://github.com/llqw0dni/WeTube/releases/download/v2.0.11/WeTube-2.0.11-review-arm64.apk) or choose the [stable release](https://github.com/llqw0dni/WeTube/releases/latest). The signed release targets ARM64 Android TV. The tested device is an NVIDIA Shield TV Pro running Android 9. Other ARM64 Android TV devices may work, subject to hardware and Android version compatibility. Install the APK using your device’s sideloading flow, or run `adb install -r WeTube-2.0.11-review-arm64.apk` over an authorized ADB connection to install or update it.
+Download the [2.0.11 APK](https://github.com/llqw0dni/WeTube/releases/download/v2.0.11/WeTube-2.0.11-review-arm64.apk). The signed release targets ARM64 Android TV. The tested device is an NVIDIA Shield TV Pro running Android 9. Other ARM64 Android TV devices may work, subject to hardware and Android version compatibility. Install the APK using your device’s sideloading flow, or run `adb install -r WeTube-2.0.11-review-arm64.apk` over an authorized ADB connection to install or update it.
 
 ## Features
 
