@@ -1,6 +1,6 @@
 # WeTube changelog
 
-## 2.0.7 · In development
+## 2.0.8 · In development
 
 ### Added
 
@@ -8,6 +8,8 @@
 - Add independent original audio and original title preferences. When automatic title translations are disabled, DeArrow still takes priority. WeTube falls back to original metadata from YouTube, then the standard TV title. Restricted videos can lack public original-title metadata. The audio setting uses the original track when the TV player identifies one.
 
 - Add an opt-in control to suppress auto-generated captions.
+- Add the optional OLED black theme in User Interface Settings.
+- Add dedicated WeTube branding for the Android application icon.
 
 ### Changed
 
