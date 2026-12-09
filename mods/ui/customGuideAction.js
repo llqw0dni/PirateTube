@@ -15,7 +15,7 @@ JSON.parse = function () {
         guideSection.items.push(GuideEntryRenderer(
             t('settings.options.uiSettings.options.categories.watchLater'),
             { browseEndpoint: { browseId: 'VLWL' } },
-            'WATCH_LATER'
+            'HISTORY'
         ));
     }
     const order = configRead('sidebarContentsOrder');

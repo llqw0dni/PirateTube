@@ -557,7 +557,7 @@ export default function modernUI(update, parameters) {
                 },
                 {
                     name: t('settings.options.uiSettings.options.watchLaterShortcut'),
-                    icon: 'WATCH_LATER',
+                    icon: 'HISTORY',
                     value: 'showWatchLaterShortcut'
                 },
                 {

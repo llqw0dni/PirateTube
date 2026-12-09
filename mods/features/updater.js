@@ -26,6 +26,14 @@ function getLatestRelease() {
         });
 }
 
+function isNewerVersion(candidate, current) {
+    if (!/^\d+\.\d+\.\d+$/.test(candidate) || !/^\d+\.\d+\.\d+$/.test(current)) return false;
+    const candidateParts = candidate.split('.').map(Number);
+    const currentParts = current.split('.').map(Number);
+    const difference = candidateParts.findIndex((part, index) => part !== currentParts[index]);
+    return difference !== -1 && candidateParts[difference] > currentParts[difference];
+}
+
 function checkForUpdates(showNoUpdateToast) {
     const currentAppVersion = window.h5vcc.tizentube.GetVersion();
     const currentEpoch = Math.floor(Date.now() / 1000);
@@ -41,7 +49,7 @@ function checkForUpdates(showNoUpdateToast) {
             const downloadUrl = release.assets.find(asset => asset.name === 'WeTube-arm64.apk')?.browser_download_url;
             if (!downloadUrl) return;
 
-            if (latestVersion !== currentAppVersion) {
+            if (isNewerVersion(latestVersion, currentAppVersion)) {
                 console.info(`New version available: ${latestVersion} (current: ${currentAppVersion})`);
                 const msg = `${t('settings.options.updater.releaseDate', { date: new Date(releaseDate * 1000).toLocaleString() })}\n${release.body}`.replace(/#/g, '').replace(/\*/g, '').trim();
 
