@@ -106,6 +106,10 @@ export default function modernUI(update, parameters) {
                             value: 'enableSponsorBlockFiller'
                         },
                         {
+                            name: t('settings.options.sponsorblock.options.categories.exclusive_access'),
+                            value: 'enableSponsorBlockExclusiveAccess'
+                        },
+                        {
                             name: t('settings.options.sponsorblock.options.categories.music_offtopic'),
                             value: 'enableSponsorBlockMusicOfftopic'
                         },

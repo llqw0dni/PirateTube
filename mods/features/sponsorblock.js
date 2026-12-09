@@ -87,12 +87,13 @@ class SponsorBlockHandler {
       'preview',
       'filler',
       'music_offtopic',
-      'poi_highlight'
+      'poi_highlight',
+      'exclusive_access'
     ];
     const resp = await fetch(
       `${sponsorblockAPI}/skipSegments/${videoHash}?categories=${encodeURIComponent(
         JSON.stringify(categories)
-      )}`,
+      )}&actionTypes=${encodeURIComponent(JSON.stringify(['skip', 'poi', 'full']))}`,
       this.requestController ? { signal: this.requestController.signal } : undefined
     );
     if (resp.status === 404) return;
@@ -108,9 +109,16 @@ class SponsorBlockHandler {
       return;
     }
 
-    this.segments = result.segments.filter(({ segment }) =>
+    if (configRead('enableSponsorBlockExclusiveAccess') &&
+        result.segments.some(({ category, actionType }) => category === 'exclusive_access' && actionType === 'full')) {
+      showToast('SponsorBlock', t('settings.options.sponsorblock.options.categories.exclusive_access'));
+    }
+
+    this.segments = result.segments.filter(({ segment, actionType }) =>
+      actionType !== 'full' &&
       Number.isFinite(segment?.[0]) && Number.isFinite(segment?.[1]) && segment[1] >= segment[0]
     ).sort((first, second) => first.segment[0] - second.segment[0]);
+    if (!this.segments.length) return;
     this.manualSkippableCategories = configRead('sponsorBlockManualSkips') || [];
     this.skippableCategories = this.getSkippableCategories();
 

@@ -15,6 +15,7 @@
                     "manualSkip": "Manual SponsorBlock Segment Skip",
                     "segments": "Segments",
                     "categories": {
+                        "exclusive_access": "Show Exclusive Access label",
                         "sponsor": "Skip Sponsor Segments",
                         "intro": "Skip Intro Segments",
                         "outro": "Skip Outro Segments",
