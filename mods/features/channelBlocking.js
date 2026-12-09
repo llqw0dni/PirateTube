@@ -96,8 +96,8 @@ export async function resolveBlockedChannelCandidates(response, getVideoOwner) {
         if (!node || typeof node !== 'object') continue;
         const endpoint = candidateForLookup(node, names);
         if (endpoint) matches.set(endpoint.videoId, endpoint);
-        if (Array.isArray(node)) pending.push(...node);
-        else pending.push(...Object.values(node));
+        const children = Array.isArray(node) ? node : Object.values(node);
+        for (let index = children.length - 1; index >= 0; index--) pending.push(children[index]);
     }
     await Promise.all([...matches.values()].map(endpoint => {
         const id = endpoint.videoId;
