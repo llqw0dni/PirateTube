@@ -1,5 +1,11 @@
 # WeTube changelog
 
+## 2.0.11 · In development
+
+### Fixed
+
+- Route **Don’t recommend channel** through YouTube TV’s own confirmation action when the video menu provides it. Show a message when YouTube omits the selected action.
+
 ## 2.0.10 · Review candidate
 
 ### Added
