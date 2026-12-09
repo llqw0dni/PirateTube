@@ -120,3 +120,26 @@ test('uses a matching display name only to look up and confirm the blocked chann
     assert.deepEqual(response.contents, [other]);
     configWrite('blockedChannels', []);
 });
+
+test('resolves channel ownership starting with the first rendered card', async () => {
+    const { resolveBlockedChannelCandidates } = await import('./channelBlocking.js');
+    const blockedId = 'UC' + 'q'.repeat(22);
+    const contents = Array.from({ length: 16 }, (_, index) => ({
+        tileRenderer: {
+            onSelectCommand: { watchEndpoint: { videoId: String(index).padStart(11, '0') } },
+            metadata: { tileMetadataRenderer: { lines: [{ lineRenderer: { items: [
+                { lineItemRenderer: { text: { simpleText: 'Channel with omitted owner IDs' } } }
+            ] } }] } }
+        }
+    }));
+    const response = { responseContext: {}, contents };
+    const queries = [];
+    configWrite('blockedChannels', [{ id: blockedId, name: 'Channel with omitted owner IDs' }]);
+    await resolveBlockedChannelCandidates(response, ({ videoId }) => {
+        queries.push(Number(videoId));
+        return { id: blockedId };
+    });
+    assert.deepEqual(queries, Array.from({ length: 12 }, (_, index) => index));
+    assert.equal(response.contents[0].tileRenderer.onSelectCommand.watchEndpoint.videoId, '00000000012');
+    configWrite('blockedChannels', []);
+});
