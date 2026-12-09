@@ -20,6 +20,7 @@ const resources = 'cobalt/shell/android/BUILD.gn';
 const manifest = 'cobalt/shell/android/shell_apk/AndroidManifest.xml.jinja2';
 const resourceRoot = 'cobalt/shell/android/';
 const icon = 'java/res/mipmap-xxxhdpi/ic_wetube.png';
+const iconMdpi = 'java/res/mipmap-mdpi/ic_wetube.png';
 const banner = 'java/res/drawable-nodpi/wetube_banner.png';
 const translations = ['de', 'es', 'fr', 'it', 'pl', 'pl-rSP', 'szl'];
 const version = require('./version.json');
@@ -62,11 +63,13 @@ const changes = new Map([
     'version_name = "2.0.2"', `version_name = "${version.name}"`)],
   [dial, replace(replace(original(dial), 'return "TizenTube";', 'return "WeTube";'),
     'return "TizenTube ("', 'return "WeTube ("')],
-  [manifest, replace(replace(replace(original(manifest),
+  [manifest, replace(replace(replace(replace(original(manifest),
     'application_label %}TizenTube', 'application_label %}WeTube'),
-    '@mipmap/ic_app', '@mipmap/ic_wetube'), '@drawable/app_banner', '@drawable/wetube_banner')],
+    'android:icon="@mipmap/ic_app"', 'android:icon="@mipmap/ic_wetube" android:roundIcon="@mipmap/ic_wetube"'), '@drawable/app_banner', '@drawable/wetube_banner'),
+    '<activity android:name="dev.cobalt.app.MainActivity"',
+    '<activity android:name="dev.cobalt.app.MainActivity" android:icon="@mipmap/ic_wetube"')],
   [resources, replace(original(resources), '    "java/res/mipmap-hdpi/ic_app.png",',
-    [icon, banner, ...translations.map(locale => `java/res/values-${locale}/strings.xml`),
+    [icon, iconMdpi, banner, ...translations.map(locale => `java/res/values-${locale}/strings.xml`),
       'java/res/mipmap-hdpi/ic_app.png'].map(file => `    "${file}",`).join('\n'))],
   [path.posix.join(path.posix.dirname(document), 'wetube_bundle.inc'),
     `R"${delimiter}(${bundle})${delimiter}"\n`]
@@ -83,7 +86,7 @@ for (const [file, contents] of changes) {
     fs.writeFileSync(target, contents);
   }
 }
-for (const [source, target] of [['wetube-icon.png', icon], ['wetube-banner.png', banner]]) {
+for (const [source, target] of [['wetube-icon.png', icon], ['wetube-icon-mdpi.png', iconMdpi], ['wetube-banner.png', banner]]) {
   const destination = path.join(checkout, resourceRoot, target);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   const contents = fs.readFileSync(path.join(__dirname, source));

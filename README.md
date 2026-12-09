@@ -1,3 +1,5 @@
+<p align="center"><img src="./assets/wetube-mark.svg" width="112" alt="WeTube logo"></p>
+
 # WeTube
 
 WeTube is an independently developed, community-oriented Android TV project based on TizenTube Cobalt. It aims to bring uninterrupted viewing, advanced customization, content controls, privacy and quality-of-life improvements to the familiar YouTube TV interface.
