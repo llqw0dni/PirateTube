@@ -2,6 +2,7 @@
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
 
 const release = '9809b5aae6d820c852bc6cf7095304fb1c92f31a';
 const checkout = process.argv[2];
@@ -105,10 +106,21 @@ for (const previousResource of [
 }
 
 const pickerPatch = path.join(__dirname, 'settings-document-picker.patch');
-const { spawnSync } = require('node:child_process');
-const appliedPicker = spawnSync('git', ['-C', checkout, 'apply', '--reverse', '--check', pickerPatch]);
-if (appliedPicker.error) throw appliedPicker.error;
-if (appliedPicker.status !== 0) {
-  git('apply', '--check', pickerPatch);
-  git('apply', pickerPatch);
+const patchedFiles = git('apply', '--numstat', pickerPatch).trim().split('\n')
+  .map(line => line.split('\t')[2]);
+const patchTree = fs.mkdtempSync(path.join(os.tmpdir(), 'wetube-cobalt-patch-'));
+try {
+  for (const file of patchedFiles) {
+    const target = path.join(patchTree, file);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, original(file));
+  }
+  execFileSync('git', ['apply', pickerPatch], { cwd: patchTree });
+  for (const file of patchedFiles) {
+    const contents = fs.readFileSync(path.join(patchTree, file));
+    const target = path.join(checkout, file);
+    if (!fs.readFileSync(target).equals(contents)) fs.writeFileSync(target, contents);
+  }
+} finally {
+  fs.rmSync(patchTree, { recursive: true });
 }
