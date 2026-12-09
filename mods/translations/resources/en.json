@@ -142,6 +142,7 @@
                             }
                         }
                     },
+                    "watchLaterShortcut": "Show Watch Later in the Sidebar",
                     "disableSidebarContents": {
                         "title": "Disable Sidebar Contents",
                         "subtitle": "Select sidebar contents to disable"
@@ -166,6 +167,7 @@
                     },
                     "categories": {
                         "search": "Search",
+                        "watchLater": "Watch Later",
                         "home": "Home",
                         "sports": "Sports",
                         "news": "News",

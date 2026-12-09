@@ -5,8 +5,26 @@ import gplLicense from '../../LICENSE';
 import { t } from 'i18next';
 import resolveCommand from '../resolveCommand.js';
 
+export function showSupportWeTube() {
+    showModal(
+        t('settings.support.title'),
+        overlayPanelItemListRenderer([
+            overlayMessageRenderer(t('settings.support.intro')),
+            overlayMessageRenderer(t('settings.support.invitation')),
+            QrCodeRenderer(getSupportImage())
+        ]),
+        'tt-settings-support'
+    );
+}
+
 export default function modernUI(update, parameters) {
     const settings = [
+        {
+            name: t('settings.support.title'),
+            icon: 'MONEY_HAND',
+            value: null,
+            action: { customAction: { action: 'SUPPORT_WETUBE_SHOW' } }
+        },
         {
             name: t('settings.options.adBlock'),
             icon: 'DOLLAR_SIGN',
@@ -513,6 +531,11 @@ export default function modernUI(update, parameters) {
                     ]
                 },
                 {
+                    name: t('settings.options.uiSettings.options.watchLaterShortcut'),
+                    icon: 'WATCH_LATER',
+                    value: 'showWatchLaterShortcut'
+                },
+                {
                     name: t('settings.options.uiSettings.options.disableSidebarContents.title'),
                     icon: 'MENU',
                     value: null,
@@ -694,20 +717,6 @@ export default function modernUI(update, parameters) {
                     icon: null,
                 }
             ]
-        },
-        {
-            name: t('settings.support.title'),
-            icon: 'MONEY_HAND',
-            value: null,
-            menuId: 'tt-settings-support',
-            options: {
-                title: t('settings.support.title'),
-                content: overlayPanelItemListRenderer([
-                    overlayMessageRenderer(t('settings.support.intro')),
-                    overlayMessageRenderer(t('settings.support.invitation')),
-                    QrCodeRenderer(getSupportImage())
-                ])
-            }
         },
         {
             name: t('settings.about.title'),

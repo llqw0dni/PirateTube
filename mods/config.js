@@ -59,6 +59,7 @@ const defaultConfig = {
   reloadHomeOnStartup: true,
   disabledSidebarContents: [],
   sidebarContentsOrder: [],
+  showWatchLaterShortcut: false,
   disableChannelsOnSidebar: false,
   enableUpdater: true,
   autoFrameRate: false,

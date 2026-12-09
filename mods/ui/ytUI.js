@@ -350,13 +350,7 @@ function SettingActionRenderer(title, itemId, serviceEndpoint, summary, thumbnai
                 ]
             },
             itemId,
-            thumbnail: {
-                thumbnails: [
-                    {
-                        url: thumbnail
-                    }
-                ]
-            }
+            ...(thumbnail ? { thumbnail: { thumbnails: [{ url: thumbnail }] } } : {})
         }
     }
 }

@@ -1,11 +1,23 @@
 import { configChangeEmitter, configRead, configWrite } from "../config.js";
 import getCommandExecutor from "./customCommandExecution.js";
+import { t } from "i18next";
 import { GuideEntryRenderer } from "./ytUI.js";
 
 const origParse = JSON.parse;
 JSON.parse = function () {
     const r = origParse.apply(this, arguments);
     const guideSection = r.items?.[0]?.guideSectionRenderer;
+    if (guideSection?.items && configRead('showWatchLaterShortcut') &&
+        r.items.some(section => section.guideSectionRenderer?.items?.some(item =>
+            ['FElibrary', 'FEsubscriptions'].includes(item.guideEntryRenderer?.navigationEndpoint?.browseEndpoint?.browseId))) &&
+        !r.items.some(section => section.guideSectionRenderer?.items?.some(item =>
+            item.guideEntryRenderer?.navigationEndpoint?.browseEndpoint?.browseId === 'VLWL'))) {
+        guideSection.items.push(GuideEntryRenderer(
+            t('settings.options.uiSettings.options.categories.watchLater'),
+            { browseEndpoint: { browseId: 'VLWL' } },
+            'WATCH_LATER'
+        ));
+    }
     const order = configRead('sidebarContentsOrder');
     if (guideSection && Array.isArray(order)) {
         let orderChanged = false;
@@ -115,7 +127,7 @@ JSON.parse = function () {
 }
 
 configChangeEmitter.addEventListener('configChange', (e) => {
-    if (e.detail.key === 'disabledSidebarContents' || e.detail.key === 'disableChannelsOnSidebar' || e.detail.key === 'sidebarContentsOrder') {
+    if (e.detail.key === 'showWatchLaterShortcut' || e.detail.key === 'disabledSidebarContents' || e.detail.key === 'disableChannelsOnSidebar' || e.detail.key === 'sidebarContentsOrder') {
         const commandExecutor = getCommandExecutor();
         if (commandExecutor) {
             commandExecutor.executeFunction(new commandExecutor.commandFunction('reloadGuideAction'));

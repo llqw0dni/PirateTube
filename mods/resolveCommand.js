@@ -1,6 +1,6 @@
 import { configWrite, configRead } from './config.js';
 import { enablePip } from './features/pictureInPicture.js';
-import modernUI, { optionShow } from './ui/settings.js';
+import modernUI, { optionShow, showSupportWeTube } from './ui/settings.js';
 import { speedSettings } from './ui/speedUI.js';
 import { showToast, buttonItem, showModal, QrCodeRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
 import checkForUpdates from './features/updater.js';
@@ -211,6 +211,9 @@ function customAction(action, parameters) {
             document.dispatchEvent(kE);
 
             document.querySelector('video').currentTime = parameters.time;
+            break;
+        case 'SUPPORT_WETUBE_SHOW':
+            showSupportWeTube();
             break;
         case 'TT_SETTINGS_SHOW':
             modernUI();
