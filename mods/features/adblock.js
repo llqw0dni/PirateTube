@@ -499,12 +499,16 @@ function addBlockChannelItem(item, menuItems) {
   const lockup = item.lockupViewModel;
   const watchEndpoint = tile?.onSelectCommand?.watchEndpoint ||
     lockup?.rendererContext?.commandContext?.onTap?.innertubeCommand?.watchEndpoint;
-  if (!watchEndpoint?.videoId) return;
-  if (menuItems.some(row => row.menuServiceItemRenderer?.serviceEndpoint?.customAction?.action === 'BLOCK_CHANNEL')) return;
+  const videoId = watchEndpoint?.videoId || tile?.contentId || lockup?.contentId;
+  if (!watchEndpoint || !/^[\w-]{11}$/.test(videoId || '')) return;
+  if (menuItems.some(row => row.menuServiceItemRenderer?.serviceEndpoint?.playlistEditEndpoint?.customAction?.action === 'BLOCK_CHANNEL')) return;
   menuItems.push(MenuServiceItemRenderer(t('videoMenu.blockChannel'), {
-    customAction: {
-      action: 'BLOCK_CHANNEL',
-      parameters: { owner: videoChannel(item), watchEndpoint }
+    clickTrackingParams: null,
+    playlistEditEndpoint: {
+      customAction: {
+        action: 'BLOCK_CHANNEL',
+        parameters: { owner: videoChannel(item), watchEndpoint: { ...watchEndpoint, videoId } }
+      }
     }
   }));
 }
