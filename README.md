@@ -13,7 +13,7 @@ Open **WeTube Settings** in the YouTube TV settings menu to manage DeArrow and S
 
 ## Source and credits
 
-- WeTube builds on [TizenTube Cobalt](https://github.com/reisxd/TizenTubeCobalt) and [TizenTube](https://github.com/reisxd/TizenTube) by Reis Can (reisxd) and their contributors. The WeTube fork is maintained by [Aron (@llqw0dni)](https://github.com/llqw0dni).
+- WeTube builds on [TizenTube Cobalt](https://github.com/reisxd/TizenTubeCobalt) and [TizenTube](https://github.com/reisxd/TizenTube) by Reis Can (reisxd) and their contributors. The WeTube fork is maintained by [@llqw0dni](https://github.com/llqw0dni).
 - The Android client uses [Cobalt](https://github.com/youtube/cobalt) and Chromium. [SponsorBlock](https://sponsor.ajay.app/) and [DeArrow](https://dearrow.ajay.app/) supply community-contributed segment and branding data.
 - The WeTube modifications are distributed under the [GNU General Public License, version 3](./LICENSE). The app includes upstream attribution and the license in **About and Licenses**.
 
