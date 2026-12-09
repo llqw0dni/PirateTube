@@ -1,14 +1,23 @@
 import resolveCommand from '../resolveCommand.js';
 
 function requestNextAndNavigateChannel(params) {
+    const watchEndpoint = params.tileRenderer?.onSelectCommand?.watchEndpoint ||
+        params.lockupViewModel?.rendererContext?.commandContext?.onTap?.innertubeCommand?.watchEndpoint;
+    return getVideoOwner(watchEndpoint).then(owner => {
+        if (owner?.navigationEndpoint) resolveCommand(owner.navigationEndpoint);
+    }).catch(error => console.warn('WeTube: could not open channel', error));
+}
+
+export async function getVideoOwner(watchEndpoint) {
+    if (!watchEndpoint?.videoId) return;
     const mappings = Object.values(window._yttv).find(a => a && a.mappings);
     const CurrentIdentityService = mappings.get('CurrentIdentityService');
     const KabukiInnerTubeClient = mappings.get('KabukiInnerTubeClient');
-    const videoId = params.tileRenderer ? params.tileRenderer.contentId : params.lockupViewModel.contentId;
-    const paramsValue = params.tileRenderer ? params.tileRenderer.onSelectCommand.watchEndpoint.params : params.lockupViewModel.rendererContext.commandContext.onTap.innertubeCommand.watchEndpoint.params;
+    const { videoId, params: paramsValue } = watchEndpoint;
     const randomDelay = Math.floor(Math.random() * 2000);
 
-    CurrentIdentityService.get().then(identity => {
+    const identity = await CurrentIdentityService.get();
+    return new Promise((resolve, reject) => {
         const request = {
             identity,
             isPrefetch: false,
@@ -34,16 +43,19 @@ function requestNextAndNavigateChannel(params) {
             }
         }
 
-        KabukiInnerTubeClient.fetch(request).subscribe((response) => {
-            const contents = response?.contents?.singleColumnWatchNextResults?.results?.results?.contents;
-            if (contents) {
-                const itemSectionRenderer = contents.find(item => item.itemSectionRenderer);
-                const videoMetadataRenderer = itemSectionRenderer?.itemSectionRenderer?.contents?.find(item => item.videoMetadataRenderer);
-                if (videoMetadataRenderer) {
-                    const navigation = videoMetadataRenderer.videoMetadataRenderer?.owner?.videoOwnerRenderer?.navigationEndpoint;
-                    if (navigation) resolveCommand(navigation);
-                }
-            }
+        KabukiInnerTubeClient.fetch(request).subscribe({
+            next(response) {
+                const sections = response?.contents?.singleColumnWatchNextResults?.results?.results?.contents || [];
+                const metadata = sections.flatMap(section => section.itemSectionRenderer?.contents || [])
+                    .find(item => item.videoMetadataRenderer)?.videoMetadataRenderer;
+                const owner = metadata?.owner?.videoOwnerRenderer;
+                const navigationEndpoint = owner?.navigationEndpoint;
+                const id = navigationEndpoint?.browseEndpoint?.browseId;
+                const name = owner?.title?.simpleText || owner?.title?.runs?.map(run => run.text).join('');
+                resolve(id ? { id, name, navigationEndpoint } : undefined);
+            },
+            error: reject,
+            complete: () => resolve(undefined)
         });
     });
 }

@@ -40,6 +40,8 @@
             "misc": {
                 "title": "Miscellaneous Settings",
                 "options": {
+                    "disableAutomaticDubbing": "Disable Automatic Dubbing",
+                    "disableAutomaticTitleTranslations": "Disable Automatic Title Translations",
                     "endScreenCards": "Hide End Screen Cards",
                     "youThereRenderer": "Enable 'Are you still watching?' Renderer",
                     "paidPromoOverlay": "Enable 'Includes paid promotion' Overlay",
@@ -233,6 +235,11 @@
                 }
             }
         },
+        "blockedChannels": {
+            "title": "Blocked Channels",
+            "empty": "No channels are blocked.",
+            "unblock": "Unblock channel"
+        },
         "support": {
             "title": "Support WeTube",
             "intro": "WeTube is free and independently developed.",
@@ -304,6 +311,7 @@
         }
     },
     "videoMenu": {
+        "blockChannel": "Block channel in WeTube",
         "notInterested": "Not interested",
         "dontRecommendChannel": "Don't recommend channel",
         "play": "Play",
@@ -318,6 +326,8 @@
         "videoAddedToQueue": "Video added to queue.",
         "videoQueueCleared": "Video queue cleared.",
         "feedbackSent": "Feedback sent.",
+        "channelBlocked": "Blocked {{channel}}",
+        "channelBlockFailed": "YouTube did not identify this channel.",
         "sidebarContentsUpdated": {
             "title": "Sidebar Contents Updated",
             "subtitle": "The sidebar contents have been updated."

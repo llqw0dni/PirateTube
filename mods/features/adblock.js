@@ -1,4 +1,6 @@
 import { configRead, configWrite } from '../config.js';
+import { preferOriginalAudio, originalTitleFor } from './originalMedia.js';
+import { filterBlockedChannels, videoChannel } from './channelBlocking.js';
 import installDeArrow from './dearrow.js';
 import Chapters from '../ui/chapters.js';
 import resolveCommand from '../resolveCommand.js';
@@ -21,6 +23,13 @@ installDeArrow();
 JSON.parse = function () {
   const r = origParse.apply(this, arguments);
   try {
+    filterBlockedChannels(r);
+    if (r?.videoDetails) {
+      preferOriginalAudio(r);
+      const details = r.videoDetails;
+      const title = originalTitleFor(details.videoId, details, r.microformat?.playerMicroformatRenderer);
+      if (title && typeof details.title === 'string') details.title = title;
+    }
     const adBlockEnabled = configRead('enableAdBlock');
     const signinReminderEnabled = configRead('enableSigninReminder');
 
@@ -453,6 +462,7 @@ function addLongPress(items) {
         : item.lockupViewModel.rendererContext.commandContext.onLongPress.innertubeCommand.showMenuCommand.menu.menuRenderer.items;
       menuItems.push(button);
       restoreFeedbackMenuItems(item, menuItems);
+      addBlockChannelItem(item, menuItems);
       continue;
     }
     if (!configRead('enableLongPress')) continue;
@@ -476,11 +486,27 @@ function addLongPress(items) {
       item: copiedItem
     });
     restoreFeedbackMenuItems(item, data.showMenuCommand.menu.menuRenderer.items);
+    addBlockChannelItem(item, data.showMenuCommand.menu.menuRenderer.items);
     item.tileRenderer ? item.tileRenderer.onLongPressCommand = data
     : item.lockupViewModel.rendererContext.commandContext.onLongPress = {
       innertubeCommand: data
     };
   }
+}
+
+function addBlockChannelItem(item, menuItems) {
+  const tile = item.tileRenderer;
+  const lockup = item.lockupViewModel;
+  const watchEndpoint = tile?.onSelectCommand?.watchEndpoint ||
+    lockup?.rendererContext?.commandContext?.onTap?.innertubeCommand?.watchEndpoint;
+  if (!watchEndpoint?.videoId) return;
+  if (menuItems.some(row => row.menuServiceItemRenderer?.serviceEndpoint?.customAction?.action === 'BLOCK_CHANNEL')) return;
+  menuItems.push(MenuServiceItemRenderer(t('videoMenu.blockChannel'), {
+    customAction: {
+      action: 'BLOCK_CHANNEL',
+      parameters: { owner: videoChannel(item), watchEndpoint }
+    }
+  }));
 }
 
 // YouTube moved the "Not interested" and "Don't recommend channel" items out of the

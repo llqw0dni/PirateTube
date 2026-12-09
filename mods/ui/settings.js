@@ -17,6 +17,17 @@ export function showSupportWeTube() {
     );
 }
 
+export function showBlockedChannels(update = false) {
+    const channels = configRead('blockedChannels');
+    const items = channels.map(channel => buttonItem(
+        { title: channel.name || channel.id, subtitle: t('settings.blockedChannels.unblock') },
+        { icon: 'REMOVE' },
+        [{ customAction: { action: 'UNBLOCK_CHANNEL', parameters: channel.id } }]
+    ));
+    if (!items.length) items.push(overlayMessageRenderer(t('settings.blockedChannels.empty')));
+    showModal(t('settings.blockedChannels.title'), overlayPanelItemListRenderer(items), 'wetube-blocked-channels', update);
+}
+
 export default function modernUI(update, parameters) {
     const settings = [
         {
@@ -173,10 +184,24 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
+            name: t('settings.blockedChannels.title'),
+            icon: 'PERSON',
+            value: null,
+            action: { customAction: { action: 'SHOW_BLOCKED_CHANNELS' } }
+        },
+        {
             name: t('settings.options.misc.title'),
             icon: 'SETTINGS',
             value: null,
             options: [
+                {
+                    name: t('settings.options.misc.options.disableAutomaticDubbing'),
+                    value: 'disableAutomaticDubbing'
+                },
+                {
+                    name: t('settings.options.misc.options.disableAutomaticTitleTranslations'),
+                    value: 'disableAutomaticTitleTranslations'
+                },
                 {
                     name: t('settings.options.misc.options.endScreenCards'),
 

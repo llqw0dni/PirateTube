@@ -1,6 +1,9 @@
 const CONFIG_KEY = 'ytaf-configuration';
 const defaultConfig = {
   enableAdBlock: true,
+  blockedChannels: [],
+  disableAutomaticDubbing: false,
+  disableAutomaticTitleTranslations: false,
   enableSponsorBlock: true,
   enableSponsorBlockToasts: true,
   sponsorBlockManualSkips: [],

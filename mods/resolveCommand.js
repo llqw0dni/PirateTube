@@ -1,11 +1,12 @@
 import { configWrite, configRead } from './config.js';
 import { enablePip } from './features/pictureInPicture.js';
-import modernUI, { optionShow, showSupportWeTube } from './ui/settings.js';
+import modernUI, { optionShow, showSupportWeTube, showBlockedChannels } from './ui/settings.js';
 import { speedSettings } from './ui/speedUI.js';
 import { showToast, buttonItem, showModal, QrCodeRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
 import checkForUpdates from './features/updater.js';
 import { t } from 'i18next';
-import { requestNextAndNavigateChannel, getFeedbackPanelTokens, sendFeedbackToken } from './utils/innerTubeCalls.js';
+import { isChannelId, rememberOwner } from './features/channelBlocking.js';
+import { getVideoOwner, requestNextAndNavigateChannel, getFeedbackPanelTokens, sendFeedbackToken } from './utils/innerTubeCalls.js';
 import qrcode from 'qrcode-npm';
 import showGuideSettings from './ui/sidebarModification.js';
 
@@ -251,6 +252,28 @@ function customAction(action, parameters) {
             break;
         case 'CHECK_FOR_UPDATES':
             checkForUpdates(true);
+            break;
+        case 'BLOCK_CHANNEL':
+            Promise.resolve(parameters.owner || getVideoOwner(parameters.watchEndpoint))
+                .then(owner => {
+                    if (!isChannelId(owner?.id)) throw new Error('YouTube did not identify this channel');
+                    rememberOwner(parameters.watchEndpoint?.videoId, owner);
+                    const blocked = configRead('blockedChannels');
+                    if (!blocked.some(channel => channel.id === owner.id)) {
+                        configWrite('blockedChannels', [...blocked, { id: owner.id, name: owner.name }]);
+                    }
+                    resolveCommand({ signalAction: { signal: 'POPUP_BACK' } });
+                    resolveCommand({ signalAction: { signal: 'SOFT_RELOAD_PAGE' } });
+                    showToast('WeTube', t('toasts.channelBlocked', { channel: owner.name || owner.id }));
+                })
+                .catch(() => showToast('WeTube', t('toasts.channelBlockFailed')));
+            break;
+        case 'SHOW_BLOCKED_CHANNELS':
+            showBlockedChannels();
+            break;
+        case 'UNBLOCK_CHANNEL':
+            configWrite('blockedChannels', configRead('blockedChannels').filter(channel => channel.id !== parameters));
+            showBlockedChannels(true);
             break;
         case 'GO_TO_CHANNEL':
             requestNextAndNavigateChannel(parameters);

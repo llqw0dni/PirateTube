@@ -1,3 +1,4 @@
+import { originalTitleFor } from './originalMedia.js';
 import { configChangeEmitter, configRead } from '../config.js';
 
 const branding = new Map();
@@ -103,6 +104,7 @@ function videoCard(item) {
       id: tile.contentId || select?.watchEndpoint?.videoId,
       title,
       titleKey: 'simpleText',
+      sourceMetadata: [tile, tile.metadata?.tileMetadataRenderer],
       image: tile.header?.tileHeaderRenderer?.thumbnail,
       imageKey: 'thumbnails'
     };
@@ -115,13 +117,19 @@ function videoCard(item) {
     id: lockup.contentId || lockup.rendererContext?.commandContext?.onTap?.innertubeCommand?.watchEndpoint?.videoId,
     title,
     titleKey: 'content',
+    sourceMetadata: [lockup, lockup.metadata?.lockupMetadataViewModel],
     image: lockup.contentImage?.thumbnailViewModel?.image,
     imageKey: 'sources'
   };
 }
 
-export async function brandVideoCards(response) {
-  if (!configRead('enableDeArrow')) return response;
+function applyTitle(card, title) {
+  if (card.titleKey === 'runs') card.title.runs = [{ ...card.title.runs[0], text: title }];
+  else card.title[card.titleKey] = title;
+}
+
+export async function brandVideoCards(response, playbackOnly = false) {
+  if (!configRead('enableDeArrow') && !configRead('disableAutomaticTitleTranslations')) return response;
   const cards = new Map();
   const pending = [response];
   const seen = new WeakSet();
@@ -129,8 +137,20 @@ export async function brandVideoCards(response) {
     const item = pending.pop();
     if (!item || typeof item !== 'object' || seen.has(item) || item.adSlotRenderer) continue;
     seen.add(item);
-    const card = videoCard(item);
+    const metadata = item.videoMetadataRenderer;
+    const playbackId = response.currentVideoEndpoint?.watchEndpoint?.videoId;
+    const playbackTitle = metadata?.title || item.videoDescriptionHeaderRenderer?.title;
+    const playbackTitleKey = typeof playbackTitle?.simpleText === 'string' ? 'simpleText' :
+      playbackTitle?.runs?.length ? 'runs' : undefined;
+    const card = (playbackOnly ? undefined : videoCard(item)) || (playbackTitleKey && playbackId ? {
+      id: metadata?.videoId || playbackId,
+      title: playbackTitle,
+      titleKey: playbackTitleKey,
+      sourceMetadata: [metadata]
+    } : undefined);
     if (typeof card?.id === 'string' && /^[\w-]{11}$/.test(card.id)) {
+      const original = originalTitleFor(card.id, ...card.sourceMetadata);
+      if (original) applyTitle(card, original);
       if (!cards.has(card.id)) cards.set(card.id, []);
       cards.get(card.id).push(card);
     }
@@ -139,6 +159,7 @@ export async function brandVideoCards(response) {
       if (children[i] && typeof children[i] === 'object') pending.push(children[i]);
     }
   }
+  if (!configRead('enableDeArrow')) return response;
   let canUpdate = true;
   let timer;
   const deadline = new Promise(resolve => {
@@ -152,7 +173,7 @@ export async function brandVideoCards(response) {
     if (!canUpdate || !data || !configRead('enableDeArrow')) return;
     const title = replacementTitle(data);
     if (title) {
-      for (const card of occurrences) card.title[card.titleKey] = title;
+      for (const card of occurrences) applyTitle(card, title);
     }
     if (!configRead('enableDeArrowThumbnails') || !occurrences.some(card => card.image)) return;
     const thumbnail = await loadThumbnail(id, data);
@@ -171,7 +192,7 @@ export async function brandVideoCards(response) {
   return response;
 }
 
-export function withBrandedResponses(source) {
+export function withBrandedResponses(source, playbackOnly = false) {
   return new source.constructor(subscriber => {
     let delivery = Promise.resolve();
     return source.subscribe({
@@ -179,7 +200,7 @@ export function withBrandedResponses(source) {
         delivery = delivery.then(async () => {
           if (subscriber.closed) return;
           try {
-            await brandVideoCards(response);
+            await brandVideoCards(response, playbackOnly);
           } catch (error) {
             console.warn('DeArrow could not process the TV response', error);
           }
@@ -214,11 +235,14 @@ function install() {
   const fetchResponse = client.fetch;
   client.fetch = function (request) {
     const response = fetchResponse.apply(this, arguments);
-    if (!configRead('enableDeArrow') || typeof response?.subscribe !== 'function' ||
-        !/^(?:\/youtubei\/v1\/)?search(?:\?|$)/.test(request?.path)) {
+    const useOriginalTitles = configRead('disableAutomaticTitleTranslations');
+    const paths = useOriginalTitles ? /^(?:\/youtubei\/v1\/)?(?:search|browse|next)(?:\?|$)/
+      : /^(?:\/youtubei\/v1\/)?(?:search|next)(?:\?|$)/;
+    if ((!configRead('enableDeArrow') && !useOriginalTitles) || typeof response?.subscribe !== 'function' ||
+        !paths.test(request?.path)) {
       return response;
     }
-    return withBrandedResponses(response);
+    return withBrandedResponses(response, !useOriginalTitles && /(?:^|\/)next(?:\?|$)/.test(request.path));
   };
 }
 
