@@ -1,4 +1,7 @@
-# WeTube
+<p align="center"><img src="./assets/wetube-mark.svg" width="112" alt="WeTube logo"></p>
+<h1 align="center">WeTube</h1>
+<p align="center">An independently developed YouTube experience for Android TV.</p>
+<p align="center"><a href="https://github.com/llqw0dni/WeTube/releases/latest">Download</a> · <a href="./ROADMAP.md">Roadmap</a> · <a href="https://github.com/llqw0dni/WeTube/issues">Issues</a></p>
 
 WeTube is an independently developed, community-oriented Android TV project based on TizenTube Cobalt. It aims to bring uninterrupted viewing, advanced customization, content controls, privacy and quality-of-life improvements to the familiar YouTube TV interface.
 
