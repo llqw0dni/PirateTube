@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+globalThis.window = { localStorage: { 'ytaf-configuration': '{}' }, _yttv: {} };
+const { configWrite } = await import('../config.js');
+const { preferOriginalAudio } = await import('./originalMedia.js');
+const { filterBlockedChannels } = await import('./channelBlocking.js');
+const { brandVideoCards } = await import('./dearrow.js');
+
+test('only changes the default when an original audio track is identified', () => {
+    const original = { id: 'es.4', displayName: 'Spanish original', audioIsDefault: false };
+    const dub = { id: 'en.4', displayName: 'English', audioIsDefault: true, isAutoDubbed: true };
+    const response = { streamingData: { adaptiveFormats: [{ audioTrack: original }, { audioTrack: dub }] } };
+    preferOriginalAudio(response);
+    assert.equal(dub.audioIsDefault, true);
+    configWrite('disableAutomaticDubbing', true);
+    preferOriginalAudio(response);
+    assert.equal(original.audioIsDefault, true);
+    assert.equal(dub.audioIsDefault, false);
+    assert.equal(response.streamingData.adaptiveFormats.length, 2);
+    const unknown = { id: 'ja.4', audioIsDefault: true };
+    preferOriginalAudio({ streamingData: { formats: [{ audioTrack: unknown }] } });
+    assert.equal(unknown.audioIsDefault, true);
+});
+
+test('retains the standard title unless original is requested, then gives DeArrow priority', async () => {
+    const metadata = { videoId: '0123456789A', title: { runs: [{ text: 'Translated' }] }, originalTitle: 'Original' };
+    const response = {
+        currentVideoEndpoint: { watchEndpoint: { videoId: metadata.videoId } },
+        contents: [{ videoMetadataRenderer: metadata }]
+    };
+    configWrite('enableDeArrow', false);
+    await brandVideoCards(response);
+    assert.equal(metadata.title.runs[0].text, 'Translated');
+    configWrite('disableAutomaticTitleTranslations', true);
+    await brandVideoCards(response);
+    assert.equal(metadata.title.runs[0].text, 'Original');
+    configWrite('enableDeArrow', true);
+    globalThis.fetch = async () => ({
+        ok: true,
+        json: async () => ({ titles: [{ title: 'DeArrow', votes: 1 }] })
+    });
+    await brandVideoCards(response);
+    assert.equal(metadata.title.runs[0].text, 'DeArrow');
+});
+
+test('filters known channel IDs in shelves and continuations, retaining unknown owners', () => {
+    const id = 'UC' + 'x'.repeat(22);
+    const videoId = '0123456789B';
+    const makeTile = (id, runs) => ({
+        tileRenderer: {
+            onSelectCommand: { watchEndpoint: { videoId: id } },
+            metadata: { tileMetadataRenderer: { lines: [{ lineRenderer: { items: [{ lineItemRenderer: { text: { runs } } }] } }] } }
+        }
+    });
+    const identified = makeTile(videoId, [{ text: 'Channel', navigationEndpoint: { browseEndpoint: { browseId: id } } }]);
+    const cached = makeTile(videoId, []);
+    const unknown = makeTile('0123456789C', []);
+    configWrite('blockedChannels', []);
+    filterBlockedChannels({ responseContext: {}, contents: [identified] });
+    configWrite('blockedChannels', [{ id, name: 'Channel' }]);
+    const response = {
+        responseContext: {},
+        contents: { shelfRenderer: { items: [identified, unknown] } },
+        onResponseReceivedActions: [{ appendContinuationItemsAction: { continuationItems: [cached, unknown] } }]
+    };
+    filterBlockedChannels(response);
+    assert.deepEqual(response.contents.shelfRenderer.items, [unknown]);
+    assert.deepEqual(response.onResponseReceivedActions[0].appendContinuationItemsAction.continuationItems, [unknown]);
+    configWrite('blockedChannels', []);
+    const reloaded = { responseContext: {}, contents: [identified] };
+    filterBlockedChannels(reloaded);
+    assert.deepEqual(reloaded.contents, [identified]);
+});
