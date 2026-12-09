@@ -239,6 +239,7 @@ function install(getVideoOwner) {
   const fetchResponse = client.fetch;
   client.fetch = function (request) {
     const response = fetchResponse.apply(this, arguments);
+    if (request?.weTubeOwnerLookup) return response;
     const useOriginalTitles = configRead('disableAutomaticTitleTranslations');
     const paths = useOriginalTitles ? /^(?:\/youtubei\/v1\/)?(?:search|browse|next)(?:\?|$)/
       : /^(?:\/youtubei\/v1\/)?(?:search|next)(?:\?|$)/;

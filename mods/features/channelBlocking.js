@@ -76,11 +76,12 @@ function candidateForLookup(item, names) {
     const lockup = item.lockupViewModel;
     const watchEndpoint = tile?.onSelectCommand?.watchEndpoint ||
         lockup?.rendererContext?.commandContext?.onTap?.innertubeCommand?.watchEndpoint;
-    if (!watchEndpoint?.videoId || videoChannel(item)) return;
+    const id = watchEndpoint?.videoId || tile?.contentId || lockup?.contentId;
+    if (!watchEndpoint || !/^[\w-]{11}$/.test(id || '') || videoChannel(item)) return;
     const line = tile?.metadata?.tileMetadataRenderer?.lines?.[0]?.lineRenderer?.items?.[0]?.lineItemRenderer?.text;
     const part = lockup?.metadata?.lockupMetadataViewModel?.metadata?.contentMetadataViewModel?.metadataRows?.[0]?.metadataParts?.[0];
     const hint = line?.simpleText || line?.runs?.[0]?.text || part?.text?.content;
-    if (names.has(hint?.trim().toLowerCase())) return watchEndpoint;
+    if (names.has(hint?.trim().toLowerCase())) return { ...watchEndpoint, videoId: id };
 }
 
 export async function resolveBlockedChannelCandidates(response, getVideoOwner) {
@@ -103,7 +104,7 @@ export async function resolveBlockedChannelCandidates(response, getVideoOwner) {
         if (pendingOwners.has(id)) return pendingOwners.get(id);
         if (pendingOwners.size >= 12) return;
         let timer;
-        const timeout = new Promise(resolve => { timer = setTimeout(resolve, 1250); });
+        const timeout = new Promise(resolve => { timer = setTimeout(resolve, 2500); });
         const lookup = Promise.resolve().then(() => getVideoOwner(endpoint))
             .then(owner => rememberOwner(id, owner)).catch(() => undefined);
         const result = Promise.race([timeout, lookup]).finally(() => {

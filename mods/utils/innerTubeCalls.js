@@ -21,6 +21,7 @@ export async function getVideoOwner(watchEndpoint) {
         const request = {
             identity,
             isPrefetch: false,
+            weTubeOwnerLookup: true,
             path: '/youtubei/v1/next',
             payload: {
                 videoId,
