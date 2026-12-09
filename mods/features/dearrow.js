@@ -1,3 +1,4 @@
+import { watchLaterBrowseRequest } from '../utils/watchLaterRoute.js';
 import { originalTitleFor, loadOriginalTitle } from './originalMedia.js';
 import { filterBlockedChannels, resolveBlockedChannelCandidates } from './channelBlocking.js';
 import { configChangeEmitter, configRead } from '../config.js';
@@ -237,8 +238,8 @@ function install(getVideoOwner) {
     return;
   }
   const fetchResponse = client.fetch;
-  client.fetch = function (request) {
-    const response = fetchResponse.apply(this, arguments);
+  client.fetch = function (request, ...rest) {
+    const response = fetchResponse.call(this, watchLaterBrowseRequest(request), ...rest);
     if (request?.weTubeOwnerLookup) return response;
     const useOriginalTitles = configRead('disableAutomaticTitleTranslations');
     const paths = useOriginalTitles ? /^(?:\/youtubei\/v1\/)?(?:search|browse|next)(?:\?|$)/

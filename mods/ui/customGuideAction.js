@@ -2,6 +2,7 @@ import { configChangeEmitter, configRead, configWrite } from "../config.js";
 import getCommandExecutor from "./customCommandExecution.js";
 import { t } from "i18next";
 import { GuideEntryRenderer } from "./ytUI.js";
+import { watchLaterPlaylistId, watchLaterSidebarId } from '../utils/watchLaterRoute.js';
 import watchLaterArtwork from "./watch-later.svg";
 
 const watchLaterIcon = `data:image/svg+xml,${encodeURIComponent(watchLaterArtwork)}`;
@@ -14,10 +15,10 @@ JSON.parse = function () {
         r.items.some(section => section.guideSectionRenderer?.items?.some(item =>
             ['FElibrary', 'FEsubscriptions'].includes(item.guideEntryRenderer?.navigationEndpoint?.browseEndpoint?.browseId))) &&
         !r.items.some(section => section.guideSectionRenderer?.items?.some(item =>
-            item.guideEntryRenderer?.navigationEndpoint?.browseEndpoint?.browseId === 'VLWL'))) {
+            item.guideEntryRenderer?.navigationEndpoint?.browseEndpoint?.browseId === watchLaterPlaylistId))) {
         guideSection.items.push(GuideEntryRenderer(
             t('settings.options.uiSettings.options.categories.watchLater'),
-            { browseEndpoint: { browseId: 'VLWL' } },
+            { browseEndpoint: { browseId: watchLaterPlaylistId } },
             undefined,
             watchLaterIcon
         ));
@@ -119,11 +120,24 @@ JSON.parse = function () {
                         item.navigationEndpoint.browseEndpoint.browseId :
                         'search'))
                     || (disableChannelsOnSidebar && item.thumbnail &&
-                    item.navigationEndpoint?.browseEndpoint?.browseId !== 'VLWL' && !order?.some(entry =>
+                    item.navigationEndpoint?.browseEndpoint?.browseId !== watchLaterPlaylistId && !order?.some(entry =>
                         entry?.browseId === item.navigationEndpoint?.browseEndpoint?.browseId))) {
                     section.items.splice(j, 1);
                     j--;
                 }
+            }
+            if (configRead('showWatchLaterShortcut')) {
+                // Leave originalItems and the stored ordering on the stable playlist ID.
+                section.items = section.items.map(entry => {
+                    const guide = entry.guideEntryRenderer;
+                    const endpoint = guide?.navigationEndpoint;
+                    if (endpoint?.browseEndpoint?.browseId !== watchLaterPlaylistId) return entry;
+                    return { ...entry, guideEntryRenderer: {
+                        ...guide, navigationEndpoint: {
+                            ...endpoint, browseEndpoint: { ...endpoint.browseEndpoint, browseId: watchLaterSidebarId }
+                        }
+                    } };
+                });
             }
         }
     }
