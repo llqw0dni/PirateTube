@@ -163,7 +163,7 @@ div[idomkey="shadow"] {
   content: "";
   position: absolute;
   top: .35rem;
-  left: .35rem;
+  right: .35rem;
   z-index: 3;
   pointer-events: none;
   width: 1.15rem;
