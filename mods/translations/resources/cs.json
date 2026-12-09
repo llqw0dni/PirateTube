@@ -4,14 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Odkazy sociálních sítí",
-                "qrCodeScanMessage": "Můžete navštívit stránku {{name}} naskenováním QR kódu níže.",
-                "announcements": "Announcements",
-                "group": "Group",
-                "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
-            },
             "adBlock": "Blokovač reklam",
             "sponsorblock": {
                 "title": "Nastavení SponsorBlock",
@@ -236,20 +228,7 @@
         },
         "ttSettings": {
             "title": "Nastavení WeTube",
-            "madeByText": "Vytvořil Reis Can (reisxd) s ❤️",
             "summary": "Otevřít WeTube Nastavení"
-        },
-        "supportTT": {
-            "title": "Podpořte WeTube",
-            "subtitle": "❤️ Vyjádřete podporu WeTube a přispějte k jeho vývoji",
-            "content": {
-                "1": "Pokud se vám líbí WeTube a chcete podpořit vývoj, zvažte následující:",
-                "2": "1. Dejte hvězdičku repozitáři na Githubu, aby se mu zvýšila viditelnost.",
-                "3": "2. Sdílejte WeTube s ostatními.",
-                "4": "Pokud chcete přispět finančně, zvažte dar; přes:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (preferováno)",
-                "6": "- Sponzoři GitHub: https://github.com/sponsors/reisxd"
-            }
         }
     },
     "welcomeMsg": {

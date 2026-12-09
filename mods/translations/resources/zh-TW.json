@@ -4,14 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "社群連結",
-                "qrCodeScanMessage": "您可以掃描下方 QR Code 前往 {{name}} 頁面",
-                "announcements": "Announcements",
-                "group": "Group",
-                "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
-            },
             "adBlock": "廣告攔截器",
             "sponsorblock": {
                 "title": "SponsorBlock(贊助商阻擋) 設定",
@@ -236,20 +228,7 @@
         },
         "ttSettings": {
             "title": "WeTube 設定",
-            "madeByText": "由 Reis Can (reisxd) 製作❤️",
             "summary": "開啟 WeTube 設定"
-        },
-        "supportTT": {
-            "title": "支持WeTube",
-            "subtitle": "❤️ 支持 WeTube 與其開發",
-            "content": {
-                "1": "如果你喜歡使用 WeTube，並想支持它的開發，可以參考以下方式:",
-                "2": "1. 在 GitHub 專案點星標（Star），幫助提升曝光度。",
-                "3": "2. 分享 WeTube 給其他人。",
-                "4": "如果你想提供金錢上的支持，可以考慮斗內(捐款):",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (建議優先)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
-            }
         }
     },
     "welcomeMsg": {

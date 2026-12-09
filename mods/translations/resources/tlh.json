@@ -4,14 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "tayqeq ghom",
-                "qrCodeScanMessage": "{{name}} mI' yIbej QR meryaq yImej.",
-                "announcements": "Announcements",
-                "group": "Group",
-                "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
-            },
             "adBlock": "reH lI' vI'ogh",
             "sponsorblock": {
                 "title": "Sponsor ghompu' mev choHtaHghach",
@@ -236,20 +228,7 @@
         },
         "ttSettings": {
             "title": "WeTube choHtaHghach",
-            "madeByText": "Reis Can (reisxd) bang ❤️",
             "summary": "WeTube choHtaHghach yIpoS"
-        },
-        "supportTT": {
-            "title": "WeTube yIQah",
-            "subtitle": "❤️ WeTube yIQah",
-            "content": {
-                "1": "WeTube yIQah:",
-                "2": "1. GitHub Star yIchu'.",
-                "3": "2. WeTube yIlatlh.",
-                "4": "Hvep yIQah:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
-            }
         }
     },
     "welcomeMsg": {

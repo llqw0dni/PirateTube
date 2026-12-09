@@ -3,7 +3,7 @@ const defaultConfig = {
   enableAdBlock: true,
   enableSponsorBlock: true,
   enableSponsorBlockToasts: true,
-  sponsorBlockManualSkips: ['intro', 'outro', 'filler'],
+  sponsorBlockManualSkips: [],
   enableSponsorBlockSponsor: true,
   enableSponsorBlockIntro: true,
   enableSponsorBlockOutro: true,
@@ -47,7 +47,6 @@ const defaultConfig = {
   hideWatchedVideosPages: [],
   enableHideEndScreenCards: false,
   enableYouThereRenderer: true,
-  lastAnnouncementCheck: 0,
   enableScreenDimming: false,
   dimmingTimeout: 60,
   dimmingOpacity: 0.5,
@@ -80,6 +79,21 @@ try {
 } catch (err) {
   console.warn('Config read failed:', err);
   localConfig = defaultConfig;
+}
+
+// Migrate the former defaults once, preserving other manual-skip selections.
+if (!localConfig.sponsorBlockManualDefaultsMigrated) {
+  const manual = localConfig.sponsorBlockManualSkips;
+  if (Array.isArray(manual) && manual.length === 3 &&
+      ['intro', 'outro', 'filler'].every(category => manual.includes(category))) {
+    localConfig.sponsorBlockManualSkips = [];
+  }
+  localConfig.sponsorBlockManualDefaultsMigrated = true;
+  try {
+    window.localStorage[CONFIG_KEY] = JSON.stringify(localConfig);
+  } catch (error) {
+    console.warn('Could not save WeTube SponsorBlock defaults:', error);
+  }
 }
 
 export function configRead(key) {

@@ -4,14 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Sosiaalisen median linkit",
-                "qrCodeScanMessage": "Voit vierailla sivulla {{name}} skannaamalla alla olevan QR-koodin.",
-                "announcements": "Announcements",
-                "group": "Group",
-                "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
-            },
             "adBlock": "Mainosten esto",
             "sponsorblock": {
                 "title": "SponsorBlock-asetukset",
@@ -236,20 +228,7 @@
         },
         "ttSettings": {
             "title": "WeTube-asetukset",
-            "madeByText": "Tekijä Reis Can (reisxd) ❤️",
             "summary": "Avaa WeTube-asetukset"
-        },
-        "supportTT": {
-            "title": "Tue WeTubea",
-            "subtitle": "❤️ Tue WeTubea ja sen kehitystä",
-            "content": {
-                "1": "Jos pidät WeTuben käytöstä ja haluat tukea sen kehitystä, harkitse seuraavaa:",
-                "2": "1. Anna GitHub-repositorioon tähti, jotta sen näkyvyys kasvaa.",
-                "3": "2. Jaa WeTubea muille.",
-                "4": "Jos haluat tukea taloudellisesti, harkitse lahjoittamista:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (mieluiten)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
-            }
         }
     },
     "welcomeMsg": {

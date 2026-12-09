@@ -4,14 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Links til Sociale Medier",
-                "qrCodeScanMessage": "Du kan besøge {{name}} siden ved at scanne QR-koden nedenfor.",
-                "announcements": "Announcements",
-                "group": "Group",
-                "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
-            },
             "adBlock": "Reklameblokering",
             "sponsorblock": {
                 "title": "SponsorBlock-indstillinger",
@@ -236,20 +228,7 @@
         },
         "ttSettings": {
             "title": "WeTube-indstillinger",
-            "madeByText": "Lavet af Reis Can (reisxd) med ❤️",
             "summary": "Åbn WeTube-indstillinger"
-        },
-        "supportTT": {
-            "title": "Støt WeTube",
-            "subtitle": "❤️ Vis støtte til WeTube og dets udvikling",
-            "content": {
-                "1": "Hvis du nyder at bruge WeTube og gerne vil støtte dets udvikling, kan du overveje følgende:",
-                "2": "1. Giv GitHub-repositoriet en stjerne for at hjælpe med at øge dets synlighed.",
-                "3": "2. Del WeTube med andre.",
-                "4": "Hvis du gerne vil bidrage økonomisk, kan du overveje at donere:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (helst)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
-            }
         }
     },
     "welcomeMsg": {

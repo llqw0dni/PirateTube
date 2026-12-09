@@ -4,14 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Linkovi društvenih mreža",
-                "qrCodeScanMessage": "Možete posetiti {{name}} stranicu skeniranjem QR koda ispod.",
-                "announcements": "Announcements",
-                "group": "Group",
-                "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
-            },
             "adBlock": "Blokator reklama",
             "sponsorblock": {
                 "title": "SponsorBlock podešavanja",
@@ -236,20 +228,7 @@
         },
         "ttSettings": {
             "title": "WeTube podešavanja",
-            "madeByText": "Autor: Reis Can (reisxd) uz ❤️",
             "summary": "Otvori WeTube podešavanja"
-        },
-        "supportTT": {
-            "title": "Podrži WeTube",
-            "subtitle": "❤️ Podržite razvoj WeTube projekta",
-            "content": {
-                "1": "Ako uživate u korišćenju WeTube-a i želite da podržite njegov razvoj, razmislite o sledeće:",
-                "2": "1. Označite repozitorijum zvezdicom (Star) na GitHub-u radi bolje vidljivosti.",
-                "3": "2. Podelite WeTube sa drugima.",
-                "4": "Ako želite da pomognete finansijski, razmislite o donaciji:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (preporučeno)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
-            }
         }
     },
     "welcomeMsg": {

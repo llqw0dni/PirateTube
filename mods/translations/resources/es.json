@@ -4,14 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Enlaces de redes sociales",
-                "qrCodeScanMessage": "Puedes visitar la página de {{name}} escaneando el código QR a continuación.",
-                "announcements": "Announcements",
-                "group": "Group",
-                "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
-            },
             "adBlock": "Bloqueador de anuncios",
             "sponsorblock": {
                 "title": "Configuración de SponsorBlock",
@@ -236,20 +228,7 @@
         },
         "ttSettings": {
             "title": "Configuración de WeTube",
-            "madeByText": "Hecho por Reis Can (reisxd) con ❤️",
             "summary": "Abrir configuración de WeTube"
-        },
-        "supportTT": {
-            "title": "Apoya a WeTube",
-            "subtitle": "❤️ Muestra tu apoyo a WeTube y su desarrollo",
-            "content": {
-                "1": "Si disfrutas usar WeTube y te gustaría apoyar su desarrollo, considera lo siguiente:",
-                "2": "1. Dale una estrella al repositorio de GitHub para ayudar a aumentar su visibilidad.",
-                "3": "2. Comparte WeTube con otras personas.",
-                "4": "Si deseas contribuir económicamente, considera hacer una donación:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (de preferencia)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
-            }
         }
     },
     "welcomeMsg": {

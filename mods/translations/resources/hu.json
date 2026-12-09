@@ -4,14 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Közösségi Média Linkek",
-                "qrCodeScanMessage": "Nyisd meg a(z) {{name}} oldalt a QR kód szkennelésével!",
-                "announcements": "Announcements",
-                "group": "Group",
-                "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
-            },
             "adBlock": "Hirdetésblokkolás",
             "sponsorblock": {
                 "title": "SponsorBlock beállítások",
@@ -236,20 +228,7 @@
         },
         "ttSettings": {
             "title": "WeTube beállítások",
-            "madeByText": "Készítette: Reis Can (reisxd) csupa ❤️-vel",
             "summary": "Nyisd meg a WeTube beállításokat"
-        },
-        "supportTT": {
-            "title": "Támogasd a WeTube-ot",
-            "subtitle": "❤️ Fejezd ki a köszöneted a WeTube és azok fejlesztései felé",
-            "content": {
-                "1": "Ha tetszik a WeTube és támogatnád a fejlesztését:",
-                "2": "1. Csillagozd be a GitHub-on, hogy többekhez eljusson",
-                "3": "2. Oszd meg a WeTube-ot másokkal",
-                "4": "Ha anyagilag is szeretnéd támogatni, a következő linkeken megteheted:",
-                "5": "- Hívj meg egy kávéra: https://www.buymeacoffee.com/reisxd (inkább ezen)",
-                "6": "- GitHub szponzorok: https://github.com/sponsors/reisxd"
-            }
         }
     },
     "welcomeMsg": {

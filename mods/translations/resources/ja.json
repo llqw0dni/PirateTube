@@ -4,14 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "ソーシャルメディアのリンク",
-                "qrCodeScanMessage": "以下の QR コードをスキャンすると {{name}} のページにアクセスできます。",
-                "announcements": "お知らせ",
-                "group": "グループ",
-                "website": "ウェブサイト",
-                "githubSponsors": "GitHub Sponsors"
-            },
             "adBlock": "広告をブロックする",
             "sponsorblock": {
                 "title": "SponsorBlock の設定",
@@ -236,20 +228,7 @@
         },
         "ttSettings": {
             "title": "WeTube の設定",
-            "madeByText": "Made by Reis Can (reisxd) with ❤️",
             "summary": "WeTube の設定を開きます"
-        },
-        "supportTT": {
-            "title": "WeTube をサポート",
-            "subtitle": "❤️ WeTube と開発をサポートしましょう",
-            "content": {
-                "1": "WeTube を使用して気に入ったならば、以下をご検討ください:",
-                "2": "1. GitHub のリポジトリに Star を付けて、認知度の向上にご協力ください。",
-                "3": "2. WeTube を他の人へ共有しましょう。",
-                "4": "金銭的なサポートをご希望の方は、寄付をご検討ください:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (可能であれば)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
-            }
         }
     },
     "welcomeMsg": {

@@ -4,14 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Σύνδεσμοι για σόσιαλ μίντια",
-                "qrCodeScanMessage": "Μπορείτε να επισκευφθείτε την σελίδα {{name}} σαρώνοντας τον κωδικό QR παρακάτω.",
-                "announcements": "Announcements",
-                "group": "Group",
-                "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
-            },
             "adBlock": "Λειτουργία Ad Block",
             "sponsorblock": {
                 "title": "Ρυθμίσεις SponsorBlock",
@@ -236,20 +228,7 @@
         },
         "ttSettings": {
             "title": "Έναρξη WeTube",
-            "madeByText": "Φτιαγμένο από τον Reis Can (reisxd) με ❤️",
             "summary": "Άνοιγμα ρυθμίσεων WeTube"
-        },
-        "supportTT": {
-            "title": "Υποστηρίξτε το WeTube",
-            "subtitle": "❤️ Δείξτε υποστήριξη για το WeTube και την ανάπτυξή του",
-            "content": {
-                "1": "Εάν σας αρέσει να χρησιμοποιείτε το WeTube και θέλετε να υποστηρίξετε την ανάπτυξή του, λάβετε υπ'όψη τα εξής:",
-                "2": "1. Βάλτε αστέρι στο αποθετήριο GitHub για να αυξήσετε την ορατότητά του.",
-                "3": "2. Μοιραστείτε το WeTube με άλλους.",
-                "4": "Εάν θέλετε να συνεισφέρετε οικονομικά, σκεφτείτε να δωρίσετε:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (κατά προτίμηση)",
-                "6": "- Χορηγοί GitHub: https://github.com/sponsors/reisxd"
-            }
         }
     },
     "welcomeMsg": {

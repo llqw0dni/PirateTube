@@ -4,14 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Sosyal Medya Bağlantıları",
-                "qrCodeScanMessage": "Aşağıdaki QR kodu tarayarak {{name}} sayfasını ziyaret edebilirsiniz.",
-                "announcements": "Duyurular",
-                "group": "Grup",
-                "website": "Web Sitesi",
-                "githubSponsors": "GitHub Sponsors"
-            },
             "adBlock": "Reklam Engelleme",
             "sponsorblock": {
                 "title": "SponsorBlock Ayarları",
@@ -236,20 +228,7 @@
         },
         "ttSettings": {
             "title": "WeTube Ayarları",
-            "madeByText": "Reis Can (reisxd) tarafından ❤️ ile yapıldı",
             "summary": "WeTube Ayarlarını Aç"
-        },
-        "supportTT": {
-            "title": "WeTube'u Destekleyin",
-            "subtitle": "❤️ WeTube'a ve geliştirilmesine destek olun",
-            "content": {
-                "1": "WeTube'u kullanmaktan memnunsanız ve geliştirilmesini desteklemek istiyorsanız, şunları değerlendirebilirsiniz:",
-                "2": "1. Görünürlüğünü artırmaya yardımcı olmak için GitHub deposuna yıldız verin.",
-                "3": "2. WeTube'u başkalarıyla paylaşın.",
-                "4": "Maddi olarak katkıda bulunmak isterseniz bağış yapmayı düşünebilirsiniz:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (tercihen)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
-            }
         }
     },
     "welcomeMsg": {

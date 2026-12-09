@@ -1,66 +1,11 @@
 import { configRead } from '../config.js';
-import { showModal, buttonItem, overlayPanelItemListRenderer, overlayMessageRenderer, QrCodeRenderer } from './ytUI.js';
-import qrcode from 'qrcode-npm';
+import { showModal, buttonItem, overlayPanelItemListRenderer, overlayMessageRenderer, scrollPaneRenderer } from './ytUI.js';
+import gplLicense from '../../LICENSE';
 import { t } from 'i18next';
 import resolveCommand from '../resolveCommand.js';
 
-const qrcodes = {};
-
 export default function modernUI(update, parameters) {
     const settings = [
-        {
-            name: t('settings.options.socialMedia.title'),
-            icon: 'PRIVACY_UNLISTED',
-            value: null,
-            options: [
-                {
-                    name: 'GitHub',
-                    link: 'https://github.com/llqw0dni/PirateTube',
-                },
-                {
-                    name: 'YouTube',
-                    link: 'https://www.youtube.com/@tizenbrew',
-                },
-                {
-                    name: 'Discord',
-                    link: 'https://discord.gg/m2P7v8Y2qR',
-                },
-                {
-                    name: `Telegram (${t('settings.options.socialMedia.announcements')})`,
-                    link: 'https://t.me/tizentubecobaltofficial',
-                },
-                {
-                    name: `Telegram (${t('settings.options.socialMedia.group')})`,
-                    link: 'https://t.me/tizentubeofficial',
-                },
-                {
-                    name: t('settings.options.socialMedia.website'),
-                    link: 'https://tizentube.6513006.xyz',
-                }
-            ].map((option) => {
-                if (!qrcodes[option.name]) {
-                    const qr = qrcode.qrcode(6, 'H');
-                    qr.addData(option.link);
-                    qr.make();
-
-                    const qrDataImgTag = qr.createImgTag(8, 8);
-                    const qrDataUrl = qrDataImgTag.match(/src="([^"]+)"/)[1];
-                    qrcodes[option.name] = qrDataUrl;
-                }
-                return {
-                    name: option.name,
-                    icon: 'OPEN_IN_NEW',
-                    value: null,
-                    options: {
-                        title: option.name,
-                        content: overlayPanelItemListRenderer([
-                            overlayMessageRenderer(t('settings.options.socialMedia.qrCodeScanMessage', { name: option.name })),
-                            QrCodeRenderer(qrcodes[option.name])
-                        ])
-                    }
-                }
-            })
-        },
         {
             name: t('settings.options.adBlock'),
             icon: 'DOLLAR_SIGN',
@@ -740,6 +685,19 @@ export default function modernUI(update, parameters) {
                 }
             ]
         },
+        {
+            name: t('settings.about.title'),
+            icon: 'INFO_OUTLINE',
+            value: null,
+            options: {
+                title: t('settings.about.title'),
+                content: scrollPaneRenderer([
+                    overlayMessageRenderer(t('settings.about.attribution')),
+                    overlayMessageRenderer(t('settings.about.license')),
+                    ...gplLicense.trim().split(/\n\s*\n/).map(overlayMessageRenderer)
+                ])
+            }
+        },
         window.h5vcc && window.h5vcc.tizentube ?
             {
                 name: t('settings.options.updater.title'),
@@ -829,8 +787,7 @@ export default function modernUI(update, parameters) {
 
     showModal(
         {
-            title: t('settings.ttSettings.title'),
-            subtitle: t('settings.ttSettings.madeByText')
+            title: t('settings.ttSettings.title')
         },
         overlayPanelItemListRenderer(buttons, parameters && parameters.length > 0 ? parameters[0] : 0),
         'tt-settings',
@@ -847,7 +804,7 @@ export function optionShow(parameters, update) {
                 subtitle: option.subtitle
             },
             option.content,
-            'tt-settings-support',
+            'tt-settings-about',
             false
         );
         return;

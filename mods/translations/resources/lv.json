@@ -4,14 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Sociālo mēdiju saites",
-                "qrCodeScanMessage": "Jūs varat apmeklēt {{name}} lapu, noskenējot zemāk redzamo QR kodu.",
-                "announcements": "Announcements",
-                "group": "Group",
-                "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
-            },
             "adBlock": "Reklāmu bloķētājs",
             "sponsorblock": {
                 "title": "SponsorBlock iestatījumi",
@@ -236,20 +228,7 @@
         },
         "ttSettings": {
             "title": "WeTube iestatījumi",
-            "madeByText": "Izveidoja Reis Can (reisxd) ar ❤️",
             "summary": "Atvērt WeTube iestatījumus"
-        },
-        "supportTT": {
-            "title": "Atbalstīt WeTube",
-            "subtitle": "❤️ Atbalstiet WeTube un tā izstrādi",
-            "content": {
-                "1": "Ja jums patīk lietot WeTube un vēlaties atbalstīt tā izstrādi, apsveriet sekojošo:",
-                "2": "1. Atzīmējiet GitHub repozitoriju ar zvaigznīti, lai palīdzētu uzlabot tā redzamību.",
-                "3": "2. Dalieties ar WeTube ar citiem.",
-                "4": "Ja vēlaties sniegt finansiālu ieguldījumu, apsveriet ziedošanu:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (ieteicams)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
-            }
         }
     },
     "welcomeMsg": {

@@ -15,6 +15,7 @@ if (bundle.includes(`)${delimiter}"`)) throw new Error('Bundle contains the C++ 
 
 const document = 'third_party/blink/renderer/core/dom/document.cc';
 const build = 'cobalt/android/BUILD.gn';
+const dial = 'cobalt/android/apk/app/src/main/java/dev/cobalt/dial/DIALServer.java';
 const resources = 'cobalt/shell/android/BUILD.gn';
 const manifest = 'cobalt/shell/android/shell_apk/AndroidManifest.xml.jinja2';
 const resourceRoot = 'cobalt/shell/android/';
@@ -53,6 +54,8 @@ const changes = new Map([
     scriptInclude, scriptInclude + '\n#include "third_party/blink/renderer/core/script/classic_script.h"')],
   [build, replace(original(build), 'manifest_package=io.gh.reisxd.tizentube.cobalt',
     'manifest_package=io.github.llqw0dni.wetube')],
+  [dial, replace(replace(original(dial), 'return "TizenTube";', 'return "WeTube";'),
+    'return "TizenTube ("', 'return "WeTube ("')],
   [manifest, replace(replace(replace(original(manifest),
     'application_label %}TizenTube', 'application_label %}WeTube'),
     '@mipmap/ic_app', '@mipmap/ic_wetube'), '@drawable/app_banner', '@drawable/wetube_banner')],

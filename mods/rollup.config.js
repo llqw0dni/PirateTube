@@ -12,7 +12,7 @@ export default {
     plugins: [
         json(),
         string({
-            include: "**/*.css",
+            include: ["**/*.css", "**/LICENSE"],
         }),
         nodeResolve({
             browser: true,
