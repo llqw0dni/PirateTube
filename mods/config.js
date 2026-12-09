@@ -1,3 +1,5 @@
+import { backupFormat, backupSizeLimit, backupVersion, portableSettings } from './settingsBackup.js';
+
 export const defaultThemeBackground = "#0f0f0f";
 const CONFIG_KEY = 'ytaf-configuration';
 const defaultConfig = {
@@ -84,10 +86,11 @@ const defaultConfig = {
 let localConfig;
 
 try {
-  localConfig = JSON.parse(window.localStorage[CONFIG_KEY]);
+  const saved = JSON.parse(window.localStorage[CONFIG_KEY]);
+  localConfig = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
 } catch (err) {
   console.warn('Config read failed:', err);
-  localConfig = defaultConfig;
+  localConfig = {};
 }
 
 // Migrate the former defaults once, preserving other manual-skip selections.
@@ -108,7 +111,10 @@ if (!localConfig.sponsorBlockManualDefaultsMigrated) {
 export function configRead(key) {
   if (localConfig[key] === undefined) {
     console.warn('Populating key', key, 'with default value', defaultConfig[key]);
-    localConfig[key] = defaultConfig[key];
+    const fallback = defaultConfig[key];
+    if (Array.isArray(fallback)) localConfig[key] = [...fallback];
+    else if (fallback && typeof fallback === 'object') localConfig[key] = { ...fallback };
+    else localConfig[key] = fallback;
   }
 
   return localConfig[key];
@@ -119,6 +125,36 @@ export function configWrite(key, value) {
   localConfig[key] = value;
   window.localStorage[CONFIG_KEY] = JSON.stringify(localConfig);
   configChangeEmitter.dispatchEvent(new CustomEvent('configChange', { detail: { key, value } }));
+}
+
+export function exportSettingsBackup() {
+  const settings = portableSettings(localConfig, defaultConfig, { useDefaults: true });
+  const json = JSON.stringify({ format: backupFormat, version: backupVersion, settings }, null, 2);
+  if (new TextEncoder().encode(json).length > backupSizeLimit) throw new Error('Settings backup is too large');
+  return json;
+}
+
+export function previewSettingsBackup(json) {
+  if (typeof json !== 'string' || json.length > backupSizeLimit ||
+      new TextEncoder().encode(json).length > backupSizeLimit) throw new Error('Settings backup is too large');
+  const backup = JSON.parse(json);
+  if (backup?.format !== backupFormat || backup.version !== backupVersion) {
+    throw new Error('Unsupported settings backup version');
+  }
+  const settings = portableSettings(backup.settings, defaultConfig);
+  if (!Object.keys(settings).length) throw new Error('No supported settings in backup');
+  return settings;
+}
+
+export function restoreSettingsBackup(json) {
+  const settings = previewSettingsBackup(json);
+  const updated = { ...localConfig, ...settings };
+  // Persist the whole validated import before updating live state or notifying listeners.
+  window.localStorage[CONFIG_KEY] = JSON.stringify(updated);
+  localConfig = updated;
+  for (const [key, value] of Object.entries(settings)) {
+    configChangeEmitter.dispatchEvent(new CustomEvent('configChange', { detail: { key, value } }));
+  }
 }
 
 export const configChangeEmitter = {
