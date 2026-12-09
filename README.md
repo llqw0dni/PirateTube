@@ -9,7 +9,22 @@ On your TV, open **Downloader by AFTVnews**, enter code [`3577273`](https://aftv
 
 Download [WeTube-arm64.apk from GitHub Releases](https://github.com/llqw0dni/WeTube/releases/latest). The release was tested on an NVIDIA Shield TV Pro running Android 9. It requires a device that can run ARM64 Android apps. Install the APK using your device’s sideloading flow, or run `adb install -r WeTube-arm64.apk` over an authorized ADB connection to install or update it.
 
-Open **WeTube Settings** in the YouTube TV settings menu to manage DeArrow and SponsorBlock. The default timed skips cover sponsors, self-promotion, interaction reminders, intros, outros, previews and filler. Exclusive Access appears as a whole-video label.
+## Features
+
+Open **WeTube Settings** in the YouTube TV settings menu.
+
+| Area | Features |
+| --- | --- |
+| Ads | Toggle ad blocking. |
+| SponsorBlock | Automatic or manual segment skipping, per-category controls, skip notifications, highlights, and a whole-video Exclusive Access label. Timed categories cover sponsors, self-promotion, interaction reminders, intros and intermissions, outros and credits, previews and recaps, filler, and off-topic music. |
+| DeArrow | Community titles and thumbnails on supported video cards in Home, Search, channel shelves, and the player's Up next shelf. Toggle thumbnails separately or show the red crossed-out DeArrow badge when a video has no available branding. Starting in 2.0.4, the badge sits in the top-right corner. |
+| Playback | Preferred video quality and codec, playback speed with configurable increments, a stutter workaround, previous and next buttons, mini player, picture-in-picture where supported, and optional automatic frame-rate matching with a configurable pause on compatible devices. Player settings also control related videos, end-screen cards, and the Super Thanks and Ask buttons where available. |
+| Video tools | Chapter navigation when available, a playback queue, and QR-code sharing. Long-press a video card for actions such as playing, queuing, saving to a playlist or Watch Later, opening the channel, and adjusting recommendations where those actions are available. |
+| Subtitles | Remember caption styling, surface the local language for auto-translation, and show additional subtitle languages. |
+| Sidebar and startup | Pin channels with their avatars, reorder or hide sidebar items, hide sidebar channels, sort subscriptions alphabetically, choose the startup page, and optionally reload Home on startup. Reopen an older pinned channel to refresh its avatar. |
+| TV interface | Hide watched videos on selected pages with a configurable threshold. Control Shorts, video previews, thumbnail quality and focus sizing, layout fixes, the clock, screen dimming, the screen-off playback action, viewing prompts, the paid promotion overlay, profile selection, and welcome or guest sign-in reminders. |
+| App updates | Manually check for a new WeTube version or enable startup checks. The Android updater can download the ARM64 release from GitHub. |
+
 
 ## Source and credits
 
