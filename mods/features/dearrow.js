@@ -228,14 +228,18 @@ const cardSelector = [lockupSelector, tileSelector].join(', ');
 
 function renderedCard(card) {
   if (card.matches(tileSelector)) {
-    if (!card.querySelector('ytlr-thumbnail-overlay-time-status-renderer')) return;
+    const durationBadge = card.querySelector('ytlr-thumbnail-overlay-time-status-renderer');
+    if (!durationBadge) return;
     return {
+      durationBadge,
       image: card.querySelector('ytlr-tile-header-renderer ytlr-thumbnail-details'),
       title: card.querySelector('ytlr-tile-metadata-renderer yt-formatted-string')
     };
   }
-  if (!card.querySelector('yt-thumbnail-badge-view-model')) return;
+  const durationBadge = card.querySelector('yt-thumbnail-badge-view-model');
+  if (!durationBadge) return;
   return {
+    durationBadge,
     image: card.querySelector('thumbnail image'),
     title: card.querySelector('yt-lockup-metadata-view-model > yt-core-attributed-string')
   };
@@ -327,7 +331,8 @@ function watchRenderedCards() {
     const unavailable = data === noBranding || (Array.isArray(data?.titles) &&
       Array.isArray(data.thumbnails) && !Number.isFinite(data.randomTime) &&
       !preferredCandidate(data.titles) && !preferredCandidate(data.thumbnails));
-    card.toggleAttribute(badge, configRead('showDeArrowUnavailable') && unavailable);
+    const hasVideoDuration = /^(?:\d+:)?\d+:\d{2}$/.test(parts.durationBadge.textContent.trim());
+    card.toggleAttribute(badge, configRead('showDeArrowUnavailable') && unavailable && hasVideoDuration);
     if (state.title && title.textContent !== state.title) title.textContent = state.title;
     if (!configRead('enableDeArrowThumbnails')) {
       if (background === state.appliedImage) image.style.backgroundImage = state.originalImage;
