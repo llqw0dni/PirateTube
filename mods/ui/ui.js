@@ -1,6 +1,7 @@
 /*global navigate*/
 import '../spatial-navigation-polyfill.js';
 import baseCss from './ui.css';
+import themeCss from './theme.css';
 import deArrowUnavailable from './dearrow-unavailable.svg';
 import { configRead, configWrite } from '../config.js';
 import updateStyle from './theme.js';
@@ -13,6 +14,7 @@ import { t } from 'i18next';
 
 const badgeImage = encodeURIComponent(deArrowUnavailable);
 const css = `${baseCss}
+${themeCss}
 [data-wetube-no-dearrow]::after {
   background-image: url("data:image/svg+xml,${badgeImage}");
 }`;
