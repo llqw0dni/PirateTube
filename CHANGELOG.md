@@ -1,6 +1,6 @@
 # WeTube changelog
 
-## 2.0.6 · In development
+## 2.0.7 · In development
 
 ### Added
 
