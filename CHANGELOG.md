@@ -7,6 +7,8 @@
 - Add an optional Watch Later sidebar shortcut with a clock icon and local channel blocklist management. Filtering uses the canonical channel ID. Cards with no verifiable channel identity may remain visible.
 - Add independent original audio and original title preferences. When automatic title translations are disabled, DeArrow still takes priority. WeTube falls back to original metadata from YouTube, then the standard TV title. Restricted videos can lack public original-title metadata. The audio setting uses the original track when the TV player identifies one.
 
+- Add an opt-in control to suppress auto-generated captions.
+
 ### Changed
 
 - Provide direct access to Support WeTube from the top of both settings menus.
