@@ -84,20 +84,36 @@
    return Java_BaseStarboardBridge_installAppFromURL(
 --- a/cobalt/android/apk/app/src/main/java/dev/cobalt/coat/BaseStarboardBridge.java
 +++ b/cobalt/android/apk/app/src/main/java/dev/cobalt/coat/BaseStarboardBridge.java
-@@ -1036,6 +1036,13 @@
+@@ -1035,6 +1035,29 @@
+     }
    }
 
-   @CalledByNative
-+  protected String settingsDocument(String operation, String contents) {
-+    Activity activity = mActivityHolder.get();
-+    if (!(activity instanceof CobaltActivity)) return "unavailable";
-+    return ((CobaltActivity) activity).settingsDocument(operation, contents);
-+  }
++  private java.lang.ref.WeakReference<CobaltActivity> mSettingsDocumentActivity =
++      new java.lang.ref.WeakReference<>(null);
 +
 +  @CalledByNative
++  protected synchronized String settingsDocument(String operation, String contents) {
++    if ("result".equals(operation)) {
++      // The document picker stops the Cobalt activity and clears mActivityHolder.
++      CobaltActivity pickerOwner = mSettingsDocumentActivity.get();
++      if (pickerOwner == null) return "cancelled";
++      String result = pickerOwner.settingsDocument(operation, contents);
++      if (!"pending".equals(result)) mSettingsDocumentActivity.clear();
++      return result;
++    }
++    Activity activity = mActivityHolder.get();
++    if (!(activity instanceof CobaltActivity)) return "unavailable";
++    CobaltActivity pickerOwner = (CobaltActivity) activity;
++    String result = pickerOwner.settingsDocument(operation, contents);
++    if ("pending".equals(result)) {
++      mSettingsDocumentActivity = new java.lang.ref.WeakReference<>(pickerOwner);
++    }
++    return result;
++  }
++
+   @CalledByNative
    protected boolean installAppFromURL(String url) {
      java.util.concurrent.ExecutorService executor = java.util.concurrent.Executors.newSingleThreadExecutor();
-     android.os.Handler mainHandler = new android.os.Handler(android.os.Looper.getMainLooper());
 --- a/cobalt/android/apk/app/src/main/java/dev/cobalt/coat/CobaltActivity.java
 +++ b/cobalt/android/apk/app/src/main/java/dev/cobalt/coat/CobaltActivity.java
 @@ -414,6 +414,79 @@
