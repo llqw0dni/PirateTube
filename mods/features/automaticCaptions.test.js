@@ -16,7 +16,8 @@ globalThis.document = { querySelector: () => player };
 const { configWrite } = await import('../config.js');
 await import('./automaticCaptions.js');
 
-test('clears only automatic captions while the opt-in setting is active', async () => {
+test('clears only automatic captions while the opt-in setting is active', (t) => {
+    t.mock.timers.enable({ apis: ['Date', 'setInterval'] });
     active = { kind: 'asr', vss_id: 'a.en' };
     player.dispatchEvent(new Event('onCaptionsTrackListChanged'));
     assert.equal(active.kind, 'asr');
@@ -26,8 +27,9 @@ test('clears only automatic captions while the opt-in setting is active', async 
     player.dispatchEvent(new Event('captionssettingschanged'));
     assert.equal(active.vss_id, '.en');
     active = { vss_id: 'a.en' };
-    await new Promise(resolve => setTimeout(resolve, 460));
+    t.mock.timers.tick(1000);
     assert.deepEqual(active, {});
+    t.mock.timers.tick(2100);
     active = { kind: 'asr', vss_id: 'a.en' };
     player.dispatchEvent(new Event('captionssettingschanged'));
     player.dispatchEvent(new Event('onStateChange'));

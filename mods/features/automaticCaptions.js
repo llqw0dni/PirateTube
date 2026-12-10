@@ -9,6 +9,7 @@ export function isAutomaticCaption(track) {
 onPlayer(player => {
     let videoId;
     let playbackNonce;
+    let playbackStarted = false;
     let retry;
     const suppress = () => {
         if (!configRead('disableAutomaticCaptions')) return;
@@ -16,25 +17,39 @@ onPlayer(player => {
         if (isAutomaticCaption(active)) player.setOption?.('captions', 'track', {});
     };
     const applyPreference = () => {
-        clearTimeout(retry);
+        clearInterval(retry);
         if (!configRead('disableAutomaticCaptions')) return;
         suppress();
-        // Catch a late startup track without clearing later manual selections.
-        retry = setTimeout(suppress, 400);
+        // Track preferences can be applied several frames after playback begins.
+        // Stop checking after startup so a later manual track choice is respected.
+        const deadline = Date.now() + 3000;
+        retry = setInterval(() => {
+            if (Date.now() >= deadline) clearInterval(retry);
+            else suppress();
+        }, 200);
     };
     const checkVideo = () => {
         const data = player.getVideoData?.();
         if (!data?.video_id) return;
         const changed = videoId !== data.video_id ||
             (playbackNonce && data.cpn && playbackNonce !== data.cpn);
-        if (changed) playbackNonce = undefined;
+        if (changed) {
+            playbackNonce = undefined;
+            playbackStarted = false;
+        }
         videoId = data.video_id;
         playbackNonce = data.cpn || playbackNonce;
         if (changed) applyPreference();
     };
-    for (const event of [EVENTS.YT_STATE_CHANGE, EVENTS.YT_CAPTIONS_TRACKLIST_CHANGED, 'onPlaybackStartExternal']) {
+    for (const event of [EVENTS.YT_STATE_CHANGE, EVENTS.YT_CAPTIONS_TRACKLIST_CHANGED]) {
         player.addEventListener(event, checkVideo);
     }
+    player.addEventListener('onPlaybackStartExternal', () => {
+        checkVideo();
+        if (playbackStarted || !videoId) return;
+        playbackStarted = true;
+        applyPreference();
+    });
     configChangeEmitter.addEventListener(EVENTS.CONFIG_CHANGE, event => {
         if (event.detail.key === 'disableAutomaticCaptions') applyPreference();
     });
