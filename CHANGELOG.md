@@ -1,9 +1,10 @@
 # WeTube changelog
 
-## 2.0.12 · In development
+## 2.0.13 · In development
 
 ### Changed
 
+- Include the device’s local date and time in backup filenames for both export options.
 - Add **Save backup to Downloads** to Backup & Restore. This saves directly from the TV menu with a unique filename. Android 9 may ask for storage permission the first time.
 - Keep the system Save As picker for other locations and offer a file-manager chooser for import. Import validation and confirmation still apply.
 

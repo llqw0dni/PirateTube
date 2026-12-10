@@ -116,7 +116,7 @@
      java.util.concurrent.ExecutorService executor = java.util.concurrent.Executors.newSingleThreadExecutor();
 --- a/cobalt/android/apk/app/src/main/java/dev/cobalt/coat/CobaltActivity.java
 +++ b/cobalt/android/apk/app/src/main/java/dev/cobalt/coat/CobaltActivity.java
-@@ -415,4 +415,147 @@
+@@ -415,4 +415,153 @@
    }
 
 +  private static final int SETTINGS_DOCUMENT_LIMIT = 256 * 1024;
@@ -163,10 +163,16 @@
 +        () -> writeSettingsToDownloads(bytes));
 +  }
 +
++  private String settingsBackupBasename() {
++    java.text.SimpleDateFormat timestamp =
++        new java.text.SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", java.util.Locale.ROOT);
++    return "WeTube-settings-" + timestamp.format(new java.util.Date());
++  }
++
 +  private void writeSettingsToDownloads(byte[] bytes) {
 +    android.net.Uri pending = null;
 +    java.io.File legacy = null;
-+    String filename = "WeTube-settings-" + java.util.UUID.randomUUID().toString().substring(0, 8)
++    String filename = settingsBackupBasename() + "-" + java.util.UUID.randomUUID().toString().substring(0, 8)
 +        + ".json";
 +    try {
 +      if (android.os.Build.VERSION.SDK_INT >= 29) {
@@ -216,7 +222,7 @@
 +    Intent intent = new Intent(action);
 +    intent.addCategory(Intent.CATEGORY_OPENABLE);
 +    intent.setType(export ? "application/json" : "*/*");
-+    if (export) intent.putExtra(Intent.EXTRA_TITLE, "WeTube-settings.json");
++    if (export) intent.putExtra(Intent.EXTRA_TITLE, settingsBackupBasename() + ".json");
 +    int request = mIntentRequestTracker.showCancelableIntent(
 +        fileManager ? Intent.createChooser(intent, null) : intent, (code, data) -> {
 +          if (code != RESULT_OK || data == null || data.getData() == null) {
@@ -264,7 +270,7 @@
 +
    // Initially copied from ContentShellActiviy.java
    @Override
-@@ -902,4 +1045,15 @@
+@@ -902,4 +1051,15 @@
    public void onRequestPermissionsResult(
        int requestCode, String[] permissions, int[] grantResults) {
 +    if (requestCode == SETTINGS_STORAGE_PERMISSION) {
