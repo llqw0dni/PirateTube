@@ -10,6 +10,8 @@
             "title": "Backup & Restore",
             "exportDownloads": "Save backup to Downloads",
             "export": "Choose where to save",
+            "importDownloads": "Restore from Downloads",
+            "noDownloads": "No WeTube backups found in Downloads.",
             "import": "Import settings from a file",
             "importFileManager": "Import with a file manager",
             "confirmTitle": "Restore WeTube settings?",
@@ -18,7 +20,7 @@
             "restore": "Restore settings",
             "saved": "Settings backup saved.",
             "savedDownloads": "Saved in Downloads as {{filename}}.",
-            "permissionDenied": "Allow storage access or choose where to save.",
+            "permissionDenied": "Allow storage access to use Downloads.",
             "restored": "Settings restored. Reopen WeTube to apply all changes.",
             "unavailable": "This device has no compatible document picker.",
             "error": "The settings file could not be saved or restored."

@@ -21,19 +21,20 @@ export function showBackupSettings() {
     showModal(t('settings.backup.title'), overlayPanelItemListRenderer([
         action('exportDownloads', 'EXPORT_WETUBE_DOWNLOADS'),
         action('export', 'EXPORT_WETUBE_SETTINGS'),
+        action('importDownloads', 'LIST_WETUBE_DOWNLOADS'),
         action('import', 'IMPORT_WETUBE_SETTINGS'),
         action('importFileManager', 'IMPORT_WETUBE_FILE_MANAGER'),
     ], 0), 'wetube-backup');
 }
 
-export async function pickBackupFile(operation) {
+export async function pickBackupFile(operation, filename = '') {
     const bridge = window.h5vcc?.tizentube;
     if (!bridge?.SettingsDocument) return status('unavailable');
     if (fileOperationActive) return;
     pendingRestore = undefined;
     fileOperationActive = true;
     try {
-        const contents = operation.startsWith('export') ? exportSettingsBackup() : '';
+        const contents = operation.startsWith('export') ? exportSettingsBackup() : filename;
         let result = bridge.SettingsDocument(operation, contents);
         while (result === 'pending') {
             await new Promise(resolve => setTimeout(resolve, 350));
@@ -45,6 +46,15 @@ export async function pickBackupFile(operation) {
             return showToast(t('settings.backup.title'), t('settings.backup.savedDownloads', {
                 filename: result.slice('savedDownloads:'.length),
             }));
+        }
+        if (result.startsWith('downloads:')) {
+            const files = JSON.parse(result.slice('downloads:'.length));
+            if (!files.length) return status('noDownloads');
+            showModal(t('settings.backup.importDownloads'), overlayPanelItemListRenderer(
+                files.map(name => buttonItem({ title: name.replace(/^WeTube-settings-?|\.json$/g, '') || name }, {}, [
+                    { customAction: { action: 'IMPORT_WETUBE_DOWNLOADS', parameters: { filename: name } } },
+                ])), 0), 'wetube-backup-downloads');
+            return;
         }
         if (result === 'cancelled') return;
         if (result === 'unavailable') return status('unavailable');

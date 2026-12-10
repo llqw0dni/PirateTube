@@ -1,6 +1,10 @@
 # WeTube changelog
 
-## 2.0.13 · In development
+## 2.0.14 · In development
+
+### Fixed
+
+- Select Downloads backups with the D-pad using the new **Restore from Downloads** list.
 
 ### Changed
 

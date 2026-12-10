@@ -116,13 +116,13 @@
      java.util.concurrent.ExecutorService executor = java.util.concurrent.Executors.newSingleThreadExecutor();
 --- a/cobalt/android/apk/app/src/main/java/dev/cobalt/coat/CobaltActivity.java
 +++ b/cobalt/android/apk/app/src/main/java/dev/cobalt/coat/CobaltActivity.java
-@@ -415,4 +415,153 @@
+@@ -415,4 +415,208 @@
    }
 
 +  private static final int SETTINGS_DOCUMENT_LIMIT = 256 * 1024;
 +  private static final int SETTINGS_STORAGE_PERMISSION = 24703;
 +  private String mSettingsDocumentResult = "idle";
-+  private byte[] mPendingSettingsExport;
++  private Runnable mPendingSettingsStorageTask;
 +
 +  synchronized String settingsDocument(String operation, String contents) {
 +    if ("result".equals(operation)) {
@@ -133,13 +133,19 @@
 +    boolean downloads = "exportDownloads".equals(operation);
 +    boolean export = "export".equals(operation);
 +    boolean fileManager = "importFileManager".equals(operation);
-+    if (!downloads && !export && !fileManager && !"import".equals(operation)) return "unavailable";
++    boolean listDownloads = "listDownloads".equals(operation);
++    boolean importDownloads = "importDownloads".equals(operation);
++    if (!downloads && !export && !fileManager && !listDownloads && !importDownloads
++        && !"import".equals(operation)) return "unavailable";
 +    if ("pending".equals(mSettingsDocumentResult)) return "busy";
 +    byte[] bytes = contents.getBytes(java.nio.charset.StandardCharsets.UTF_8);
 +    if (bytes.length > SETTINGS_DOCUMENT_LIMIT) return "error";
 +    mSettingsDocumentResult = "pending";
 +    runOnUiThread(() -> {
-+      if (downloads) saveSettingsToDownloads(bytes);
++      if (downloads) runSettingsStorageTask(() -> writeSettingsToDownloads(bytes));
++      else if (listDownloads || importDownloads) {
++        runSettingsStorageTask(() -> accessSettingsDownloads(listDownloads, contents));
++      }
 +      else openSettingsDocument(export, fileManager, bytes);
 +    });
 +    return "pending";
@@ -149,18 +155,67 @@
 +    mSettingsDocumentResult = result;
 +  }
 +
-+  private void saveSettingsToDownloads(byte[] bytes) {
++  private void runSettingsStorageTask(Runnable task) {
 +    if (android.os.Build.VERSION.SDK_INT < 29
 +        && checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
 +            != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-+      mPendingSettingsExport = bytes;
++      mPendingSettingsStorageTask = task;
 +      requestPermissions(new String[] {android.Manifest.permission.WRITE_EXTERNAL_STORAGE},
 +          SETTINGS_STORAGE_PERMISSION);
 +      return;
 +    }
 +    org.chromium.base.task.PostTask.postTask(
 +        org.chromium.base.task.TaskTraits.USER_VISIBLE_MAY_BLOCK,
-+        () -> writeSettingsToDownloads(bytes));
++        task);
++  }
++
++  private boolean isSettingsBackupName(String name) {
++    return name != null && name.startsWith("WeTube-settings") && name.endsWith(".json");
++  }
++
++  private void accessSettingsDownloads(boolean list, String filename) {
++    try {
++      java.util.Map<String, android.net.Uri> backups =
++          new java.util.TreeMap<>(java.util.Collections.reverseOrder());
++      if (android.os.Build.VERSION.SDK_INT >= 29) {
++        android.net.Uri downloads = android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI;
++        try (android.database.Cursor cursor = getContentResolver().query(downloads,
++            new String[] {"_id", "_display_name"}, "_display_name LIKE ?",
++            new String[] {"WeTube-settings%.json"}, "date_modified DESC")) {
++          if (cursor == null) throw new java.io.IOException();
++          while (cursor.moveToNext()) {
++            String name = cursor.getString(1);
++            if (isSettingsBackupName(name)) {
++              backups.putIfAbsent(name, android.content.ContentUris.withAppendedId(
++                  downloads, cursor.getLong(0)));
++            }
++          }
++        }
++      } else {
++        java.io.File directory = android.os.Environment
++            .getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS)
++            .getCanonicalFile();
++        if (directory.exists()) {
++          java.io.File[] files = directory.listFiles();
++          if (files == null) throw new java.io.IOException();
++          for (java.io.File file : files) {
++            if (isSettingsBackupName(file.getName()) && file.isFile()
++                && file.equals(file.getCanonicalFile())) {
++              backups.put(file.getName(), android.net.Uri.fromFile(file));
++            }
++          }
++        }
++      }
++      if (list) {
++        finishSettingsDocument("downloads:" + new org.json.JSONArray(backups.keySet()));
++      } else {
++        android.net.Uri uri = backups.get(filename);
++        if (uri == null) throw new java.io.IOException();
++        processSettingsDocument(false, uri, null);
++      }
++    } catch (java.io.IOException | RuntimeException error) {
++      finishSettingsDocument("error");
++    }
 +  }
 +
 +  private String settingsBackupBasename() {
@@ -270,15 +325,15 @@
 +
    // Initially copied from ContentShellActiviy.java
    @Override
-@@ -902,4 +1051,15 @@
+@@ -902,4 +1106,15 @@
    public void onRequestPermissionsResult(
        int requestCode, String[] permissions, int[] grantResults) {
 +    if (requestCode == SETTINGS_STORAGE_PERMISSION) {
-+      byte[] bytes = mPendingSettingsExport;
-+      mPendingSettingsExport = null;
-+      if (bytes != null && grantResults.length > 0
++      Runnable task = mPendingSettingsStorageTask;
++      mPendingSettingsStorageTask = null;
++      if (task != null && grantResults.length > 0
 +          && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
-+        saveSettingsToDownloads(bytes);
++        runSettingsStorageTask(task);
 +      } else {
 +        finishSettingsDocument("permissionDenied");
 +      }

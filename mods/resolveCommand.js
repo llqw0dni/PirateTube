@@ -278,6 +278,12 @@ function customAction(action, parameters) {
         case 'EXPORT_WETUBE_SETTINGS':
             pickBackupFile('export');
             break;
+        case 'LIST_WETUBE_DOWNLOADS':
+            pickBackupFile('listDownloads');
+            break;
+        case 'IMPORT_WETUBE_DOWNLOADS':
+            pickBackupFile('importDownloads', parameters.filename);
+            break;
         case 'IMPORT_WETUBE_FILE_MANAGER':
             pickBackupFile('importFileManager');
             break;
