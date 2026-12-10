@@ -73,3 +73,26 @@ Before each release, review the Features section of the public README against
 the shipped app. Update the default-branch and build-branch copies for additions,
 removals, compatibility changes and new defaults. Summarize user-facing changes
 in the GitHub release notes.
+
+## Release verification and repeatable builds
+
+Keep the release signing key outside the source tree. Use the same WeTube
+release certificate and application ID when upgrading an official build in
+place. The published certificate fingerprint and APK verification commands
+are in [SECURITY.md](../SECURITY.md).
+
+For an ARM64 release, verify signature at the minimum supported device
+platform tested, verify ZIP alignment and Android package metadata, and check
+the tag against the source used to build the embedded bundle. Generate a
+checksum next to the signed APK and upload both as release assets.
+
+```sh
+sha256sum WeTube-arm64.apk > SHA256SUMS.txt
+```
+
+The pinned Cobalt revision and locked JavaScript dependencies improve
+repeatability. The distribution APK has not been independently reproduced
+byte-for-byte. The next verification step is to pin and record the clean
+build environment, compare two unsigned APKs, and check signature
+compatibility against the distributed artifact. See the [F-Droid
+reproducible-build guide](https://f-droid.org/en/docs/Reproducible_Builds/).
