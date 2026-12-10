@@ -9,7 +9,7 @@ WeTube aims to make YouTube on Android TV easier to watch and easier to control 
 - Triage reproducible issues and community contributions. Prefer targeted fixes to feature expansion.
 - Expand regression testing to other ARM64 Android TV devices when available.
 
-Watch Later is integrated into the TV sidebar, and the 2.0.14 candidate supports local JSON backup and restore from Downloads with the D-pad. See [Releases](https://github.com/llqw0dni/WeTube/releases) for what is publicly available.
+Watch Later is integrated into the TV sidebar, and 2.0.14 supports local JSON backup and restore from Downloads with the D-pad. See [Releases](https://github.com/llqw0dni/WeTube/releases) for what is publicly available.
 
 Known areas for verification include original language metadata coverage, channel blocking on shelves that omit channel IDs, and caption selection. Behavior can vary with YouTube’s available tracks and metadata.
 

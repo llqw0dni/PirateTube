@@ -1,6 +1,6 @@
 # WeTube changelog
 
-## 2.0.14 · In development
+## 2.0.14 · 2026-12-10
 
 Changes since 2.0.11.
 
