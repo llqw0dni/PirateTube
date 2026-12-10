@@ -5,6 +5,8 @@
 
 WeTube is an independently developed, community-oriented Android TV project based on TizenTube Cobalt. It aims to bring uninterrupted viewing, advanced customization, content controls, privacy and quality-of-life improvements to the familiar YouTube TV interface.
 
+I started WeTube so my family could use the familiar YouTube TV interface on compatible Android TV boxes from our TV provider where I can install apps via ADB.
+
 WeTube is free and developed independently of YouTube. For a comparison of the interface approaches taken by WeTube, SmartTube and TizenTube Cobalt, see the [website FAQ](https://llqw0dni.github.io/WeTube/#faq).
 
 WeTube 2.0.14 adds TV-remote backup and restore from Downloads and fixes the automatic-caption guard so it preserves later manual choices. Tested on an NVIDIA Shield TV Pro with Android 9.
