@@ -52,8 +52,11 @@ jobs:
           Path(sys.argv[1]).write_text(markup.replace("</body>", script + "</body>"))
           PYTEST
           for spec in 1280,900:desktop 390,844:mobile; do
-            google-chrome --headless --no-sandbox --disable-gpu --window-size="${spec%:*}"               --virtual-time-budget=1500 --dump-dom "file://$PWD/$probe" > /tmp/wetube-layout.html
-            grep -q "data-smoke="${spec#*:}-pass"" /tmp/wetube-layout.html
+            google-chrome --headless --no-sandbox --disable-gpu --window-size="${spec%:*}" \
+              --virtual-time-budget=1500 --dump-dom "file://$PWD/$probe" > /tmp/wetube-layout.html 2>/tmp/wetube-chrome.log
+            expected=$(printf 'data-smoke="%s-pass"' "${spec#*:}")
+            grep -o 'data-smoke="[^"]*"' /tmp/wetube-layout.html
+            grep -Fq "$expected" /tmp/wetube-layout.html
           done
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
