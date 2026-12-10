@@ -2,14 +2,15 @@
 
 WeTube aims to make YouTube on Android TV easier to watch and easier to control while keeping the familiar TV interface. We prioritize uninterrupted playback, useful customization, content controls, privacy and reliable remote navigation.
 
-The areas below are future work. Check [Releases](https://github.com/llqw0dni/WeTube/releases) for features available in a signed build.
+## Maintenance priorities
 
-- **Language preferences**. Improve original audio and title selection where YouTube TV supplies reliable metadata. Keep manual audio selection and DeArrow title priority.
-- **Content controls**. Expand channel blocking coverage across surfaces that omit channel IDs. Keep blocked channels manageable on the TV.
-- **Navigation**. Give Watch Later the same sidebar focus and Back behavior as other destinations. Restore supported native video menu actions while keeping local channel blocking separate.
-- **Settings portability**. Investigate local, versioned backup and restore for WeTube preferences, including remote-friendly file selection and removable storage.
-- **App identity**. Use consistent WeTube artwork in GitHub and Android system settings.
-- **Captions**. Investigate an optional setting to suppress auto-generated captions while preserving creator-provided tracks.
-- **Verification**. Expand remote-navigation, playback and upgrade checks beyond the Shield, with a record of the devices actually tested.
+- Keep playback, sponsor skipping, community branding, and TV navigation compatible with upstream YouTube TV changes.
+- Apply relevant Cobalt and Android security updates. Verify upgrades on the Shield before publishing.
+- Triage reproducible issues and community contributions. Prefer targeted fixes to feature expansion.
+- Expand regression testing to other ARM64 Android TV devices when available.
+
+Watch Later is integrated into the TV sidebar, and the 2.0.14 candidate supports local JSON backup and restore from Downloads with the D-pad. See [Releases](https://github.com/llqw0dni/WeTube/releases) for what is publicly available.
+
+Known areas for verification include original language metadata coverage, channel blocking on shelves that omit channel IDs, and caption selection. Behavior can vary with YouTube’s available tracks and metadata.
 
 Suggest ideas and report reproducible problems in [GitHub Issues](https://github.com/llqw0dni/WeTube/issues). Contributions are welcome through pull requests against [build/wetube](https://github.com/llqw0dni/WeTube/tree/build/wetube).

@@ -2,15 +2,26 @@
 
 ## 2.0.14 · In development
 
-### Fixed
+Changes since 2.0.11.
 
-- Select Downloads backups with the D-pad using the new **Restore from Downloads** list.
+### Added
+
+- **Save backup to Downloads** saves local JSON directly from WeTube. Android 9 may ask for storage permission on first use.
+- **Restore from Downloads** lists WeTube backups with D-pad selection and a Cancel-first restore confirmation.
+- **Import with a file manager** opens a compatible installed picker for backups stored elsewhere.
 
 ### Changed
 
-- Include the device’s local date and time in backup filenames for both export options.
-- Add **Save backup to Downloads** to Backup & Restore. This saves directly from the TV menu with a unique filename. Android 9 may ask for storage permission the first time.
-- Keep the system Save As picker for other locations and offer a file-manager chooser for import. Import validation and confirmation still apply.
+- Backup filenames include the device’s local date and time. Direct Downloads exports use a unique suffix.
+- The system picker is still available when choosing another export or import location. The existing JSON format and validation continue to support older backups.
+
+### Fixed
+
+- TV remote export and restore within Downloads work without navigating the system Files picker on the Shield.
+
+### Removed
+
+- Disabled Android debug and shell profiling flags for the distributed APK and removed a playback-context debug log.
 
 ## 2.0.11
 
