@@ -27,6 +27,34 @@ jobs:
         run: |
           set -o pipefail
           gh api repos/llqw0dni/WeTube/releases/latest | python3 scripts/build-site.py _site
+      - name: Check desktop and mobile layouts
+        run: |
+          probe=$(mktemp _site/.layout-XXXXXX.html)
+          trap 'rm -f -- "$probe"' EXIT
+          python3 - "$probe" <<'PYTEST'
+          from pathlib import Path
+          import sys
+          markup = Path("_site/index.html").read_text()
+          script = """<script>
+          window.addEventListener('load', () => {
+            const faq = document.querySelector('#faq details');
+            faq.querySelector('summary').click();
+            const images = [...document.images];
+            const valid = faq.open &&
+              document.documentElement.scrollWidth <= document.documentElement.clientWidth &&
+              images.every(image => image.complete && image.naturalWidth > 0);
+            document.body.dataset.smoke =
+              (matchMedia('(max-width: 850px)').matches ? 'mobile' : 'desktop') +
+              (valid ? '-pass' : '-fail');
+          });
+          </script>"""
+          markup = markup.replace('loading="lazy"', 'loading="eager"')
+          Path(sys.argv[1]).write_text(markup.replace("</body>", script + "</body>"))
+          PYTEST
+          for spec in 1280,900:desktop 390,844:mobile; do
+            google-chrome --headless --no-sandbox --disable-gpu --window-size="${spec%:*}"               --virtual-time-budget=1500 --dump-dom "file://$PWD/$probe" > /tmp/wetube-layout.html
+            grep -q "data-smoke="${spec#*:}-pass"" /tmp/wetube-layout.html
+          done
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: _site
