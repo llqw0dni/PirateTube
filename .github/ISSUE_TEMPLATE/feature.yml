@@ -1,0 +1,16 @@
+name: Feature request
+description: Describe an Android TV use case for future consideration.
+title: "[Idea] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How would it work with a TV remote?
+    validations:
+      required: true

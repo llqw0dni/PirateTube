@@ -1,18 +1,20 @@
 <p align="center"><img src="./assets/wetube-mark.svg" width="112" alt="WeTube logo"></p>
 <h1 align="center">WeTube</h1>
-<p align="center">An independently developed YouTube experience for Android TV.</p>
-<p align="center"><a href="https://github.com/llqw0dni/WeTube/releases/tag/v2.0.14">Download WeTube</a> · <a href="./CHANGELOG.md">Changelog</a> · <a href="./ROADMAP.md">Roadmap</a> · <a href="https://github.com/llqw0dni/WeTube/issues">Issues</a></p>
+<p align="center"><strong>YouTube on your terms.</strong></p>
+<p align="center"><a href="https://llqw0dni.github.io/WeTube/">Website</a> · <a href="https://github.com/llqw0dni/WeTube/releases/latest/download/WeTube-arm64.apk">Download APK</a> · <a href="./CHANGELOG.md">Changelog</a> · <a href="./ROADMAP.md">Roadmap</a> · <a href="https://github.com/llqw0dni/WeTube/issues">Issues</a></p>
 
 WeTube is an independently developed, community-oriented Android TV project based on TizenTube Cobalt. It aims to bring uninterrupted viewing, advanced customization, content controls, privacy and quality-of-life improvements to the familiar YouTube TV interface.
 
-WeTube is free and developed independently of YouTube.
+WeTube is free and developed independently of YouTube. For a comparison of the interface approaches taken by WeTube, SmartTube and TizenTube Cobalt, see the [website FAQ](https://llqw0dni.github.io/WeTube/#faq).
 
 WeTube 2.0.14 adds TV-remote backup and restore from Downloads and fixes the automatic-caption guard so it preserves later manual choices. Tested on an NVIDIA Shield TV Pro with Android 9.
 
 ## Download
 On your TV, open **Downloader by AFTVnews**, enter code [`3577273`](https://aftv.news/3577273), and select **Go** to download the latest ARM64 APK.
 
-Download the [signed ARM64 APK](https://github.com/llqw0dni/WeTube/releases/download/v2.0.14/WeTube-arm64.apk). Install it over the existing WeTube app to preserve settings and sign-in. Use your Android TV sideloading flow or run `adb install -r WeTube-arm64.apk` over an authorized ADB connection. The release was tested on NVIDIA Shield TV Pro with Android 9. Other ARM64 Android TV devices may work, subject to hardware and Android version compatibility.
+Download the [signed ARM64 APK](https://github.com/llqw0dni/WeTube/releases/latest/download/WeTube-arm64.apk). Install it over the existing WeTube app to preserve settings and sign-in. Use your Android TV sideloading flow or run `adb install -r WeTube-arm64.apk` over an authorized ADB connection. The release was tested on NVIDIA Shield TV Pro with Android 9. Other ARM64 Android TV devices may work, subject to hardware and Android version compatibility.
+
+Verify the [SHA-256 checksum and signing identity](./SECURITY.md) before sideloading. See the [privacy documentation](./PRIVACY.md) for what the app stores and sends.
 
 ## Features
 
@@ -42,11 +44,17 @@ backup with the D-pad, then confirm **Restore settings**.
 
 ![WeTube’s TV restore confirmation with D-pad focus on Restore settings](./assets/backup-restore-android-tv.png)
 
+## Compatibility notes
+
+Automatic frame-rate switching requires **Android 11 or newer** and compatible display hardware. Android 9 Shield verification covers playback and manual quality selection. Video branding, original-language choices and channel filtering depend on available metadata and supported shelves.
+
+See the [website](https://llqw0dni.github.io/WeTube/) for a second screenshot showing DeArrow in the playback interface.
+
 ## Roadmap and contributions
 
 See the [public roadmap](./ROADMAP.md) for priorities beyond the current release. Share feature requests and bug reports in [GitHub Issues](https://github.com/llqw0dni/WeTube/issues). Include your WeTube version, TV model, Android version and the steps to reproduce the issue. Please remove any account details from logs and screenshots.
 
-Send code or documentation changes through a pull request against the [active build branch](https://github.com/llqw0dni/WeTube/tree/build/wetube). The Android build guide below explains how to build and test your changes.
+See the [contribution guide](./CONTRIBUTING.md) for reproducible reports and pull requests.
 
 ## Source and credits
 

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/llqw0dni/WeTube/security/advisories/new
+    about: Use this form for security vulnerabilities and sensitive evidence.

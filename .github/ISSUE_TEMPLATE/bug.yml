@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a reproducible WeTube problem on Android TV.
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: WeTube version
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: TV model and Android version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the screen, relevant settings, and whether it happens after restart.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Redacted screenshots or logs
+      description: Remove account information, session credentials and local network details.

@@ -47,7 +47,7 @@ article p { margin-bottom: 0; }
 ol { padding-left: 1.5rem; margin-block: .2rem; color: var(--muted); }
 li { padding: .45rem .3rem; }
 code { overflow-wrap: anywhere; color: var(--text); }
-.release { max-height: 24rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; border: 1px solid var(--border); border-radius: .85rem; padding: 1.2rem; background: var(--panel); color: var(--muted); font: inherit; }
+.release { max-height: 24rem; overflow: auto; overflow-wrap: anywhere; margin: 0; border: 1px solid var(--border); border-radius: .85rem; padding: 1.2rem; background: var(--panel); color: var(--muted); font: inherit; }
 .questions { max-width: 850px; }
 details { border-bottom: 1px solid var(--border); padding: .85rem .1rem; }
 summary { cursor: pointer; font-weight: 670; }
@@ -65,3 +65,6 @@ details p { margin-bottom: .3rem; }
   .grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.release h3 { margin-top: 1.15rem; color: var(--text); }
+.release p:first-child { margin-top: 0; }

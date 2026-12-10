@@ -50,13 +50,20 @@
         <article><h3>Take your settings with you</h3><p>Save a timestamped JSON backup to Downloads. Restore with the D-pad and a confirmation screen.</p></article>
       </div>
     </section>
+    <section class="wrap section split">
+      <div><h2>Familiar playback, community titles</h2><p>DeArrow’s replacement title is visible in the native playback controls on this Shield. Results depend on available community branding.</p></div>
+      <figure class="screen">
+        <img src="assets/dearrow-android-tv.png" width="1280" height="720" alt="The native TV playback interface showing the DeArrow title Going to the Nurburgring in my Ferrari 296 GTB" loading="lazy">
+        <figcaption>DeArrow title during playback on WeTube 2.0.14</figcaption>
+      </figure>
+    </section>
     <section class="wrap section split" id="install">
-      <div><h2>Install on Android TV</h2><p>The signed APK targets ARM64 Android TV. NVIDIA Shield TV Pro with Android 9 is the verified device. Other ARM64 devices may work, subject to their platform and hardware.</p><div class="actions"><a class="button primary" href="@@APK_URL@@">Download @@VERSION@@</a><a href="@@CHECKSUM_URL@@">SHA-256 checksum</a></div></div>
+      <div><h2>Install on Android TV</h2><p>The signed APK targets ARM64 Android TV. NVIDIA Shield TV Pro with Android 9 is the verified device. Other ARM64 devices may work, subject to their platform and hardware.</p><div class="actions"><a class="button primary" href="@@APK_URL@@">Download @@VERSION@@</a><a href="@@CHECKSUM_URL@@">@@CHECKSUM_LABEL@@</a></div></div>
       <ol><li>Download the APK directly, or open Downloader on the TV and enter <a href="https://aftv.news/3577273">3577273</a>.</li><li>Open the APK and allow installation from the tool you are using if Android prompts you.</li><li>Install over an existing official WeTube build to preserve preferences and sign-in. From an authorized computer, you can also run <code>adb install -r WeTube-arm64.apk</code>.</li><li>Open Settings → WeTube Settings to configure ad blocking, playback, captions and the sidebar.</li></ol>
     </section>
     <section class="wrap section split" id="changes">
       <div><h2>Latest stable release</h2><p class="platform">@@VERSION@@ · <time datetime="@@RELEASE_DATE@@">@@RELEASE_DATE@@</time></p><p><a href="@@RELEASE_URL@@">Release notes on GitHub ↗</a></p><p><a href="https://github.com/llqw0dni/WeTube/blob/main/CHANGELOG.md">Full changelog ↗</a></p></div>
-      <pre class="release">@@RELEASE_NOTES@@</pre>
+      <div class="release" tabindex="0" aria-label="Release notes">@@RELEASE_NOTES@@</div>
     </section>
     <section class="wrap section" id="faq">
       <h2>Frequently asked questions</h2>
