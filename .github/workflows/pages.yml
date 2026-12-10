@@ -2,11 +2,10 @@ name: Deploy WeTube website
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/build-site.py', 'assets/**', '.github/workflows/pages.yml']
-  release:
-    types: [published, edited]
+    paths: ['site/**', 'scripts/build-site.py', 'scripts/test-build-site.py', 'assets/**', '.github/workflows/pages.yml']
   schedule:
     - cron: '21 6 * * *'
+    - cron: '17,22,27,32 11 10 12 *' # Temporary scheduled verification
   workflow_dispatch:
 
 permissions:
@@ -19,14 +18,20 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      html_sha256: ${{ steps.render.outputs.html_sha256 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Test release refresh
+        run: python3 scripts/test-build-site.py
       - name: Render stable release
+        id: render
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
           gh api repos/llqw0dni/WeTube/releases/latest | python3 scripts/build-site.py _site
+          printf 'html_sha256=%s\n' "$(sha256sum _site/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Check desktop and mobile layouts
         run: |
           probe=$(mktemp _site/.layout-XXXXXX.html)
@@ -73,3 +78,18 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+      - name: Verify the deployed homepage
+        env:
+          EXPECTED_SHA256: ${{ needs.build.outputs.html_sha256 }}
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3 4 5; do
+            if received=$(curl -fsS --max-time 10 "https://llqw0dni.github.io/WeTube/?run=$GITHUB_RUN_ID-$attempt" |
+                sha256sum | cut -d' ' -f1) && [[ "$received" == "$EXPECTED_SHA256" ]]; then
+              echo "The live homepage matches the built artifact."
+              exit 0
+            fi
+            sleep 4
+          done
+          echo "::error::The deployed homepage did not match the built artifact."
+          exit 1
