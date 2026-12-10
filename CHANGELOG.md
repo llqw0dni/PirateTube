@@ -1,5 +1,30 @@
 # WeTube changelog
 
+## 2.0.14 · 2026-12-10
+
+Changes since 2.0.11.
+
+### Added
+
+- **Save backup to Downloads** saves local JSON directly from WeTube. Android 9 may ask for storage permission on first use.
+- **Restore from Downloads** lists WeTube backups with D-pad selection and a Cancel-first restore confirmation.
+- **Import with a file manager** opens a compatible installed picker for backups stored elsewhere.
+
+### Changed
+
+- Backup filenames include the device’s local date and time. Direct Downloads exports use a unique suffix.
+- The system picker is still available when choosing another export or import location. The existing JSON format and validation continue to support older backups.
+
+### Fixed
+
+- Limit the optional automatic-caption guard to playback startup so manual subtitle choices stay available during playback.
+
+- TV remote export and restore within Downloads work without navigating the system Files picker on the Shield.
+
+### Removed
+
+- Disabled Android debug and shell profiling flags for the distributed APK and removed a playback-context debug log.
+
 ## 2.0.11
 
 Changes since the previous stable release, 2.0.4. The signed ARM64 APK was tested on NVIDIA Shield TV Pro with Android 9.
