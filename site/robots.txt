@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://llqw0dni.github.io/WeTube/sitemap.xml
