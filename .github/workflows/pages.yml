@@ -5,7 +5,7 @@ on:
     paths: ['site/**', 'scripts/build-site.py', 'scripts/test-build-site.py', 'assets/**', '.github/workflows/pages.yml']
   schedule:
     - cron: '21 6 * * *'
-    - cron: '17,22,27,32 11 10 12 *' # Temporary scheduled verification
+    - cron: '30 11 * * *' # Temporary scheduled verification
   workflow_dispatch:
 
 permissions:
