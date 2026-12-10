@@ -3,7 +3,9 @@ import test from 'node:test';
 
 globalThis.window = { localStorage: { 'ytaf-configuration': '{}' } };
 let active;
+let videoId = 'first';
 const player = new EventTarget();
+player.getVideoData = () => ({ video_id: videoId });
 player.getOption = () => active;
 player.setOption = (namespace, key, value) => {
     assert.equal(namespace, 'captions');
@@ -26,6 +28,18 @@ test('clears only automatic captions while the opt-in setting is active', async 
     active = { vss_id: 'a.en' };
     await new Promise(resolve => setTimeout(resolve, 460));
     assert.deepEqual(active, {});
+    active = { kind: 'asr', vss_id: 'a.en' };
+    player.dispatchEvent(new Event('captionssettingschanged'));
+    player.dispatchEvent(new Event('onStateChange'));
+    assert.equal(active.kind, 'asr');
+    videoId = 'second';
+    player.dispatchEvent(new Event('onPlaybackStartExternal'));
+    assert.deepEqual(active, {});
+    active = { vss_id: '.en' };
+    videoId = 'third';
+    player.dispatchEvent(new Event('onStateChange'));
+    assert.equal(active.vss_id, '.en');
+
     configWrite('disableAutomaticCaptions', false);
     active = { kind: 'asr' };
     player.dispatchEvent(new Event('onStateChange'));

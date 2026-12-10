@@ -17,6 +17,8 @@ Changes since 2.0.11.
 
 ### Fixed
 
+- Limit the optional automatic-caption guard to playback startup so manual subtitle choices stay available during playback.
+
 - TV remote export and restore within Downloads work without navigating the system Files picker on the Shield.
 
 ### Removed
