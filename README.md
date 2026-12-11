@@ -45,7 +45,9 @@ Open **WeTube Settings** in the YouTube TV settings menu.
 
 | DeArrow off | DeArrow on |
 | :---: | :---: |
-| ![Home row with original titles and thumbnails](./assets/showcase/home-dearrow-off.webp) | ![The same Home row with community titles and thumbnails](./assets/showcase/home-dearrow-on.webp) |
+| ![Three YouTube TV cards with original titles and thumbnails](./assets/showcase/search-dearrow-off.webp) | ![The same three cards with community titles and thumbnails](./assets/showcase/search-dearrow-on.webp) |
+
+The crossed-out DeArrow logo means no replacement is available for that video. [See the badge on an actual WeTube card](https://llqw0dni.github.io/WeTube/#dearrow-unavailable).
 
 | WeTube Settings | Backup & Restore |
 | :---: | :---: |
