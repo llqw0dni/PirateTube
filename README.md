@@ -39,18 +39,21 @@ Open **WeTube Settings** in the YouTube TV settings menu.
 | App updates | Manually check for a new WeTube version or enable startup checks. The Android updater can download the ARM64 release from GitHub. |
 
 
-## Backup and restore on Android TV
+## WeTube on Android TV
 
-Open **WeTube Settings → Backup & Restore → Restore from Downloads**, select a
-backup with the D-pad, then confirm **Restore settings**.
+[**Try the interactive DeArrow comparison**](https://llqw0dni.github.io/WeTube/#dearrow-comparison) · [See the full screenshot showcase](https://llqw0dni.github.io/WeTube/#screenshots)
 
-![WeTube’s TV restore confirmation with D-pad focus on Restore settings](./assets/backup-restore-android-tv.png)
+| DeArrow off | DeArrow on |
+| :---: | :---: |
+| ![Home row with original titles and thumbnails](./assets/showcase/home-dearrow-off.webp) | ![The same Home row with community titles and thumbnails](./assets/showcase/home-dearrow-on.webp) |
+
+| WeTube Settings | Backup & Restore |
+| :---: | :---: |
+| <img src="./assets/showcase/settings.webp" alt="The main WeTube Settings menu" width="240"> | <img src="./assets/backup-restore-android-tv.png" alt="Backup and restore confirmation with remote focus on Restore settings" width="480"> |
 
 ## Compatibility notes
 
 Automatic frame-rate switching requires **Android 11 or newer** and compatible display hardware. Android 9 Shield verification covers playback and manual quality selection. Video branding, original-language choices and channel filtering depend on available metadata and supported shelves.
-
-See the [website](https://llqw0dni.github.io/WeTube/) for a second screenshot showing DeArrow in the playback interface.
 
 ## Roadmap and contributions
 

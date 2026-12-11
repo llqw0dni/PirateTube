@@ -72,8 +72,10 @@ fragments["RELEASE_NOTES"] = render_notes(release["body"] or "See GitHub for the
 result = re.sub(r"@@([A-Z_]+)@@", lambda marker: fragments[marker[1]], template)
 output.mkdir(parents=True, exist_ok=True)
 (output / "index.html").write_text(result)
-for name in ("style.css", "robots.txt", "sitemap.xml"):
+for name in ("style.css", "comparison.js", "robots.txt", "sitemap.xml"):
     shutil.copyfile(repo / "site" / name, output / name)
 (output / "assets").mkdir(exist_ok=True)
-for name in ("wetube-mark.svg", "backup-restore-android-tv.png", "dearrow-android-tv.png"):
+for name in ("wetube-mark.svg", "backup-restore-android-tv.png"):
     shutil.copyfile(repo / "assets" / name, output / "assets" / name)
+
+shutil.copytree(repo / "assets/showcase", output / "assets/showcase", dirs_exist_ok=True)

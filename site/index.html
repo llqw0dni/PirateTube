@@ -23,7 +23,7 @@
   <a class="skip" href="#content">Skip to content</a>
   <header class="bar wrap">
     <a class="brand" href="./"><img src="assets/wetube-mark.svg" width="36" height="36" alt="">WeTube</a>
-    <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#install">Install</a><a href="#changes">Changelog</a><a href="#faq">FAQ</a><a href="https://github.com/llqw0dni/WeTube">GitHub ↗</a></nav>
+    <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#install">Install</a><a href="#changes">Changelog</a><a href="#faq">FAQ</a><a href="https://github.com/llqw0dni/WeTube">GitHub ↗</a></nav>
   </header>
   <main id="content">
     <section class="hero wrap" aria-labelledby="headline">
@@ -34,7 +34,7 @@
         <div class="actions"><a class="button primary" href="@@APK_URL@@">Download APK <span aria-hidden="true">↓</span></a><a class="button secondary" href="#install">Install guide</a></div>
         <p class="meta">Stable @@VERSION@@ · Tested on NVIDIA Shield TV Pro with Android 9</p>
       </div>
-      <figure class="screen" id="screenshots">
+      <figure class="screen">
         <img src="assets/backup-restore-android-tv.png" width="3840" height="2160" alt="WeTube's Android TV settings with a clearly focused Restore settings action" fetchpriority="high">
         <figcaption>WeTube 2.0.14 on NVIDIA Shield TV Pro</figcaption>
       </figure>
@@ -50,12 +50,63 @@
         <article><h3>Take your settings with you</h3><p>Save a timestamped JSON backup to Downloads. Restore with the D-pad and a confirmation screen.</p></article>
       </div>
     </section>
-    <section class="wrap section split">
-      <div><h2>Familiar playback, community titles</h2><p>DeArrow’s replacement title is visible in the native playback controls on this Shield. Results depend on available community branding.</p></div>
-      <figure class="screen">
-        <img src="assets/dearrow-android-tv.png" width="1280" height="720" alt="The native TV playback interface showing the DeArrow title Going to the Nurburgring in my Ferrari 296 GTB" loading="lazy">
-        <figcaption>DeArrow title during playback on WeTube 2.0.14</figcaption>
+    <section class="wrap section" id="screenshots">
+      <h2>See WeTube on Android TV</h2>
+      <figure class="screen comparison" id="dearrow-comparison" aria-labelledby="comparison-caption">
+        <div class="comparison-labels" aria-hidden="true"><span>DeArrow off</span><span>DeArrow on</span></div>
+        <div class="comparison-images">
+          <img src="assets/showcase/home-dearrow-off.webp" width="1280" height="511" alt="DeArrow off. The Recommended row shows the stock race-car thumbnail and the title Grown-Ass Man." loading="lazy">
+          <img src="assets/showcase/home-dearrow-on.webp" width="1280" height="511" alt="DeArrow on. The same row shows a pit-lane thumbnail and a descriptive Hartford parking title." loading="lazy">
+          <div class="comparison-divider" aria-hidden="true"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="DeArrow comparison" aria-describedby="comparison-help" hidden>
+        </div>
+        <figcaption id="comparison-caption">The same Home row captured on an NVIDIA Shield with DeArrow off and on. Both captures are cropped to the same area.</figcaption>
+        <p id="comparison-help" hidden>Drag the divider or use the arrow keys to reveal each view. On the right, a pit-lane frame replaces the race-car artwork and a descriptive Hartford parking title replaces the original wording.</p>
       </figure>
+      <h3 class="showcase-title">Inside WeTube Settings</h3>
+      <div class="showcase-grid">
+        <figure class="showcase-card">
+          <a href="assets/showcase/settings.webp"><img src="assets/showcase/settings.webp" width="530" height="768" alt="The WeTube Settings menu with SponsorBlock, DeArrow and Backup & Restore." loading="lazy" decoding="async"></a>
+          <figcaption><h4>WeTube Settings</h4><p>Open WeTube controls directly from the familiar TV Settings screen.</p></figcaption>
+        </figure>
+        <figure class="showcase-card">
+          <a href="assets/showcase/sponsorblock.webp"><img src="assets/showcase/sponsorblock.webp" width="530" height="768" alt="SponsorBlock settings with segment categories and notification controls." loading="lazy" decoding="async"></a>
+          <figcaption><h4>SponsorBlock</h4><p>Choose which community-marked segments to skip and whether to show skip notifications.</p></figcaption>
+        </figure>
+        <figure class="showcase-card">
+          <a href="assets/showcase/dearrow-settings.webp"><img src="assets/showcase/dearrow-settings.webp" width="530" height="768" alt="DeArrow settings with separate thumbnail controls." loading="lazy" decoding="async"></a>
+          <figcaption><h4>DeArrow</h4><p>Enable community titles and control replacement thumbnails separately.</p></figcaption>
+        </figure>
+        <figure class="showcase-card">
+          <a href="assets/showcase/channel-block-action.webp"><img src="assets/showcase/channel-block-action.webp" width="530" height="768" alt="A video context menu with Block channel in WeTube selected." loading="lazy" decoding="async"></a>
+          <figcaption><h4>Block a channel</h4><p>Long-press a video to block its channel locally on supported shelves.</p></figcaption>
+        </figure>
+        <figure class="showcase-card">
+          <a href="assets/showcase/blocked-channels.webp"><img src="assets/showcase/blocked-channels.webp" width="530" height="768" alt="Blocked Channels menu with a channel selected for unblocking." loading="lazy" decoding="async"></a>
+          <figcaption><h4>Manage blocked channels</h4><p>Open Blocked Channels to review or unblock a channel.</p></figcaption>
+        </figure>
+        <figure class="showcase-card">
+          <a href="assets/showcase/original-audio.webp"><img src="assets/showcase/original-audio.webp" width="530" height="768" alt="The audio-track menu showing the selected original Spanish track and alternative dubs." loading="lazy" decoding="async"></a>
+          <figcaption><h4>Original audio and titles</h4><p>Prefer the source audio track and title when available. Choose audio manually any time. DeArrow titles take priority when available.</p></figcaption>
+        </figure>
+        <figure class="showcase-card">
+          <a href="assets/showcase/watch-later.webp"><img src="assets/showcase/watch-later.webp" width="530" height="768" alt="User Interface Settings with Show Watch Later in the Sidebar focused." loading="lazy" decoding="async"></a>
+          <figcaption><h4>Sidebar and Watch Later</h4><p>Choose sidebar items and add a shortcut to your YouTube account’s Watch Later playlist.</p></figcaption>
+        </figure>
+        <figure class="showcase-card">
+          <a href="assets/backup-restore-android-tv.png"><img src="assets/backup-restore-android-tv.png" width="3840" height="2160" alt="Restore confirmation focused on Restore settings." loading="lazy" decoding="async"></a>
+          <figcaption><h4>Backup &amp; Restore</h4><p>Export a timestamped settings file to Downloads and restore it using the TV remote.</p></figcaption>
+        </figure>
+        <figure class="showcase-card">
+          <a href="assets/showcase/oled.webp"><img src="assets/showcase/oled.webp" width="960" height="494" alt="The Recommended feed using the OLED black theme." loading="lazy" decoding="async"></a>
+          <figcaption><h4>OLED black</h4><p>Use a true black background on the main TV interface.</p></figcaption>
+        </figure>
+        <figure class="showcase-card">
+          <a href="assets/showcase/playback.webp"><img src="assets/showcase/playback.webp" width="960" height="540" alt="Playback settings with quality focused and captions, picture-in-picture and audio controls." loading="lazy" decoding="async"></a>
+          <figcaption><h4>Playback controls</h4><p>Select quality, audio tracks, speed and other supported controls during playback.</p></figcaption>
+        </figure>
+      </div>
+      <p class="meta">Screenshots from verified WeTube Android TV tests. Some menus were captured in earlier builds and cropped to focus on the relevant controls.</p>
     </section>
     <section class="wrap section split" id="install">
       <div><h2>Install on Android TV</h2><p>The signed APK targets ARM64 Android TV. NVIDIA Shield TV Pro with Android 9 is the verified device. Other ARM64 devices may work, subject to their platform and hardware.</p><div class="actions"><a class="button primary" href="@@APK_URL@@">Download @@VERSION@@</a><a href="@@CHECKSUM_URL@@">@@CHECKSUM_LABEL@@</a></div></div>
@@ -78,5 +129,6 @@
     </section>
   </main>
   <footer class="wrap footer"><div><a class="brand" href="./"><img src="assets/wetube-mark.svg" width="28" height="28" alt="">WeTube</a><p>Independently maintained and community-oriented. Based on TizenTube Cobalt by Reis Can and contributors. Unaffiliated with YouTube or Google.</p></div><nav aria-label="Project links"><a href="https://github.com/llqw0dni/WeTube/blob/main/PRIVACY.md">Privacy</a><a href="https://github.com/llqw0dni/WeTube/blob/main/SECURITY.md">Security</a><a href="https://github.com/llqw0dni/WeTube/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/llqw0dni/WeTube/blob/main/LICENSE">GPL-3.0</a></nav></footer>
+  <script src="comparison.js" defer></script>
 </body>
 </html>
