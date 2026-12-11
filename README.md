@@ -41,6 +41,8 @@ Open **WeTube Settings** in the YouTube TV settings menu.
 
 ## WeTube on Android TV
 
+![WeTube Settings in the native YouTube TV interface, showing Ad Block, SponsorBlock, DeArrow and Blocked Channels](./assets/wetube-settings-android-tv.jpg)
+
 [**Try the interactive DeArrow comparison**](https://llqw0dni.github.io/WeTube/#dearrow-comparison) · [See the full screenshot showcase](https://llqw0dni.github.io/WeTube/#screenshots)
 
 | DeArrow off | DeArrow on |
@@ -48,10 +50,6 @@ Open **WeTube Settings** in the YouTube TV settings menu.
 | ![Three YouTube TV cards with original titles and thumbnails](./assets/showcase/search-dearrow-off.webp) | ![The same three cards with community titles and thumbnails](./assets/showcase/search-dearrow-on.webp) |
 
 The crossed-out DeArrow logo means no replacement is available for that video. [See the badge on an actual WeTube card](https://llqw0dni.github.io/WeTube/#dearrow-unavailable).
-
-| WeTube Settings | Backup & Restore |
-| :---: | :---: |
-| <img src="./assets/showcase/settings.webp" alt="The main WeTube Settings menu" width="240"> | <img src="./assets/backup-restore-android-tv.png" alt="Backup and restore confirmation with remote focus on Restore settings" width="480"> |
 
 ## Compatibility notes
 
