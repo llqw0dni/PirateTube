@@ -12,11 +12,15 @@ WeTube is free and developed independently of YouTube. For a comparison of the i
 WeTube 2.0.14 adds TV-remote backup and restore from Downloads and fixes the automatic-caption guard so it preserves later manual choices. Tested on an NVIDIA Shield TV Pro with Android 9.
 
 ## Download
-On your TV, open **Downloader by AFTVnews**, enter code [`3577273`](https://aftv.news/3577273), and select **Go** to download the latest ARM64 APK.
 
-Download the [signed ARM64 APK](https://github.com/llqw0dni/WeTube/releases/latest/download/WeTube-arm64.apk). Install it over the existing WeTube app to preserve settings and sign-in. Use your Android TV sideloading flow or run `adb install -r WeTube-arm64.apk` over an authorized ADB connection. The release was tested on NVIDIA Shield TV Pro with Android 9. Other ARM64 Android TV devices may work, subject to hardware and Android version compatibility.
+| Build | Use it when Android reports | Downloads |
+| --- | --- | --- |
+| **ARM64 — Stable** | `arm64-v8a` | [APK](https://github.com/llqw0dni/WeTube/releases/latest/download/WeTube-arm64.apk) · [SHA-256](https://github.com/llqw0dni/WeTube/releases/latest/download/SHA256SUMS.txt) |
+| **ARMv7 — Beta 1** | `armeabi-v7a` without `arm64-v8a` | [APK](https://github.com/llqw0dni/WeTube/releases/download/v2.0.14-armv7-beta.1/WeTube-armv7.apk) · [SHA-256](https://github.com/llqw0dni/WeTube/releases/download/v2.0.14-armv7-beta.1/SHA256SUMS.txt) · [Beta notes](https://github.com/llqw0dni/WeTube/releases/tag/v2.0.14-armv7-beta.1) |
 
-Verify the [SHA-256 checksum and signing identity](./SECURITY.md) before sideloading. See the [privacy documentation](./PRIVACY.md) for what the app stores and sends.
+On a computer with authorized ADB access to your TV, run `adb shell getprop ro.product.cpu.abilist` to see the ABIs Android can run. If it lists both ARM ABIs, use ARM64 Stable. The ARMv7 beta requires Android 7.0 (API 24) or later. Installation and native library loading passed on an emulator. Physical compatibility, including KPN TV+ boxes, is unverified. ARMv7 beta updates are manual.
+
+Use your TV’s sideloading flow, or run `adb install -r WeTube-arm64.apk` or `adb install -r WeTube-armv7.apk` for the selected build. Downloader code [`3577273`](https://aftv.news/3577273) serves ARM64 Stable. See [APK verification](./SECURITY.md) for signing information and [privacy documentation](./PRIVACY.md) for what WeTube stores and sends.
 
 ## Features
 
